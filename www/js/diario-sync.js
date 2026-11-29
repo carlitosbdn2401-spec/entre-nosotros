@@ -27,7 +27,7 @@ const URL_AVISOS_REACCION =
 let usuarioActual = null;
 let entradasRemotas = [];
 let cancelarEscucha = null;
-const subidasEnCurso = new Set();
+const subidasEnCurso = new Map();
 
 function coleccionDiario() {
   return collection(db, ...RUTA);
@@ -203,8 +203,13 @@ async function guardarEnNube(entrada, idDocumento) {
     texto: entrada.texto || "",
     fecha: entrada.fecha || new Date().toLocaleDateString("es-ES"),
     fotoData,
+    incluirEnGaleria: entrada.incluirEnGaleria === true,
     autorUid: usuarioActual.uid,
     localId: Number.isInteger(entrada.id) ? entrada.id : null,
+    creadoMs: Number(entrada.creadoMs) || null,
+    ...(entrada.galeriaPosicion
+      ? { galeriaPosicion: entrada.galeriaPosicion }
+      : {}),
     actualizado: serverTimestamp()
   };
 
@@ -221,9 +226,16 @@ async function guardarEnNube(entrada, idDocumento) {
   const documentoAnterior = await getDoc(referencia);
   const esNuevaEntrada = !documentoAnterior.exists();
 
+  if (!datos.creadoMs) {
+    const anterior = documentoAnterior.data();
+    datos.creadoMs = Number(anterior?.creadoMs) ||
+      anterior?.creado?.toMillis?.() ||
+      Date.now();
+  }
+
   await setDoc(referencia, {
     ...datos,
-    creado: serverTimestamp()
+    ...(esNuevaEntrada ? { creado: serverTimestamp() } : {})
   }, { merge: true });
 
   if (esNuevaEntrada) {
@@ -240,22 +252,28 @@ export async function compartirEntradaLocal(entrada) {
 
   const clave = `${usuarioActual.uid}-${entrada.id}`;
 
-  if (entrada.cloudId || subidasEnCurso.has(clave)) {
-    return entrada.cloudId || null;
-  }
+  if (entrada.cloudId) return entrada.cloudId;
 
-  subidasEnCurso.add(clave);
+  const subidaExistente = subidasEnCurso.get(clave);
+  if (subidaExistente) return subidaExistente;
 
-  try {
+  const subida = (async () => {
     const idDocumento = `local-${usuarioActual.uid}-${entrada.id}`;
     const cloudId = await guardarEnNube(entrada, idDocumento);
     await actualizarCloudIdLocal(entrada.id, cloudId);
     return cloudId;
+  })();
+
+  subidasEnCurso.set(clave, subida);
+
+  try {
+    return await subida;
   } finally {
-    subidasEnCurso.delete(clave);
+    if (subidasEnCurso.get(clave) === subida) {
+      subidasEnCurso.delete(clave);
+    }
   }
 }
-
 function actualizarCloudIdLocal(id, cloudId) {
   return new Promise((resolve, reject) => {
     const solicitud = indexedDB.open("entre-nosotros-diario", 1);
@@ -340,7 +358,15 @@ export async function combinarEntradas(locales) {
     foto: null
   }));
 
-  const idsRemotos = new Set(remotas.map(entrada => entrada.id));
+  const idsRemotos = new Set(remotas.map(entrada => String(entrada.id)));
+  const idsLocalesRemotos = new Set(
+    remotas
+      .filter(entrada =>
+        entrada.autorUid === usuarioActual?.uid &&
+        Number.isInteger(entrada.localId)
+      )
+      .map(entrada => entrada.localId)
+  );
 
   const pendientes = locales.filter(entrada =>
     !entrada.cloudId &&
@@ -354,21 +380,129 @@ export async function combinarEntradas(locales) {
     });
   }
 
-  const localesSinSubir = locales.filter(entrada =>
-    !entrada.cloudId && !idsRemotos.has(entrada.id)
-  );
+  const localesNoRecuperadas = locales.filter(entrada => {
+    const yaExistePorCloudId =
+      entrada.cloudId && idsRemotos.has(String(entrada.cloudId));
 
-  return [...remotas, ...localesSinSubir].sort((a, b) => {
-    const fechaA = a.creado?.toMillis?.() || 0;
-    const fechaB = b.creado?.toMillis?.() || 0;
-    return fechaB - fechaA;
+    const yaExistePorIdLocal = idsLocalesRemotos.has(entrada.id);
+
+    return !yaExistePorCloudId && !yaExistePorIdLocal;
   });
+
+  const fechaOrden = entrada => {
+    const marca = Number(entrada.creadoMs) ||
+      entrada.creado?.toMillis?.() ||
+      0;
+
+    if (marca) return marca;
+
+    const coincidencia = String(entrada.fecha || "").match(/^([0-9]{1,2})\/([0-9]{1,2})\/([0-9]{4})$/);
+
+    if (coincidencia) {
+      const [, dia, mes, anio] = coincidencia;
+      return new Date(Number(anio), Number(mes) - 1, Number(dia)).getTime();
+    }
+
+    return 0;
+  };
+
+  return [...remotas, ...localesNoRecuperadas].sort((a, b) =>
+    fechaOrden(b) - fechaOrden(a)
+  );
 }
 
 export async function guardarEntradaCompartida(entrada) {
   return guardarEnNube(entrada, null);
 }
 
+export async function guardarPosicionGaleria(entrada, posicion) {
+  if (!entrada || !posicion) {
+    throw new Error("Faltan los datos de la fotografía o su posición.");
+  }
+
+  const galeriaPosicion = { ...posicion };
+
+  const idLocal = Number.isInteger(entrada.localId)
+    ? entrada.localId
+    : (Number.isInteger(entrada.id) ? entrada.id : null);
+
+  let cloudId = entrada.cloudId || null;
+
+  // Guardar primero la posición y recuperar el cloudId local si existe.
+  if (idLocal !== null) {
+    await new Promise((resolve, reject) => {
+      const solicitud = indexedDB.open("entre-nosotros-diario", 1);
+
+      solicitud.onerror = () => reject(solicitud.error);
+
+      solicitud.onsuccess = () => {
+        const base = solicitud.result;
+
+        if (!base.objectStoreNames.contains("entradas")) {
+          base.close();
+          resolve();
+          return;
+        }
+
+        const transaccion = base.transaction("entradas", "readwrite");
+        const almacen = transaccion.objectStore("entradas");
+        const lectura = almacen.get(idLocal);
+
+        lectura.onsuccess = () => {
+          if (lectura.result) {
+            cloudId = cloudId || lectura.result.cloudId || null;
+
+            almacen.put({
+              ...lectura.result,
+              galeriaPosicion
+            });
+          }
+        };
+
+        transaccion.oncomplete = () => {
+          base.close();
+          resolve();
+        };
+
+        transaccion.onerror = () => {
+          base.close();
+          reject(transaccion.error);
+        };
+
+        transaccion.onabort = () => {
+          base.close();
+          reject(transaccion.error || new Error("Se canceló el guardado local."));
+        };
+      };
+    });
+  }
+
+  entrada.galeriaPosicion = galeriaPosicion;
+
+  // Si no hay cloudId, esperar o iniciar la subida con esta posición.
+  if (
+    !cloudId &&
+    idLocal !== null &&
+    usuarioActual &&
+    UID_MIEMBROS.includes(usuarioActual.uid)
+  ) {
+    cloudId = await compartirEntradaLocal({
+      ...entrada,
+      id: idLocal,
+      galeriaPosicion
+    });
+  }
+
+  // La actualización remota se hace después de finalizar la subida.
+  if (cloudId) {
+    await updateDoc(doc(db, ...RUTA, String(cloudId)), {
+      galeriaPosicion,
+      actualizado: serverTimestamp()
+    });
+
+    entrada.cloudId = cloudId;
+  }
+}
 export async function guardarReaccionDiario(entrada, reaccion) {
   const usuario = auth.currentUser;
   const reaccionesPermitidas = ["❤️", "💔", "🥰", "😂", "🔥"];

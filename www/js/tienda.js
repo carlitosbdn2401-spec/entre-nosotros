@@ -1,17 +1,82 @@
 import { mostrarAnimacionCanje } from "./tienda-animaciones.js";
 import { ponerTextoConIconos } from "./iconos-texto.js";
 const CLAVE = "entreNosotrosTiendaPruebaV1";
-const paginasVales = {
-  r1: "prueba-vale-besos.html",
-  r2: "prueba-abrazo-para-dos.html",
-  r3: "prueba-momento-relax.html",
-  r4: "prueba-cena-especial.html",
-  r5: "prueba-noche-de-peli.html",
-  r6: "prueba-caja-misteriosa.html",
-  r7: "prueba-vale-picante.html",
-  r8: "prueba-premio-exclusivo.html"
+const videosVales = {
+  r1: "Besos.mp4",
+  r2: "Abrazo.mp4",
+  r3: "Masaje.mp4",
+  r4: "Cena.mp4",
+  r5: "Peli.mp4",
+  r6: "Sorpresa romántica.mp4",
+  r7: "Golfa.mp4",
+  r8: "Exclusivo.mp4"
 };
 
+function mostrarVideoVale(id) {
+  const archivo = videosVales[id];
+  if (!archivo) return;
+
+  document.getElementById("modal-video-vale")?.remove();
+
+  const modal = document.createElement("div");
+  modal.id = "modal-video-vale";
+  modal.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:0;box-sizing:border-box;";
+
+  modal.innerHTML = `
+    <div style="position:absolute;inset:0;width:100vw;height:100dvh;">
+      <video playsinline preload="auto"
+        style="display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;">
+        <source src="/assets/videos-vales/${encodeURIComponent(archivo)}" type="video/mp4">
+        Tu navegador no puede reproducir este vídeo.
+      </video>
+      <img class="capa-purpurina-vale"
+        src="/assets/videos-vales/Pur.gif"
+        alt="" draggable="false"
+        style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;">
+      <img class="capa-cora-vale"
+        src="/assets/videos-vales/Cora-50-103.gif"
+        alt="" draggable="false"
+        style="display:none;position:absolute;left:51%;top:26%;transform:translate(-50%,-50%);width:50%;height:auto;max-width:80%;pointer-events:none;">
+    </div>
+    <button type="button" aria-label="Reproducir o volver a la tienda"
+      style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;outline:none;appearance:none;-webkit-appearance:none;opacity:0;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent;">
+    </button>
+  `;
+
+  const video = modal.querySelector("video");
+  const purpurina = modal.querySelector(".capa-purpurina-vale");
+  const cora = modal.querySelector(".capa-cora-vale");
+  const boton = modal.querySelector("button");
+  let iniciado = false;
+
+  video.addEventListener("timeupdate", () => {
+    cora.style.display = video.currentTime >= 3 ? "block" : "none";
+  });
+
+  boton.addEventListener("click", async () => {
+    if (!iniciado) {
+      iniciado = true;
+      purpurina.style.display = "block";
+
+      try {
+        await video.play();
+      } catch (error) {
+        iniciado = false;
+        purpurina.style.display = "none";
+        cora.style.display = "none";
+        console.error("No se pudo reproducir el vídeo:", error);
+      }
+      return;
+    }
+
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    modal.remove();
+  });
+
+  document.body.appendChild(modal);
+}
 const recompensasIniciales = [
   {id:"r1",icono:"💋",nombre:"Vale de besos",descripcion:"Un momento lleno de besos.",precio:25,tipo:"inmediato",personalizada:false},
   {id:"r2",icono:"🤗",nombre:"Abrazo largo",descripcion:"Un abrazo sin prisas, solo para nosotros.",precio:20,tipo:"inmediato",personalizada:false},
@@ -43,7 +108,7 @@ function renderizar(){
   if(!saldo) return;
   saldo.textContent = datos.saldos[persona()] || 0;
   const catalogo = document.getElementById("tienda-catalogo");
-  catalogo.innerHTML = datos.recompensas.map(r=>paginasVales[r.id] ? `
+  catalogo.innerHTML = datos.recompensas.map(r=>videosVales[r.id] ? `
     <button type="button" class="tienda-tarjeta-vale" style="width:160px;height:250px;box-sizing:border-box" data-comprar="${escapar(r.id)}" aria-label="Canjear ${escapar(r.nombre)} por ${Number(r.precio)} puntos"><img src="/assets/Vv${r.id.slice(1)}.jpg" alt="${escapar(r.nombre)}" draggable="false"></button>` : `
     <article class="tienda-producto">
       <span class="producto-icono">${escapar(r.icono || "💝")}</span>
@@ -59,6 +124,14 @@ function renderizar(){
   catalogo.querySelectorAll(".tienda-etiqueta, .producto-precio").forEach(el =>
     ponerTextoConIconos(el, el.textContent)
   );
+  catalogo.querySelectorAll(".producto-precio").forEach(el => {
+    el.style.setProperty("color", "#D6A46A", "important");
+    el.style.setProperty("-webkit-text-fill-color", "#D6A46A", "important");
+    el.querySelectorAll("*").forEach(nodo => {
+      nodo.style.setProperty("color", "#D6A46A", "important");
+      nodo.style.setProperty("-webkit-text-fill-color", "#D6A46A", "important");
+    });
+  });
   const canjes = document.getElementById("tienda-canjes");
   const mios = datos.canjes.filter(c=>c.persona===persona()).slice().reverse();
   canjes.innerHTML = mios.length ? mios.map(c=>`
@@ -66,7 +139,6 @@ function renderizar(){
       <strong>${escapar(c.nombre)}</strong>
       <div class="tienda-estado">${c.estado==="pendiente"?"⏳ Pendiente de aprobación":c.estado==="disponible"?"💗 Disponible para utilizar":"❤️ Canje registrado"}</div>
       <small>${new Date(c.fecha).toLocaleDateString()}</small>
-      ${paginasVales[c.recompensaId] ? `<button type="button" data-abrir-vale="${escapar(c.recompensaId)}">Abrir mi vale ❤️</button>` : ""}
     </div>`).join("") : '<p class="descripcion">Todavía no tienes canjes. ¡Elige una recompensa que te haga ilusión! ❤️</p>';
   canjes.querySelectorAll(".tienda-estado, button, .descripcion").forEach(el => {
     ponerTextoConIconos(el, el.textContent);
@@ -81,13 +153,6 @@ function actualizarIconosCanjes() {
 }
 
 document.addEventListener("click",e=>{
-  const abrirVale = e.target.closest("[data-abrir-vale]");
-  if (abrirVale) {
-    const pagina = paginasVales[abrirVale.dataset.abrirVale];
-    if (pagina) window.location.href = "./" + pagina;
-    return;
-  }
-
   const comprar = e.target.closest("[data-comprar]");
   if(comprar){
     const r = datos.recompensas.find(x=>x.id===comprar.dataset.comprar);
@@ -105,9 +170,8 @@ document.addEventListener("click",e=>{
       fecha:new Date().toISOString()
     });
     guardar();renderizar();
-    const paginaVale = paginasVales[r.id];
-    if (paginaVale) {
-      window.location.href = "./" + paginaVale;
+    if (videosVales[r.id]) {
+      mostrarVideoVale(r.id);
     } else {
       mostrarAnimacionCanje(r, r.tipo==="aprobacion"?"pendiente":"disponible");
     }
@@ -141,3 +205,186 @@ document.addEventListener("vista-cambiada",e=>{
 });
 guardar();
 renderizar();
+
+// Selector personalizado para el tipo de canje de la tienda.
+(function inicializarSelectorPersonalizadoTienda() {
+  const select = document.getElementById("tienda-tipo-nuevo");
+  if (!select || select.dataset.personalizado === "si") return;
+
+  const opciones = Array.from(select.options).map(o => ({
+    value: o.value,
+    texto: o.textContent.trim()
+  }));
+
+  if (opciones.length !== 2) {
+    console.error("El selector de canje no contiene las dos opciones esperadas.");
+    return;
+  }
+
+  const altura = Math.max(44, Math.round(select.getBoundingClientRect().height) || 44);
+
+  const estilo = document.createElement("style");
+  estilo.id = "estilos-selector-personalizado-tienda";
+  estilo.textContent = `
+    #pantalla-tienda .selector-personalizado-tienda {
+      position:relative;
+      display:block;
+      width:100%;
+      box-sizing:border-box;
+      margin:0 0 8px;
+      z-index:20;
+    }
+    #pantalla-tienda .selector-personalizado-tienda .selector-activador {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      width:100%;
+      min-height:${altura}px;
+      box-sizing:border-box;
+      padding:8px 12px;
+      margin:0;
+      border:1.5px solid #D4AF37;
+      border-radius:16px;
+      background-image:url("/assets/nuestra-historia/Fondo.jpg");
+      background-size:cover;
+      background-position:center;
+      color:#D6A46A!important;
+      -webkit-text-fill-color:#D6A46A!important;
+      font-family:'Great Vibes',cursive!important;
+      font-size:20px!important;
+      font-weight:400;
+      line-height:1.3;
+      text-align:left;
+      box-shadow:inset 0 2px 2px rgba(255,239,207,.28),0 4px 0 #8b6938;
+      cursor:pointer;
+      -webkit-tap-highlight-color:transparent;
+    }
+    #pantalla-tienda .selector-personalizado-tienda .selector-flecha {
+      flex:none;
+      font-family:Arial,sans-serif;
+      font-size:15px;
+      color:#D6A46A;
+    }
+    #pantalla-tienda .selector-personalizado-tienda .selector-opciones {
+      display:none;
+      position:absolute;
+      top:calc(100% + 5px);
+      left:0;
+      width:100%;
+      box-sizing:border-box;
+      padding:5px;
+      border:1.5px solid #D4AF37;
+      border-radius:14px;
+      background:#20131b url("/assets/nuestra-historia/Fondo.jpg") center/cover;
+      box-shadow:0 5px 16px rgba(0,0,0,.65);
+      z-index:9999;
+    }
+    #pantalla-tienda .selector-personalizado-tienda.abierto .selector-opciones {
+      display:block;
+    }
+    #pantalla-tienda .selector-personalizado-tienda .selector-opcion {
+      display:block;
+      width:100%;
+      box-sizing:border-box;
+      padding:9px 10px;
+      margin:2px 0;
+      border:0;
+      border-radius:9px;
+      background:rgba(32,19,27,.88);
+      color:#D6A46A!important;
+      -webkit-text-fill-color:#D6A46A!important;
+      font-family:'Great Vibes',cursive!important;
+      font-size:20px!important;
+      font-weight:400;
+      line-height:1.35;
+      text-align:left;
+      white-space:normal;
+      box-shadow:none;
+      cursor:pointer;
+    }
+    #pantalla-tienda .selector-personalizado-tienda .selector-opcion:active {
+      background:rgba(104,27,50,.9);
+    }
+  `;
+  document.head.appendChild(estilo);
+
+  const contenedor = document.createElement("div");
+  contenedor.className = "selector-personalizado-tienda";
+  contenedor.id = "selector-personalizado-tienda";
+
+  const activador = document.createElement("button");
+  activador.type = "button";
+  activador.className = "selector-activador";
+  activador.setAttribute("aria-haspopup", "listbox");
+  activador.setAttribute("aria-expanded", "false");
+
+  const texto = document.createElement("span");
+  texto.className = "selector-texto";
+
+  const flecha = document.createElement("span");
+  flecha.className = "selector-flecha";
+  flecha.textContent = "▾";
+  activador.append(texto, flecha);
+
+  const lista = document.createElement("div");
+  lista.className = "selector-opciones";
+  lista.setAttribute("role", "listbox");
+
+  function actualizarTexto() {
+    const actual = opciones.find(o => o.value === select.value);
+    texto.textContent = actual ? actual.texto : opciones[0].texto;
+  }
+
+  function cerrar() {
+    contenedor.classList.remove("abierto");
+    activador.setAttribute("aria-expanded", "false");
+  }
+
+  opciones.forEach(opcion => {
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "selector-opcion";
+    boton.textContent = opcion.texto;
+    boton.setAttribute("role", "option");
+
+    boton.addEventListener("click", () => {
+      select.value = opcion.value;
+      actualizarTexto();
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      cerrar();
+    });
+
+    lista.appendChild(boton);
+  });
+
+  activador.addEventListener("click", () => {
+    const abierto = contenedor.classList.toggle("abierto");
+    activador.setAttribute("aria-expanded", String(abierto));
+  });
+
+  document.addEventListener("click", evento => {
+    if (!contenedor.contains(evento.target)) cerrar();
+  });
+
+  document.addEventListener("keydown", evento => {
+    if (evento.key === "Escape") cerrar();
+  });
+
+  select.insertAdjacentElement("afterend", contenedor);
+  contenedor.append(activador, lista);
+
+  select.style.position = "absolute";
+  select.style.width = "1px";
+  select.style.height = "1px";
+  select.style.opacity = "0";
+  select.style.pointerEvents = "none";
+  select.style.margin = "0";
+  select.style.padding = "0";
+  select.style.border = "0";
+  select.setAttribute("aria-hidden", "true");
+  select.dataset.personalizado = "si";
+
+  select.addEventListener("change", actualizarTexto);
+  actualizarTexto();
+})();

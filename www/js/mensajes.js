@@ -162,7 +162,7 @@ function escaparYMostrarMensajes(documentos) {
   for (const [indice, mensaje] of propios.entries()) {
     const tarjetaMensaje = document.createElement("div");
     tarjetaMensaje.style.cssText =
-      "margin:10px 0;padding:14px;border-radius:15px;box-sizing:border-box;position:relative;background-color:rgba(255,255,255,.04);background-image:linear-gradient(90deg,transparent,#F7D9A5,transparent),linear-gradient(90deg,transparent,#F7D9A5,transparent);background-size:68% 1px,68% 1px;background-position:center top,center bottom;background-repeat:no-repeat;border:2px solid #D4AF37;box-shadow:inset 0 1px 0 rgba(255,250,220,.98),inset 0 2px 3px rgba(255,239,190,.42),inset 0 -1px 0 rgba(255,248,210,.98),inset 0 -2px 3px rgba(120,83,19,.55),inset 0 0 0 1px rgba(255,230,150,.38),0 1px 0 rgba(255,231,160,.65),0 3px 0 #9A7426,0 5px 0 #4A321B,0 9px 16px rgba(0,0,0,.48),0 0 9px rgba(232,194,91,.22);";
+      "margin:10px 0;padding:14px;border-radius:15px;box-sizing:border-box;position:relative;background-color:transparent;background-image:linear-gradient(90deg,transparent,#F7D9A5,transparent),linear-gradient(90deg,transparent,#F7D9A5,transparent);background-size:68% 1px,68% 1px;background-position:center top,center bottom;background-repeat:no-repeat;border:2px solid #D4AF37;box-shadow:inset 0 1px 0 rgba(255,250,220,.98),inset 0 2px 3px rgba(255,239,190,.42),inset 0 -1px 0 rgba(255,248,210,.98),inset 0 -2px 3px rgba(120,83,19,.55),inset 0 0 0 1px rgba(255,230,150,.38),0 1px 0 rgba(255,231,160,.65),0 3px 0 #9A7426,0 5px 0 #4A321B,0 9px 16px rgba(0,0,0,.48),0 0 9px rgba(232,194,91,.22);";
     // Alternar fondos sin modificar el diseño de las tarjetas.
     if (indice % 2 === 0) {
       tarjetaMensaje.style.backgroundImage =
@@ -176,15 +176,50 @@ function escaparYMostrarMensajes(documentos) {
 
 
     const etiqueta = document.createElement("div");
-    etiqueta.style.cssText = "font-size:12px;opacity:.8;margin-bottom:6px;";
-    etiqueta.textContent =
-      (mensaje.de === usuarioActual.uid ? "Tú enviaste 💌" : "Para ti 💗") +
+    etiqueta.style.cssText = "margin-bottom:6px;";
+
+    const etiquetaTexto = document.createElement("span");
+    etiquetaTexto.className = "mensaje-etiqueta-oro";
+    etiquetaTexto.textContent =
+      mensaje.de === usuarioActual.uid ? "Tú enviaste" : "Para ti";
+
+    const fechaTexto = document.createElement("span");
+    fechaTexto.style.cssText = "font-size:12px;opacity:.8;";
+    fechaTexto.textContent =
       " · " + fechaLegible(mensaje.creado?.toDate?.());
 
+    etiqueta.append(etiquetaTexto, fechaTexto);
+
     const contenido = document.createElement("div");
-    contenido.style.cssText = "white-space:pre-wrap;line-height:1.6;";
-    contenido.style.whiteSpace = "pre-wrap";
+    contenido.className = "mensaje-contenido-oro";
+    contenido.style.cssText = "white-space:pre-wrap;line-height:1.6;font-size:20px;";
     ponerTextoConIconos(contenido, mensaje.texto || "");
+
+    // Aplicar el dorado solo a las palabras, conservando los emojis originales.
+    const recorrido = document.createTreeWalker(contenido, NodeFilter.SHOW_TEXT);
+    const nodosTexto = [];
+    while (recorrido.nextNode()) nodosTexto.push(recorrido.currentNode);
+
+    const patronEmoji = /\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?)*/gu;
+
+    for (const nodo of nodosTexto) {
+      if (!nodo.parentNode) continue;
+      const partes = nodo.textContent.split(patronEmoji);
+      const emojis = nodo.textContent.match(patronEmoji) || [];
+      if (!emojis.length) continue;
+
+      const fragmento = document.createDocumentFragment();
+      partes.forEach((parte, i) => {
+        if (parte) {
+          const oro = document.createElement("span");
+          oro.className = "mensaje-contenido-oro";
+          oro.textContent = parte;
+          fragmento.append(oro);
+        }
+        if (emojis[i]) fragmento.append(document.createTextNode(emojis[i]));
+      });
+      nodo.parentNode.replaceChild(fragmento, nodo);
+    }
 
     tarjetaMensaje.append(etiqueta, contenido);
     lista.append(tarjetaMensaje);

@@ -110,12 +110,23 @@
   }
 
   function readPairBase() {
-    const box = section.querySelector('.nh-historia').getBoundingClientRect();
-    pairElements = [
-      section.querySelector('.nh-foto-principal'),
-      section.querySelector('.nh-marco-principal')
-    ];
-    if (!box.width || !box.height || pairElements.some(el => !el)) return false;
+    const historia = section.querySelector('.nh-historia');
+    const foto = section.querySelector('.nh-foto-principal');
+    const marco = section.querySelector('.nh-marco-principal');
+
+    // La interfaz actual no tiene foto principal: el ajuste de tarjetas
+    // debe funcionar igualmente con el editor original.
+    if (!historia || !foto || !marco) {
+      pairElements = [];
+      pairBase = [];
+      pairBaseBounds = null;
+      pairGeometry = null;
+      return true;
+    }
+
+    const box = historia.getBoundingClientRect();
+    pairElements = [foto, marco];
+    if (!box.width || !box.height) return false;
 
     pairBase = pairElements.map(el => {
       const r = el.getBoundingClientRect();
@@ -187,7 +198,9 @@
   function change(dx, dy) {
     if (selected < 0) return;
 
-    const box = section.querySelector('.nh-historia').getBoundingClientRect();
+    const referencia = selected === 5 ? section.querySelector('.nh-historia') : overlay;
+    if (!referencia) return;
+    const box = referencia.getBoundingClientRect();
     const px = step / box.width * 100;
     const py = step / box.height * 100;
     const g = selected === 5 ? pairGeometry : geometry[selected];
