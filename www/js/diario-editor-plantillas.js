@@ -248,7 +248,7 @@ function tamanoFotoGaleria(foto) {
     : { w: 107.33, h: 152.87 };
 }
 
-function crearMarcoFotoGaleria(foto, posicion) {
+function crearMarcoFotoGaleria(foto, posicion, desplazamientoY = 0) {
   const marcoFoto = document.createElement("div");
 
   // Medidas y posiciones expresadas directamente en píxeles.
@@ -256,7 +256,7 @@ function crearMarcoFotoGaleria(foto, posicion) {
   const ancho = dimensiones.w;
   const alto = dimensiones.h;
   const izquierda = posicion.x;
-  const arriba = posicion.y;
+  const arriba = posicion.y + desplazamientoY;
 
   marcoFoto.style.cssText =
     `position:absolute;left:${izquierda}px;top:${arriba}px;` +
@@ -460,6 +460,7 @@ async function mostrarGaleria(plantilla, recuperarEntradas) {
   const esTexto = plantilla === "mensaje" || plantilla === "dedicatoria";
   const esMensaje = plantilla === "mensaje";
   const esRecuerdo = plantilla === "recuerdo" || plantilla === "recuerdoVertical";
+  const esGaleriaFotos = !esTexto && !esRecuerdo;
   const tipo = esTexto ? plantilla : esRecuerdo ? "recuerdo" : "foto";
   const src = esTexto
     ? (esMensaje ? "/assets/Me.png" : "/assets/De.png")
@@ -696,7 +697,7 @@ async function mostrarGaleria(plantilla, recuperarEntradas) {
         }
       } else {
         for (const posicion of (paginas[numero] || [])) {
-        const marcoFoto = crearMarcoFotoGaleria(posicion.foto, posicion);
+        const marcoFoto = crearMarcoFotoGaleria(posicion.foto, posicion, esGaleriaFotos ? 15 : 0);
         const recorte = marcoFoto.children[0];
         const borde = marcoFoto.children[1];
 

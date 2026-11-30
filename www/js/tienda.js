@@ -7,7 +7,7 @@ const videosVales = {
   r3: "Masaje.mp4",
   r4: "Cena.mp4",
   r5: "Peli.mp4",
-  r6: "Sorpresa romántica.mp4",
+  r6: "Sorpresa-romantica.mp4",
   r7: "Golfa.mp4",
   r8: "Exclusivo.mp4"
 };

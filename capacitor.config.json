@@ -1,5 +1,12 @@
 {
   "appId": "com.entrenosotros.app",
   "appName": "Entre Nosotros",
-  "webDir": "www/dist"
+  "webDir": "www/dist",
+  "plugins": {
+    "CapacitorUpdater": {
+      "appId": "com.entrenosotros.app",
+      "autoUpdate": "atBackground",
+      "appReadyTimeout": 30000
+    }
+  }
 }

@@ -112,3 +112,4 @@ captures/
 
 # Configuracion local de Firebase para Android
 android/app/google-services.json
+.capgo

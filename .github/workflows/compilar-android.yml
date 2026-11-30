@@ -85,16 +85,37 @@ jobs:
           printf "%s" "$GOOGLE_SERVICES_JSON_B64" | base64 --decode > android/app/google-services.json
           node -e 'const f=require("./android/app/google-services.json"); if(f.project_info?.project_id!=="entre-nosotros-16e41" || f.client?.[0]?.client_info?.android_client_info?.package_name!=="com.entrenosotros.app") process.exit(1); console.log("Configuracion Firebase validada.");'
 
-      - name: Generar APK
+      - name: Preparar firma permanente
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
+          test -n "$ANDROID_KEYSTORE_BASE64" || { echo "ERROR: falta el secreto ANDROID_KEYSTORE_BASE64"; exit 1; }
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/entre-nosotros-release.jks
+          chmod 600 android/app/entre-nosotros-release.jks
+          test -s android/app/entre-nosotros-release.jks || { echo "ERROR: archivo JKS vacío"; exit 1; }
+          echo "Archivo de firma preparado."
+      - name: Generar APK
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android/app/entre-nosotros-release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          test -n "$ANDROID_KEYSTORE_PASSWORD" || { echo "ERROR: falta ANDROID_KEYSTORE_PASSWORD"; exit 1; }
+          test -n "$ANDROID_KEY_ALIAS" || { echo "ERROR: falta ANDROID_KEY_ALIAS"; exit 1; }
+          test -n "$ANDROID_KEY_PASSWORD" || { echo "ERROR: falta ANDROID_KEY_PASSWORD"; exit 1; }
           chmod +x android/gradlew
           cd android
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease
 
       - name: Guardar el APK
         uses: actions/upload-artifact@v4
         with:
           name: Entre-Nosotros-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 7
+
+      - name: Eliminar clave temporal
+        if: always()
+        run: rm -f android/app/entre-nosotros-release.jks
