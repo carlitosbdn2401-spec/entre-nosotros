@@ -1,14 +1,14 @@
 import { ponerTextoConIconos } from "./iconos-texto.js";
 const CLAVE = "entreNosotrosTiendaPruebaV1";
 const videosVales = {
-  r1: "Besos.comprimido.mp4",
-  r2: "Abraz.comprimido.mp4",
-  r3: "Masaje.comprimido.mp4",
-  r4: "Cena.comprimido.mp4",
-  r5: "Peli.comprimido.mp4",
-  r6: "Sorpresa romántica.comprimido.mp4",
-  r7: "Golfa.comprimido.mp4",
-  r8: "Exclusivo.comprimido.mp4"
+  r1: "Besos.mp4",
+  r2: "Abrazo.mp4",
+  r3: "Masaje.mp4",
+  r4: "Cena.mp4",
+  r5: "Peli.mp4",
+  r6: "Sorpresa romántica.mp4",
+  r7: "Golfa.mp4",
+  r8: "Exclusivo.mp4"
 };
 
 function mostrarVideoVale(id) {
@@ -17,7 +17,7 @@ function mostrarVideoVale(id) {
 
   document.getElementById("modal-video-vale")?.remove();
 
-  const nombrePortada = archivo.replace(/\.mp4$/i, "");
+  const nombrePortada = archivo === "Abrazo.mp4" ? "Abraz" : archivo.replace(/\.mp4$/i, "");
   const rutaVideo = `/assets/videos-vales/${encodeURIComponent(archivo)}`;
   const rutaPortada = `/assets/videos-vales/portadas/${encodeURIComponent(`Portada-${nombrePortada}.jpg`)}`;
 

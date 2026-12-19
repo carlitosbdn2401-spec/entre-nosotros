@@ -284,7 +284,7 @@ async function volverIndice() {
 function crearPortada() {
   const p = crearPagina("diario-portada");
   const img = document.createElement("img");
-  img.src = "/assets/diario/portada.webp";
+  img.src = "/assets/diario/portada.png";
   img.alt = "Portada de nuestro diario";
   img.style.cssText = "width:100%;height:100%;object-fit:fill;display:block;";
   p.append(img);
@@ -293,9 +293,9 @@ function crearPortada() {
 function crearIndice() {
   const p = crearPagina("diario-pagina diario-indice");
   const img = document.createElement("img");
-  img.src = "/assets/diario/indice.webp?v=20261124-6";
+  img.src = "/assets/diario/indice.png?v=20261124-6";
   img.alt = "Índice de nuestro diario";
-  img.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:fill;";
+  img.style.cssText = "position:absolute;left:0;top:3px;width:100%;height:calc(100% - 3px);object-fit:fill;";
   p.append(img);
 
   const zonas = [
@@ -351,7 +351,7 @@ async function obtenerFotoDiaria(todas) {
     }
   }
 
-  if (!candidatas.length) return "/assets/diario/foto-diaria.webp";
+  if (!candidatas.length) return "/assets/diario/foto-diaria.jpg";
 
   candidatas.sort((a, b) => a.id.localeCompare(b.id));
 
@@ -385,19 +385,19 @@ function crearPresentacion(fotoDiaria) {
   composicion.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;";
 
   const fondo = document.createElement("img");
-  fondo.src = "/assets/diario/Fd1.webp";
+  fondo.src = "/assets/diario/Fd1.png";
   fondo.alt = "";
-  fondo.style.cssText = "position:absolute;left:0;top:10px;width:100%;height:calc(100% - 10px);object-fit:fill;display:block;";
+  fondo.style.cssText = "position:absolute;left:0;top:-2px;width:100%;height:calc(100% + 12px);object-fit:fill;display:block;";
   composicion.append(fondo);
 
   const img = document.createElement("img");
-  img.src = fotoDiaria || "/assets/diario/foto-diaria.webp";
+  img.src = fotoDiaria || "/assets/diario/foto-diaria.jpg";
   img.alt = "Página de presentación de nuestro diario";
   img.style.cssText = 'display:block;position:absolute;left:14%;top:calc(28% + 10px);width:72%;height:calc(62% - 10px);max-width:none;object-fit:contain;margin:0;transform:scale(.96);transform-origin:center bottom;';
   composicion.append(img);
 
   const marco = document.createElement("img");
-  marco.src = "/assets/diario/Pp.webp";
+  marco.src = "/assets/diario/Pp.png";
   marco.alt = "";
   marco.style.cssText = 'display:block;position:absolute;left:14%;top:calc(24% + 25px);width:72%;height:calc(70% - 30px);max-width:none;object-fit:fill;pointer-events:none;z-index:2;margin:0';
   composicion.append(marco);
