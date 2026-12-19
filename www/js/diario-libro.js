@@ -428,9 +428,9 @@ function fotoEntrada(entrada, contenedor, plantilla) {
   marco.className = "diario-foto-marco";
   marco.style.cssText =
     "position:absolute;left:calc(" + (posicion.x / 848 * 100) + "% + " + desplazamientoX + "px" + (esVertical ? "" : " - 6px") + ");" +
-    "top:calc(" + (posicion.y / 1264 * 100) + "% + " + (desplazamientoY + (esVertical ? 12 : 5)) + "px);" +
+    "top:calc(" + (posicion.y / 1264 * 100) + "% + " + (desplazamientoY + (esVertical ? (plantilla === "recuerdoVertical" ? 8 : 12) : 5)) + "px);" +
     "width:" + (esVertical ? (posicion.ancho / 848 * 100) + "%" : plantilla === "recuerdo" ? "calc(" + (posicion.ancho / 848 * 100) + "% + 1px)" : "calc(" + (posicion.ancho / 848 * 100) + "% + 8px)") + ";" +
-    "height:" + (esVertical ? "calc(" + (posicion.alto / 1264 * 100) + "% - 10px)" : plantilla === "recuerdo" ? "calc(" + (posicion.alto / 1264 * 100) + "% - 2px)" : "calc(" + (posicion.alto / 1264 * 100) + "% + 3px)") + ";" +
+    "height:" + (esVertical ? "calc(" + (posicion.alto / 1264 * 100) + "% - " + (plantilla === "recuerdoVertical" ? 6 : 10) + "px)" : plantilla === "recuerdo" ? "calc(" + (posicion.alto / 1264 * 100) + "% - 2px)" : "calc(" + (posicion.alto / 1264 * 100) + "% + 3px)") + ";" +
     "overflow:visible;z-index:2147483646;pointer-events:none;margin:0;padding:0;";
 
   const img = document.createElement("img");
@@ -887,6 +887,40 @@ async function crearPaginaEntrada(entrada, tipo) {
 
   aplicarAjustePlantilla(p, tipo);
   crearContenidoEntrada(p, entrada, tipo, clavePlantilla);
+
+  // MISMA ESTRUCTURA DE CARAS QUE LA GALERÍA.
+  const frontal = document.createElement("div");
+  frontal.className = "diario-galeria-frontal";
+  frontal.style.cssText =
+    "position:relative;display:block;width:100%;height:100%;" +
+    "box-sizing:border-box;backface-visibility:hidden;" +
+    "-webkit-backface-visibility:hidden;";
+
+  while (p.firstChild) {
+    frontal.appendChild(p.firstChild);
+  }
+
+  const tieneReverso = tipo === "foto" || tipo === "recuerdo";
+
+  if (tieneReverso) {
+    p.classList.add("diario-galeria-con-reverso");
+
+    const reverso = document.createElement("div");
+    reverso.className = "diario-galeria-reverso";
+    reverso.setAttribute("aria-hidden", "true");
+    reverso.style.cssText =
+      "position:absolute!important;inset:0!important;" +
+      "width:100%!important;height:100%!important;" +
+      "background:var(--diario-galeria-reverso)!important;" +
+      "transform:rotateY(180deg)!important;" +
+      "backface-visibility:hidden!important;" +
+      "-webkit-backface-visibility:hidden!important;" +
+      "pointer-events:none!important;";
+
+    p.append(reverso);
+  }
+
+  p.append(frontal);
   return p;
 }
 
@@ -1125,7 +1159,7 @@ function crearFormulario(tipo) {
           );
           vista.style.setProperty(
             "top",
-            `calc(${posicionDiario.y / 1264 * 100}% + ${desplazamientoY + (esVerticalPlantilla ? 12 : 5)}px)`,
+            `calc(${posicionDiario.y / 1264 * 100}% + ${desplazamientoY + (plantillaActiva === "recuerdoVertical" ? 8 : esVerticalPlantilla ? 12 : 5)}px)`,
             "important"
           );
           vista.style.setProperty(
@@ -1138,7 +1172,7 @@ function crearFormulario(tipo) {
           vista.style.setProperty(
             "height",
             esVerticalPlantilla
-              ? `calc(${posicionDiario.alto / 1264 * 100}% - 10px)`
+              ? `calc(${posicionDiario.alto / 1264 * 100}% - ${plantillaActiva === "recuerdoVertical" ? 6 : 10}px)`
               : `calc(${posicionDiario.alto / 1264 * 100}% + ${plantillaActiva === "recuerdo" ? -2 : 3}px)`,
             "important"
           );
@@ -1273,8 +1307,8 @@ async function reconstruirLibro(destino = navegacion) {
       minWidth: 240, maxWidth: 848,
       minHeight: 358, maxHeight: 1264,
       showCover: false, usePortrait: true,
-      drawShadow: true, maxShadowOpacity: 0.5,
-      flippingTime: 3000, mobileScrollSupport: false,
+      drawShadow: false, maxShadowOpacity: 0.5,
+      flippingTime: 2200, mobileScrollSupport: false,
       useMouseEvents: true, showPageCorners: false,
       disableFlipByClick: true, swipeDistance: 20, startPage: 0
     });
@@ -1295,14 +1329,13 @@ async function reconstruirLibro(destino = navegacion) {
       }
 
       controlador.stopMove = function () {
-        const calculo = this.getCalculation();
-        if (!calculo) return;
+        if (null === this.calc) return;
 
-        const posicion = calculo.getPosition();
-        const rect = this.render.getRect();
-        const progreso = calculo.getFlippingProgress();
+        const posicion = this.calc.getPosition();
+        const rect = this.getBoundsRect();
+        const progreso = this.calc.getFlippingProgress();
         const completar = progreso >= 10;
-        const y = calculo.getCorner() === "bottom" ? rect.height : 0;
+        const y = "bottom" === this.calc.getCorner() ? rect.height : 0;
 
         if (posicion.x <= 0) {
           this.animateFlippingTo(

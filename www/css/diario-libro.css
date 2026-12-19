@@ -945,8 +945,8 @@ main.app button.tarjeta-acceso {
 }
 
 
-/* AJUSTE REV: 15 PX ARRIBA Y ABAJO */
+/* AJUSTE REV: 5 PX ARRIBA Y 3 PX ABAJO */
 #diario-pageflip .page.plantilla-libro-rev {
-  background-size: 100% calc(100% + 30px) !important;
-  background-position: center -15px !important;
+  background-size: 100% calc(100% + 8px) !important;
+  background-position: center -5px !important;
 }
