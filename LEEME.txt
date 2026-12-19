@@ -1,0 +1,24 @@
+EDITORES DEL DIARIO - COPIA DE CONSERVACIÓN
+
+Este paquete conserva los editores de botones para reutilizarlos
+en las páginas principales de la cronología del Diario.
+
+Incluye:
+- Fotografías
+- Recuerdos
+- Mensajes
+- Dedicatorias
+
+Archivo JavaScript:
+www/js/diario-editor-botones-foto.js
+
+Estilos compartidos:
+www/css/diario-libro.css
+
+IMPORTANTE:
+Al retirar los editores de los formularios actuales, no borrar
+estos recursos. Solo desconectarlos de dichos formularios.
+
+Más adelante se reutilizarán en las páginas principales
+de la cronología, conservando la edición de posición,
+tamaño y exportación de configuraciones JSON.

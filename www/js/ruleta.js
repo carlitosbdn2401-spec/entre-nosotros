@@ -12,6 +12,8 @@ const resultadoTexto = document.getElementById("ruleta-resultado-texto");
 const secreto = document.getElementById("ruleta-secreto-revelado");
 
 
+const MODO_PRUEBAS_RULETA = true;
+
 let girando = false;
 let estadoValido = false;
 let disponibles = 0;
@@ -59,36 +61,54 @@ const capaGajos = document.getElementById("ruleta-gajos");
 function crearGajosRuleta() {
   if (!capaGajos) return;
 
-  const cantidades = [12, 10, 8, 7, 1, 2];
-  const orden = cantidades.flatMap((cantidad, indice) =>
-    Array(cantidad).fill(indice)
-  );
-
-  for (let i = orden.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [orden[i], orden[j]] = [orden[j], orden[i]];
-  }
+  // Distribución definitiva indicada para los 24 gajos.
+  // Los índices conservan los premios originales de la aplicación.
+  const distribucion = [
+    [3,50.55,8.99],
+    [1,63.42,8.75],
+    [5,75.56,14.30],
+    [0,84.74,22.16],
+    [3,90.25,30.90],
+    [0,94.02,42.03],
+    [2,96.91,53.10],
+    [1,95.24,63.16],
+    [3,89.94,76.18],
+    [0,83.05,83.76],
+    [5,73.71,90.75],
+    [2,62.22,97.00],
+    [4,50.17,96.28],
+    [0,37.83,93.68],
+    [5,25.86,90.41],
+    [2,17.05,84.04],
+    [3,10.83,75.53],
+    [0,7.25,63.28],
+    [2,5.97,51.52],
+    [1,8.70,41.63],
+    [3,11.47,30.33],
+    [1,19.03,21.31],
+    [2,27.47,13.48],
+    [1,36.66,9.71]
+  ];
 
   capaGajos.replaceChildren();
 
-  orden.forEach((premioIndice, gajoIndice) => {
+  distribucion.forEach(([premioIndice, x, y], gajoIndice) => {
     const marca = document.createElement("span");
-    const angulo = (gajoIndice + 0.5) * 9;
-      const radianes = angulo * Math.PI / 180;
     marca.className = "ruleta-marca";
     marca.dataset.premioIndice = premioIndice;
     marca.dataset.gajoIndice = gajoIndice;
+    marca.dataset.x = x;
+    marca.dataset.y = y;
     marca.textContent = premios[premioIndice].icono;
-    marca.style.left = `${50 + Math.sin(radianes) * 36}%`;
-    marca.style.top = `calc(${50 - Math.cos(radianes) * 36}% - 69px)`;
+    marca.style.left = `${x}%`;
+    marca.style.top = `${y}%`;
     capaGajos.appendChild(marca);
   });
 }
-
 crearGajosRuleta();
 
 function actualizarContador() {
-  const restantes = Math.max(0, Math.min(2, disponibles));
+  const restantes = MODO_PRUEBAS_RULETA ? 2 : Math.max(0, Math.min(2, disponibles));
 
   document.querySelectorAll("#ruleta-contador .ruleta-tirada")
     .forEach((corazon, i) => {
@@ -100,30 +120,42 @@ function actualizarContador() {
   const cuenta = document.getElementById("ruleta-tiradas-texto");
 
   if (cuenta) {
-    const mensaje = restantes === 2
+    const mensaje = MODO_PRUEBAS_RULETA
+      ? "Tiradas de prueba ilimitadas"
+      : restantes === 2
       ? "Tienes 2 tiradas disponibles este mes"
       : restantes === 1
         ? "Te queda 1 tirada este mes"
         : "Has utilizado tus 2 tiradas mensuales";
 
-    cuenta.innerHTML = `${mensaje} <img src="./assets/iconos-realistas/Icono1.png" alt="" class="ruleta-icono-tiradas">`;
+    cuenta.innerHTML = `${mensaje} <img src="./assets/iconos-realistas/Icono1.webp" alt="" class="ruleta-icono-tiradas">`;
   }
 
   if (boton) {
-    boton.disabled = girando || !estadoValido || restantes === 0;
+    boton.disabled = girando || !estadoValido || (!MODO_PRUEBAS_RULETA && restantes === 0);
     boton.textContent = girando
       ? "✨ La ruleta está girando…"
-      : restantes
-        ? `✨ Girar mi ruleta (${restantes})`
-        : "❤️ Has utilizado tus 2 tiradas";
+      : MODO_PRUEBAS_RULETA
+        ? "✨ Girar mi ruleta"
+        : restantes
+          ? `✨ Girar mi ruleta (${restantes})`
+          : "❤️ Has utilizado tus 2 tiradas";
   }
 
-  if (estado && !girando && estadoValido && restantes === 0) {
+  if (!MODO_PRUEBAS_RULETA && estado && !girando && estadoValido && restantes === 0) {
     estado.textContent = "Volverás a tener 2 tiradas el próximo mes.";
   }
 }
 
 async function consultarEstado() {
+  if (MODO_PRUEBAS_RULETA) {
+    disponibles = Infinity;
+    estadoValido = true;
+    actualizarContador();
+    if (estado && !girando) estado.textContent = "Ruleta de pruebas preparada. ¡Puedes girar sin límite! ❤️";
+    return;
+  }
+
   estadoValido = false;
   actualizarContador();
   if (estado) estado.textContent = "Consultando tus tiradas… ❤️";
@@ -170,68 +202,148 @@ function crearRequestId() {
 
 function mostrarPremio(nombre) {
   const premio = premios.find(p => p.nombre === nombre);
-
   if (!premio) {
     throw new Error("El servidor ha devuelto un premio desconocido.");
   }
 
-  const clases = [
-    "premio-puntos", "premio-romantico", "premio-experiencia",
-    "premio-picante", "premio-secreto", "premio-legendario"
+  const imagenesPremio = [
+    "./assets/ruleta-amor/premios/E1.webp",
+    "./assets/ruleta-amor/premios/R1.webp",
+    "./assets/ruleta-amor/premios/C1.webp",
+    "./assets/ruleta-amor/premios/P1.webp",
+    "./assets/ruleta-amor/premios/S1.webp",
+    "./assets/ruleta-amor/premios/L1.webp"
   ];
 
-  resultado.classList.remove(...clases);
-  resultadoIcono.classList.remove("icono-revelando");
-  resultadoIcono.textContent = premio.icono;
-  resultadoTitulo.textContent = premio.secreto
-    ? "Nuestro secreto ❤️‍🔥"
-    : premio.nombre;
-  resultadoTexto.textContent = premio.texto;
-  secreto.hidden = !premio.secreto;
+  const tarjeta = document.getElementById("ruleta-premio-tarjeta");
+  const indice = premios.indexOf(premio);
+  const imagen = imagenesPremio[indice];
 
-  resultado.classList.add(clases[premios.indexOf(premio)]);
-  resultado.hidden = false;
-  void resultado.offsetWidth;
-  resultadoIcono.classList.remove("icono-revelando");
-  void resultadoIcono.offsetWidth;
-  resultadoIcono.classList.add("icono-revelando");
+  // Imagen individual que corresponde al vale ganado.
+  const imagenesVales = [
+  "./assets/ruleta-amor/premios/E1.webp",
+  "./assets/ruleta-amor/premios/R1.webp",
+  "./assets/ruleta-amor/premios/C1.webp",
+  "./assets/ruleta-amor/premios/P1.webp",
+  "./assets/ruleta-amor/premios/S1.webp",
+  "./assets/ruleta-amor/premios/L1.webp"
+];
+
+  const imagenVale = imagenesVales[indice];
+
+  // Registrar cada premio como un vale independiente.
+  if (imagenVale && typeof window.registrarValeRuleta === "function") {
+    window.registrarValeRuleta({
+      id: crearRequestId(),
+      nombre: premio.nombre,
+      imagen: imagenVale
+    });
+  } else {
+    console.error("No se pudo registrar el premio en el almacén.");
+  }
+
+  if (!tarjeta || !imagen) return;
+
+  const clave = "ruleta_premios_historial_v1";
+  let datos = { actual: null, historial: [] };
+
+  try {
+    datos = JSON.parse(localStorage.getItem(clave)) || datos;
+    if (!Array.isArray(datos.historial)) datos.historial = [];
+  } catch (error) {
+    console.warn("No se pudo leer el historial de premios:", error);
+  }
+
+  if (datos.actual) datos.historial.push(datos.actual);
+
+  datos.actual = {
+    nombre: premio.nombre,
+    imagen,
+    texto: premio.texto,
+    fecha: new Date().toISOString()
+  };
+
+  try {
+    localStorage.setItem(clave, JSON.stringify(datos));
+  } catch (error) {
+    console.error("No se pudo guardar el historial de premios:", error);
+  }
+
+  tarjeta.src = imagen;
+  tarjeta.alt = "Premio conseguido: " + premio.nombre;
+  tarjeta.hidden = false;
 }
 
+
+function restaurarPremioActual() {
+  const tarjeta = document.getElementById("ruleta-premio-tarjeta");
+  if (!tarjeta) return;
+
+  try {
+    const datos = JSON.parse(
+      localStorage.getItem("ruleta_premios_historial_v1")
+    );
+
+    if (datos && datos.actual && datos.actual.imagen) {
+      tarjeta.src = datos.actual.imagen;
+      tarjeta.alt = "Premio conseguido: " + datos.actual.nombre;
+      tarjeta.hidden = false;
+    }
+  } catch (error) {
+    console.warn("No se pudo recuperar el último premio:", error);
+  }
+}
+
+restaurarPremioActual();
+
 async function girarRuleta() {
-  if (girando || !estadoValido || disponibles <= 0) return;
+  if (girando || !estadoValido || (!MODO_PRUEBAS_RULETA && disponibles <= 0)) return;
 
   girando = true;
   actualizarContador();
 
-  resultado.hidden = true;
-  secreto.hidden = true;
+
 
   if (estado) estado.textContent = "La ruleta está girando… ✨";
 
   try {
-    // Recuperamos la solicitud pendiente si hubo un fallo de conexión.
-    if (!solicitudPendiente) {
-      solicitudPendiente = sessionStorage.getItem(CLAVE_SOLICITUD_PENDIENTE);
+    // Las pruebas no crean solicitudes ni consumen tiradas definitivas.
+    if (!MODO_PRUEBAS_RULETA) {
       if (!solicitudPendiente) {
-        solicitudPendiente = crearRequestId();
-        sessionStorage.setItem(CLAVE_SOLICITUD_PENDIENTE, solicitudPendiente);
+        solicitudPendiente = sessionStorage.getItem(CLAVE_SOLICITUD_PENDIENTE);
+        if (!solicitudPendiente) {
+          solicitudPendiente = crearRequestId();
+          sessionStorage.setItem(CLAVE_SOLICITUD_PENDIENTE, solicitudPendiente);
+        }
       }
+
+      const usuario = auth.currentUser;
+      if (!usuario) throw new Error("Inicia sesión para girar la ruleta.");
     }
 
-    const usuario = auth.currentUser;
-    if (!usuario) throw new Error("Inicia sesión para girar la ruleta.");
-
-    const partes = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Europe/Madrid",
-      year: "numeric",
-      month: "2-digit"
-    }).formatToParts(new Date());
-    const valores = Object.fromEntries(partes.map(parte => [parte.type, parte.value]));
-    const mes = `${valores.year}-${valores.month}`;
-    const referencia = doc(db, "parejas", "nuestro-espacio", "ruletaSegura", `${usuario.uid}_${mes}`);
     const pesos = [30, 25, 20, 19, 1, 5];
+    let datos;
 
-    const datos = await runTransaction(db, async transaccion => {
+    if (MODO_PRUEBAS_RULETA) {
+      let sorteo = Math.random() * 100;
+      let indicePremio = pesos.findIndex(peso => {
+        sorteo -= peso;
+        return sorteo < 0;
+      });
+      if (indicePremio < 0) indicePremio = pesos.length - 1;
+      datos = { premio: premios[indicePremio].nombre, disponibles: Infinity };
+    } else {
+      const usuario = auth.currentUser;
+      const partes = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Madrid",
+        year: "numeric",
+        month: "2-digit"
+      }).formatToParts(new Date());
+      const valores = Object.fromEntries(partes.map(parte => [parte.type, parte.value]));
+      const mes = `${valores.year}-${valores.month}`;
+      const referencia = doc(db, "parejas", "nuestro-espacio", "ruletaSegura", `${usuario.uid}_${mes}`);
+
+      datos = await runTransaction(db, async transaccion => {
       const snapshot = await transaccion.get(referencia);
       const guardado = snapshot.exists() ? snapshot.data() : {};
       const giros = Array.isArray(guardado.giros) ? guardado.giros : [];
@@ -268,7 +380,8 @@ async function girarRuleta() {
       }, { merge: true });
 
       return { premio, disponibles: 2 - nuevosGiros.length };
-    });
+      });
+    }
 
     if (!datos || typeof datos.premio !== "string") {
       throw new Error("No se ha podido obtener un premio válido.");
@@ -284,8 +397,10 @@ async function girarRuleta() {
     }
 
     // La respuesta es valida: eliminamos la solicitud pendiente.
-    sessionStorage.removeItem(CLAVE_SOLICITUD_PENDIENTE);
-    solicitudPendiente = null;
+    if (!MODO_PRUEBAS_RULETA) {
+      sessionStorage.removeItem(CLAVE_SOLICITUD_PENDIENTE);
+      solicitudPendiente = null;
+    }
 
     const marcas = [...(capaGajos?.querySelectorAll(".ruleta-marca") || [])]
       .filter(marca => Number(marca.dataset.premioIndice) === indice);
@@ -295,7 +410,9 @@ async function girarRuleta() {
     if (marcas.length) {
       const marcaElegida = marcas[Math.floor(Math.random() * marcas.length)];
       const gajoIndice = Number(marcaElegida.dataset.gajoIndice);
-      const centroGajo = (gajoIndice + 0.5) * 9;
+      const x = Number(marcaElegida.dataset.x);
+      const y = Number(marcaElegida.dataset.y);
+      const centroGajo = (Math.atan2(x - 50, 50 - y) * 180 / Math.PI + 360) % 360;
       anguloFinal = (360 - centroGajo + 360) % 360;
     } else {
       const gradosAntes = pesos.slice(0, indice).reduce((a, b) => a + b, 0) * 3.6;
@@ -319,14 +436,7 @@ async function girarRuleta() {
         mostrarPremio(datos.premio);
 
         if (estado) {
-          estado.textContent = "¡Ya tenemos resultado! ❤️";
-        }
 
-        if (resultado) {
-          resultado.scrollIntoView({
-            behavior: "smooth",
-            block: "nearest"
-          });
         }
       } catch (error) {
         console.error("Error mostrando el premio:", error);
@@ -356,7 +466,7 @@ async function girarRuleta() {
 boton?.addEventListener("click", girarRuleta);
 
 onAuthStateChanged(auth, usuario => {
-  if (usuario) {
+  if (usuario || MODO_PRUEBAS_RULETA) {
     consultarEstado();
   } else {
     estadoValido = false;

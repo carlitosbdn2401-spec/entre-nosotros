@@ -13,6 +13,7 @@
   let section, overlay, layer, cards = [], buttons = [];
   let geometry = [], selected = null, step = 1, mode = 'mover';
   let editing = false, panel, toggle, status, observer;
+  let tarjetaAmpliada = null, estadoZoom = null, fondoZoom = null;
 
   const css = document.createElement('style');
   css.textContent = `
@@ -35,6 +36,33 @@
     }
     body.nh-editor-botones-activo .nh-boton-tarjeta {
       opacity:0!important;cursor:pointer;
+    }
+    .nh-boton-tarjeta.nh-texto-guardado {
+      opacity:1!important;
+      visibility:visible!important;
+      background:transparent!important;
+      background-image:none!important;
+      border:0!important;
+      box-shadow:none!important;
+      color:#fff6c7!important;
+      text-shadow:0 1px 3px rgba(0,0,0,.8)!important;
+      pointer-events:auto!important;
+    }
+    body.nh-editor-botones-activo .nh-boton-tarjeta.nh-texto-guardado {
+      opacity:1!important;
+      visibility:visible!important;
+    }
+    .nh-boton-tarjeta.nh-texto-guardado .nh-texto-tarjeta-guardado {
+      display:block!important;
+      width:100%!important;
+      max-height:100%!important;
+      overflow:hidden!important;
+      font-family:'Great Vibes',cursive!important;
+      font-size:inherit!important;
+      line-height:inherit!important;
+      white-space:pre-wrap!important;
+      overflow-wrap:anywhere!important;
+      text-align:center!important;
     }
     .nh-boton-tarjeta[data-forma="capsula"] {border-radius:999px}
     .nh-boton-tarjeta[data-forma="cuadrado"]:not(.nh-escribiendo):not(.nh-texto-guardado) {
@@ -168,195 +196,415 @@
   }
 
   function apply(i) {
+    if (tarjetaAmpliada !== null) return;
     const b = buttons[i], g = geometry[i];
     const card = cards[Math.floor(i / 4)];
     if (!b || !g || !card || !layer) return;
 
     const r = card.getBoundingClientRect();
     const o = layer.getBoundingClientRect();
-    b.style.left = (r.left - o.left + g.x) + 'px';
-    b.style.top = (r.top - o.top + g.y) + 'px';
-    b.style.width = g.w + 'px';
-    b.style.height = g.h + 'px';
+    const tarjetaIndex = Math.floor(i / 4);
+    const tipo = i % 4;
+    const ampliarArriba = tarjetaIndex === 0 && (tipo === 2 || tipo === 3);
+    const subirAcciones = (tarjetaIndex === 1 || tarjetaIndex === 2 || tarjetaIndex === 3) && (tipo === 2 || tipo === 3);
+    const ampliarEscritura = tarjetaIndex === 1 && tipo === 1;
+    const ajustarEscrituraCuatro = tarjetaIndex === 3 && tipo === 1;
+    const ampliarAccionesCuatro = tarjetaIndex === 3 && (tipo === 2 || tipo === 3);
+    const subirEscrituraCinco = tarjetaIndex === 4 && tipo === 1;
+    const subirAccionesCinco = tarjetaIndex === 4 && (tipo === 2 || tipo === 3);
+    const ajustarGuardarCinco = tarjetaIndex === 4 && tipo === 2;
+    const ajustarFotosCinco = tarjetaIndex === 4 && tipo === 3;
+
+    b.style.left = (r.left - o.left + g.x
+      - (ampliarEscritura ? 50 : 0)
+      + (ajustarGuardarCinco ? 20 : 0)) + 'px';
+    b.style.top = (r.top - o.top + g.y
+      - (ampliarArriba ? 10 : 0)
+      - (subirAcciones ? 60 : 0)
+      - (ampliarEscritura ? 60 : 0)
+      - (ampliarAccionesCuatro ? 10 : 0)
+      - (subirEscrituraCinco ? 50 : 0)
+      - (subirAccionesCinco ? 140 : 0)
+      + (ajustarEscrituraCuatro ? 10 : 0)
+      - (ajustarGuardarCinco ? 10 : 0)
+      - (ajustarFotosCinco ? 7 : 0)) + 'px';
+    b.style.width = (g.w
+      + (ampliarEscritura ? 100 : 0)
+      + (ajustarEscrituraCuatro ? 20 : 0)
+      - (ajustarGuardarCinco ? 10 : 0)
+      - (ajustarFotosCinco ? 20 : 0)) + 'px';
+    b.style.height = (g.h
+      + (ampliarArriba ? 10 : 0)
+      + (ampliarEscritura ? 100 : 0)
+      + (ajustarEscrituraCuatro ? 30 : 0)
+      + (ampliarAccionesCuatro ? 10 : 0)
+      - (tarjetaIndex === 4 && tipo === 1 ? 20 : 0)
+      + (ajustarGuardarCinco ? 20 : 0)
+      + (ajustarFotosCinco ? 14 : 0)) + 'px';
+
+    // Ajustes adicionales de tamaño y posición por tarjeta.
+    const ajustes = {
+      0: [
+        {x:-20, w:40},
+        {x:-20, y:-20, w:40, h:60},
+        {h:6},
+        {h:6}
+      ],
+      1: [
+        {x:-20, y:-15, w:40, h:-5},
+        {},
+        {x:0, y:55, w:0, h:10},
+        {x:0, y:55, w:0, h:10}
+      ],
+      2: [
+        {x:-20, y:-10, w:40, h:-5},
+        {x:-20, y:-50, w:40, h:110},
+        {y:50},
+        {y:50}
+      ],
+      3: [
+        {x:-20, h:7},
+        {x:-25, y:-10, w:40, h:10},
+        {y:50},
+        {y:50}
+      ],
+      4: [
+        {x:-30, w:60, h:5},
+        {x:-60, y:15, w:120, h:50},
+        {y:100},
+        {y:100}
+      ]
+    };
+
+    const ajuste = ajustes[tarjetaIndex][tipo];
+    if (ajuste.x) b.style.left = (parseFloat(b.style.left) + ajuste.x) + 'px';
+    if (ajuste.y) b.style.top = (parseFloat(b.style.top) + ajuste.y) + 'px';
+    if (ajuste.w) b.style.width = (parseFloat(b.style.width) + ajuste.w) + 'px';
+    if (ajuste.h) b.style.height = (parseFloat(b.style.height) + ajuste.h) + 'px';
+
+    // Segundo ajuste fino solicitado.
+    const retoques = {
+      0: [
+        {},
+        {x:-10, y:-5, w:20, h:10},
+        {},
+        {}
+      ],
+      1: [
+        {},
+        {h:40},
+        {},
+        {}
+      ],
+      2: [
+        {},
+        {x:-10, w:20, h:10},
+        {y:15},
+        {y:15}
+      ],
+      3: [
+        {w:30},
+        {x:-20, y:-10, w:20},
+        {y:15},
+        {y:15}
+      ],
+      4: [
+        {},
+        {x:-30, y:10, w:60, h:5},
+        {y:40},
+        {y:40}
+      ]
+    };
+
+    const retoque = retoques[tarjetaIndex][tipo];
+    if (retoque.x) b.style.left = (parseFloat(b.style.left) + retoque.x) + 'px';
+    if (retoque.y) b.style.top = (parseFloat(b.style.top) + retoque.y) + 'px';
+    if (retoque.w) b.style.width = (parseFloat(b.style.width) + retoque.w) + 'px';
+    if (retoque.h) b.style.height = (parseFloat(b.style.height) + retoque.h) + 'px';
+
+    // Fijar la geometría final de los botones normales con prioridad máxima.
+    ['left', 'top', 'width', 'height'].forEach(propiedad => {
+      const valor = b.style.getPropertyValue(propiedad);
+      b.style.setProperty(propiedad, valor, 'important');
+    });
+
+    const coloresNormales = {
+      entrar: 'rgba(150, 70, 190, 0.55)',
+      escribir: 'rgba(0, 130, 255, 0.48)',
+      guardar: 'rgba(0, 190, 90, 0.48)',
+      fotos: 'rgba(255, 135, 0, 0.48)'
+    };
+
+    b.style.setProperty('visibility', 'visible', 'important');
+    b.style.setProperty('opacity', '0', 'important');
+    b.style.setProperty('background', 'transparent', 'important');
+    b.style.setProperty('border', '0', 'important');
+    b.style.setProperty('color', 'transparent', 'important');
+    b.style.setProperty('text-shadow', 'none', 'important');
+    b.style.setProperty('box-shadow', 'none', 'important');
+    b.style.setProperty('pointer-events', 'auto', 'important');
   }
 
-  function updateStatus(message) {
-    if (!status) return;
-    status.textContent = message || (
-      selected === null
-        ? 'Toca uno de los 20 botones para seleccionarlo'
-        : `Tarjeta ${Math.floor(selected / 4) + 1} · ${tipos[selected % 4].nombre}`
+
+  function guardarEstiloInline(elemento) {
+    return { elemento, estilo: elemento.getAttribute('style') };
+  }
+
+  function restaurarEstiloInline(registro) {
+    if (!registro) return;
+    if (registro.estilo === null) {
+      registro.elemento.removeAttribute('style');
+    } else {
+      registro.elemento.setAttribute('style', registro.estilo);
+    }
+  }
+
+
+  // Coordenadas independientes del zoom, recuperadas de los JSON.
+  // No modifican las posiciones de los botones de la pantalla principal.
+  const ZOOM_GEOMETRY = [
+    {
+      escribir:{x:25.8848,y:26.5672,w:52.4234,h:30.0781},
+      guardar:{x:5.79904,y:79.2258,w:39.9969,h:15.038},
+      fotos:{x:54.3979,y:79.2258,w:39.9969,h:15.038}
+    },
+    {
+      escribir:{x:37.16427,y:27.7728,w:51.6645,h:51.924},
+      guardar:{x:6.52022,y:83.8884,w:39.9972,h:11.9627},
+      fotos:{x:54.369,y:84.4811,w:39.9972,h:11.0736}
+    },
+    {
+      escribir:{x:20.3248,y:29.6829,w:60.5467,h:54.715},
+      guardar:{x:3.99644,y:84.7026,w:40,h:8.99871},
+      fotos:{x:54.9991,y:84.7026,w:40,h:8.99871}
+    },
+    {
+      escribir:{x:22.5387,y:58.5947,w:58.4384,h:40.2067},
+      guardar:{x:6.99765,y:77.1722,w:39.9972,h:17.1387},
+      fotos:{x:51.3742,y:77.6349,w:39.9972,h:16.676}
+    },
+    {
+      escribir:{x:20.55594,y:83.8874,w:59.9688,h:36.7405},
+      guardar:{x:7.05272,y:75.5245,w:39.9993,h:17.7913},
+      fotos:{x:52.2508,y:75.9641,w:38.4728,h:17.7913}
+    }
+  ];
+
+  function abrirZoomTarjeta(ci, tipoSolicitado = 'escribir') {
+    if (tarjetaAmpliada !== null && tarjetaAmpliada !== ci) {
+      cerrarZoomTarjeta();
+    }
+
+    if (tarjetaAmpliada === ci && fondoZoom) {
+      return fondoZoom.querySelector(
+        `.nh-zoom-independiente-boton[data-tipo="${tipoSolicitado}"]`
+      );
+    }
+
+    const tarjeta = cards[ci];
+    if (!tarjeta) return null;
+
+    const original = tarjeta.getBoundingClientRect();
+    if (!original.width || !original.height) return null;
+
+    tarjetaAmpliada = ci;
+
+    const ventana = document.createElement('div');
+    ventana.className = 'nh-zoom-independiente';
+    Object.assign(ventana.style, {
+      position: 'fixed',
+      inset: '0',
+      zIndex: '999999',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: '12px',
+      boxSizing: 'border-box',
+      background: 'rgba(0,0,0,.92)',
+      overflow: 'auto'
+    });
+
+    const marco = document.createElement('div');
+    Object.assign(marco.style, {
+      position: 'relative',
+      display: 'inline-block',
+      width: 'fit-content',
+      maxWidth: '96vw',
+      maxHeight: ci === 4 ? 'none' : '88vh',
+      lineHeight: '0'
+    });
+
+    const imagen = document.createElement('img');
+    imagen.src = tarjeta.currentSrc || tarjeta.src;
+    imagen.alt = `Tarjeta ${ci + 1}`;
+    Object.assign(imagen.style, {
+      display: 'block',
+      width: 'auto',
+      height: 'auto',
+      maxWidth: '96vw',
+      maxHeight: '88vh',
+      objectFit: 'contain',
+      pointerEvents: 'none'
+    });
+
+    const ampliarImagenTarjeta5 = () => {
+      if (ci !== 4) return;
+
+      const rect = imagen.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      imagen.style.maxHeight = 'none';
+      imagen.style.width = `${rect.width}px`;
+      imagen.style.height = `${rect.height + 130}px`;
+      imagen.style.objectFit = 'fill';
+    };
+
+    if (ci === 4) {
+      imagen.addEventListener('load', ampliarImagenTarjeta5);
+    }
+
+    marco.appendChild(imagen);
+    ventana.appendChild(marco);
+
+    if (ci === 4 && imagen.complete && imagen.naturalWidth) {
+      ampliarImagenTarjeta5();
+    }
+
+    const definiciones = [
+      { tipo: 'escribir', nombre: 'Escribir recuerdo', color: 'rgba(0,130,255,.48)' },
+      { tipo: 'guardar', nombre: 'Guardar recuerdo', color: 'rgba(0,190,90,.48)' },
+      { tipo: 'fotos', nombre: 'Añadir fotografías', color: 'rgba(255,135,0,.48)' }
+    ];
+
+    definiciones.forEach(def => {
+      const geometriaZoom = ZOOM_GEOMETRY[ci]?.[def.tipo];
+      if (!geometriaZoom) return;
+
+      const boton = document.createElement('div');
+      boton.className = 'nh-boton-tarjeta nh-zoom-independiente-boton';
+      boton.dataset.card = String(ci);
+      boton.dataset.tipo = def.tipo;
+      boton.textContent =
+        def.tipo === 'guardar' || def.tipo === 'fotos'
+          ? ''
+          : def.nombre;
+      boton.setAttribute('role', 'button');
+      boton.setAttribute('tabindex', '0');
+      boton.setAttribute('aria-label', `Tarjeta ${ci + 1}: ${def.nombre}`);
+
+      Object.assign(boton.style, {
+        position: 'absolute',
+        left: ci === 0 && def.tipo === 'escribir'
+          ? `calc(${geometriaZoom.x}% - 40px)`
+          : ci === 1 && def.tipo === 'escribir'
+            ? `calc(${geometriaZoom.x}% - 100px)`
+            : ci === 2 && def.tipo === 'escribir'
+              ? `calc(${geometriaZoom.x}% - 35px)`
+              : ci === 3 && def.tipo === 'escribir'
+        ? `calc(${geometriaZoom.x}% - 40px)`
+        : ci === 4 && def.tipo === 'escribir'
+        ? `calc(${geometriaZoom.x}% - 60px)`
+        : `${geometriaZoom.x}%`,
+        top: ci === 1 && def.tipo === 'escribir'
+          ? `calc(${geometriaZoom.y}% - 50px)`
+          : ci === 2 && def.tipo === 'escribir'
+        ? `calc(${geometriaZoom.y}% - 60px)`
+        : ci === 3 && def.tipo === 'escribir'
+        ? `calc(${geometriaZoom.y}% - 70px)`
+        : ci === 4 && def.tipo === 'escribir'
+        ? `calc(${geometriaZoom.y}% - 150px)`
+        : `${geometriaZoom.y}%`,
+        width: ci === 0 && def.tipo === 'escribir'
+          ? `calc(${geometriaZoom.w}% + 65px)`
+          : ci === 1 && def.tipo === 'escribir'
+            ? `calc(${geometriaZoom.w}% + 100px)`
+            : ci === 2 && def.tipo === 'escribir'
+              ? `calc(${geometriaZoom.w}% + 65px)`
+              : ci === 3 && def.tipo === 'escribir'
+        ? `calc(${geometriaZoom.w}% + 60px)`
+        : ci === 4 && def.tipo === 'escribir'
+        ? `calc(${geometriaZoom.w}% + 110px)`
+        : `${geometriaZoom.w}%`,
+        height: ci === 0 && def.tipo === 'escribir'
+          ? `calc(${geometriaZoom.h}% + 55px)`
+          : ci === 1 && def.tipo === 'escribir'
+            ? `calc(${geometriaZoom.h}% + 50px)`
+            : ci === 2 && def.tipo === 'escribir'
+        ? `calc(${geometriaZoom.h}% + 40px)`
+        : ci === 3 && def.tipo === 'escribir'
+        ? `calc(${geometriaZoom.h}% + 10px)`
+        : ci === 4 && def.tipo === 'escribir'
+        ? `calc(${geometriaZoom.h}% + 20px)`
+        : `${geometriaZoom.h}%`,
+        boxSizing: 'border-box',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '2px 5px',
+        border: '0',
+        borderRadius: '0',
+        background: 'transparent',
+        color: 'white',
+        fontFamily: "'Great Vibes', cursive",
+        fontSize: 'clamp(13px,3vw,22px)',
+        lineHeight: '1.05',
+        textAlign: 'center',
+        textShadow: '0 1px 3px black',
+        boxShadow: 'none',
+        opacity: '1',
+        visibility: 'visible',
+        zIndex: '2',
+        pointerEvents: 'auto',
+        touchAction: 'manipulation',
+        transform: 'none'
+      });
+
+      const ejecutar = event => {
+        event.preventDefault();
+        event.stopPropagation();
+        window.dispatchEvent(new CustomEvent('nh:tarjeta-accion', {
+          detail: { card: ci, type: def.tipo, button: boton }
+        }));
+      };
+
+      boton.addEventListener('click', ejecutar);
+      boton.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') ejecutar(event);
+      });
+
+      boton.style.setProperty('opacity', '1', 'important');
+      boton.style.setProperty('visibility', 'visible', 'important');
+      boton.style.setProperty('display', 'flex', 'important');
+
+      marco.appendChild(boton);
+    });
+
+    document.body.appendChild(ventana);
+    fondoZoom = ventana;
+
+    return ventana.querySelector(
+      `.nh-zoom-independiente-boton[data-tipo="${tipoSolicitado}"]`
     );
   }
 
-  function select(i) {
-    buttons.forEach(b => b.classList.remove('nh-seleccionado'));
-    selected = i;
-    if (i !== null && buttons[i]) {
-      buttons[i].classList.add('nh-seleccionado');
+  function cerrarZoomTarjeta() {
+    if (fondoZoom) fondoZoom.remove();
+
+    fondoZoom = null;
+    estadoZoom = null;
+    tarjetaAmpliada = null;
+  }
+
+  window.NHZoomTarjetas = {
+    abrir: abrirZoomTarjeta,
+    cerrar: cerrarZoomTarjeta
+  };
+
+  window.addEventListener('nh:tarjeta-guardado', evento => {
+    if (tarjetaAmpliada === evento.detail?.card) {
+      cerrarZoomTarjeta();
     }
-    updateStatus();
-  }
-
-  function change(dx, dy) {
-    if (selected === null) {
-      updateStatus('Primero selecciona un botón de una tarjeta');
-      return;
-    }
-
-    const g = geometry[selected];
-    if (!g) return;
-
-    if (mode === 'mover') {
-      g.x += dx * step;
-      g.y += dy * step;
-    } else if (mode === 'aumentar') {
-      if (dx < 0) { g.x -= step; g.w += step; }
-      if (dx > 0) { g.w += step; }
-      if (dy < 0) { g.y -= step; g.h += step; }
-      if (dy > 0) { g.h += step; }
-    } else {
-      if (dx < 0) {
-        const amount = Math.min(step, Math.max(0, g.w - 12));
-        g.x += amount;
-        g.w -= amount;
-      }
-      if (dx > 0) g.w = Math.max(12, g.w - step);
-      if (dy < 0) {
-        const amount = Math.min(step, Math.max(0, g.h - 12));
-        g.y += amount;
-        g.h -= amount;
-      }
-      if (dy > 0) g.h = Math.max(12, g.h - step);
-    }
-
-    g.w = Math.max(12, g.w);
-    g.h = Math.max(12, g.h);
-    apply(selected);
-  }
-
-  function save() {
-    try {
-      const result = geometry.map((g, i) => {
-        const r = cards[Math.floor(i / 4)].getBoundingClientRect();
-        return {
-          x:g.x / r.width * 100,
-          y:g.y / r.height * 100,
-          w:g.w / r.width * 100,
-          h:g.h / r.height * 100
-        };
-      });
-      localStorage.setItem(KEY, JSON.stringify(result));
-      updateStatus('Las 20 posiciones se han guardado correctamente');
-    } catch (_) {
-      updateStatus('No se pudieron guardar los cambios');
-    }
-  }
-
-  function addButton(parent, label, action, active = false, extraClass = '') {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = label;
-    if (active) b.classList.add('active');
-    if (extraClass) b.classList.add(extraClass);
-    b.addEventListener('click', action);
-    parent.appendChild(b);
-    return b;
-  }
-
-  function createEditor() {
-    if (panel) return;
-
-    toggle = document.createElement('button');
-    toggle.type = 'button';
-    toggle.className = 'nh-editor-botones-toggle';
-    toggle.textContent = 'Editar 20 botones';
-    toggle.hidden = true;
-    document.body.appendChild(toggle);
-
-    panel = document.createElement('div');
-    panel.className = 'nh-editor-botones-panel';
-    panel.hidden = true;
-    panel.innerHTML = `
-      <div class="nh-editor-botones-cabecera">
-        <div class="nh-editor-botones-titulo">Ajustar botones de las cinco tarjetas</div>
-        <button type="button" class="nh-editor-botones-cerrar" aria-label="Cerrar editor">×</button>
-      </div>
-      <div class="nh-editor-botones-status"></div>
-      <div class="nh-editor-botones-controles">
-        <div class="nh-editor-botones-grupo nh-editor-botones-modos"></div>
-        <div class="nh-editor-botones-grupo nh-editor-botones-pasos"></div>
-        <div class="nh-editor-botones-cruceta">
-          <span></span><button type="button" data-dir="up" aria-label="Arriba">↑</button><span></span>
-          <button type="button" data-dir="left" aria-label="Izquierda">←</button>
-          <button type="button" data-dir="down" aria-label="Abajo">↓</button>
-          <button type="button" data-dir="right" aria-label="Derecha">→</button>
-        </div>
-        <button type="button" class="nh-editor-botones-guardar">Guardar</button>
-      </div>
-    `;
-    document.body.appendChild(panel);
-
-    status = panel.querySelector('.nh-editor-botones-status');
-
-    const modes = panel.querySelector('.nh-editor-botones-modos');
-    [['Mover','mover'],['Aumentar','aumentar'],['Disminuir','disminuir']]
-      .forEach(([label, value]) => {
-        addButton(modes, label, event => {
-          mode = value;
-          modes.querySelectorAll('button').forEach(b =>
-            b.classList.toggle('active', b === event.currentTarget)
-          );
-          updateStatus();
-        }, value === 'mover');
-      });
-
-    const steps = panel.querySelector('.nh-editor-botones-pasos');
-    [1,3,5].forEach(value => {
-      addButton(steps, value + ' px', event => {
-        step = value;
-        steps.querySelectorAll('button').forEach(b =>
-          b.classList.toggle('active', b === event.currentTarget)
-        );
-        updateStatus(`Paso seleccionado: ${value} píxeles`);
-      }, value === 1);
-    });
-
-    panel.querySelectorAll('[data-dir]').forEach(b => {
-      b.addEventListener('click', () => {
-        const dir = b.dataset.dir;
-        change(
-          dir === 'left' ? -1 : dir === 'right' ? 1 : 0,
-          dir === 'up' ? -1 : dir === 'down' ? 1 : 0
-        );
-      });
-    });
-
-    panel.querySelector('.nh-editor-botones-guardar')
-      .addEventListener('click', save);
-    panel.querySelector('.nh-editor-botones-cerrar')
-      .addEventListener('click', closeEditor);
-
-    toggle.addEventListener('click', openEditor);
-  }
-
-  function openEditor() {
-    if (!visible(section)) return;
-    editing = true;
-    panel.hidden = false;
-    toggle.hidden = true;
-    document.body.classList.add('nh-editor-botones-activo');
-    select(null);
-  }
-
-  function closeEditor() {
-    editing = false;
-    selected = null;
-    buttons.forEach(b => b.classList.remove('nh-seleccionado'));
-    document.body.classList.remove('nh-editor-botones-activo');
-    if (panel) panel.hidden = true;
-    if (toggle) toggle.hidden = !visible(section);
-  }
+  });
 
   function build() {
     section = document.querySelector(SECTION);
@@ -382,8 +630,9 @@
     cards.forEach((card, ci) => {
       tipos.forEach((tipo, ti) => {
         const i = ci * 4 + ti;
-        const b = document.createElement('button');
-        b.type = 'button';
+        const b = document.createElement('div');
+        b.setAttribute('role', 'button');
+        b.setAttribute('tabindex', '0');
         b.className = 'nh-boton-tarjeta';
         b.dataset.card = ci;
         b.dataset.tipo = tipo.id;
@@ -391,18 +640,28 @@
         b.textContent = tipo.nombre;
         b.setAttribute('aria-label', `Tarjeta ${ci + 1}: ${tipo.nombre}`);
 
-        b.addEventListener('click', event => {
+        const ejecutarAccion = event => {
           event.preventDefault();
           event.stopPropagation();
 
-          if (editing) {
-            select(i);
+          if (tipo.id === 'entrar') {
+            window.dispatchEvent(new CustomEvent('nh:tarjeta-accion', {
+              detail:{card:ci, type:tipo.id, button:b}
+            }));
             return;
           }
 
+          const botonNuevo = abrirZoomTarjeta(ci, tipo.id);
+          if (!botonNuevo) return;
+
           window.dispatchEvent(new CustomEvent('nh:tarjeta-accion', {
-            detail:{card:ci, type:tipo.id, button:b}
+            detail:{card:ci, type:tipo.id, button:botonNuevo}
           }));
+        };
+
+        b.addEventListener('click', ejecutarAccion);
+        b.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') ejecutarAccion(event);
         });
 
         layer.appendChild(b);
@@ -411,41 +670,37 @@
     });
 
     buttons.forEach((_, i) => apply(i));
+    window.dispatchEvent(new Event('nh:tarjetas-listas'));
     return true;
   }
 
   function scan() {
-    createEditor();
-
     const currentSection = document.querySelector(SECTION);
+
     if (currentSection !== section) {
       section = currentSection;
+      buttons = [];
+      layer = null;
     }
 
-    if (!visible(section)) {
-      if (editing) closeEditor();
-      toggle.hidden = true;
-      return;
-    }
+    if (!visible(section)) return;
 
     if (!buttons.length || !layer || !layer.isConnected) {
       build();
     }
-
-    if (!editing) toggle.hidden = false;
   }
 
   function start() {
-    createEditor();
     scan();
 
     document.addEventListener('vista-cambiada', () => {
-      window.setTimeout(scan, 0);
+      window.setTimeout(scan, 80);
     });
 
     window.addEventListener('resize', () => {
-      if (editing) return;
-      if (visible(section)) buttons.forEach((_, i) => apply(i));
+      if (visible(section)) {
+        buttons.forEach((_, i) => apply(i));
+      }
     });
   }
 

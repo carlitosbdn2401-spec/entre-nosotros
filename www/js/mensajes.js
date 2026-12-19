@@ -163,12 +163,15 @@ function escaparYMostrarMensajes(documentos) {
     const tarjetaMensaje = document.createElement("div");
     tarjetaMensaje.style.cssText =
       "margin:10px 0;padding:14px;border-radius:15px;box-sizing:border-box;position:relative;background-color:transparent;background-image:linear-gradient(90deg,transparent,#F7D9A5,transparent),linear-gradient(90deg,transparent,#F7D9A5,transparent);background-size:68% 1px,68% 1px;background-position:center top,center bottom;background-repeat:no-repeat;border:2px solid #D4AF37;box-shadow:inset 0 1px 0 rgba(255,250,220,.98),inset 0 2px 3px rgba(255,239,190,.42),inset 0 -1px 0 rgba(255,248,210,.98),inset 0 -2px 3px rgba(120,83,19,.55),inset 0 0 0 1px rgba(255,230,150,.38),0 1px 0 rgba(255,231,160,.65),0 3px 0 #9A7426,0 5px 0 #4A321B,0 9px 16px rgba(0,0,0,.48),0 0 9px rgba(232,194,91,.22);";
-    // Alternar fondos sin modificar el diseño de las tarjetas.
+    // Las cartitas transparentes dejan ver el fondo de la interfaz.
+    tarjetaMensaje.style.setProperty("background-color", "transparent", "important");
+
+    // Alternar fondos: JPG en una y transparente en la siguiente.
     if (indice % 2 === 0) {
       tarjetaMensaje.style.backgroundImage =
         "linear-gradient(90deg,transparent,#F7D9A5,transparent)," +
         "linear-gradient(90deg,transparent,#F7D9A5,transparent)," +
-        "url('/assets/nuestra-historia/Fondo.jpg')";
+        "url('/assets/nuestra-historia/Fondo.webp')";
       tarjetaMensaje.style.backgroundSize = "68% 1px,68% 1px,cover";
       tarjetaMensaje.style.backgroundPosition = "center top,center bottom,center";
       tarjetaMensaje.style.backgroundRepeat = "no-repeat,no-repeat,no-repeat";

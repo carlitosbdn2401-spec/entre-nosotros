@@ -1,11 +1,5 @@
-
-/*
- * GALERÍA: DISTRIBUCIÓN POR FILAS CON LÍMITES DE COMPOSICIÓN.
- * Máximo 2 horizontales, 3 verticales o 1 de cada orientación.
- * Las posiciones guardadas nunca se modifican.
- */
-
 const ANCHO_PAGINA = 688;
+const MARGEN_IZQUIERDO = 27;
 const MARGEN_DERECHO = 27;
 const SEPARACION = 4;
 
@@ -14,205 +8,238 @@ const VERTICAL = Object.freeze({ w: 107.33, h: 152.87 });
 
 function tamanoFoto(foto) {
   return Number(foto.anchoOriginal) >= Number(foto.altoOriginal)
-    ? HORIZONTAL
-    : VERTICAL;
-}
-
-function esHorizontal(foto) {
-  return Number(foto.anchoOriginal) >= Number(foto.altoOriginal);
-}
-
-function posicionGuardada(foto) {
-  return foto.galeriaPosicion || foto.entrada?.galeriaPosicion || null;
-}
-
-function numeroPagina(posicion) {
-  const n = Number(posicion.pagina);
-  return Number.isInteger(n) && n >= 0 ? n : 0;
-}
-
-function crearFila(y, reservarIndice = false) {
-  return {
-    y,
-    derecha: reservarIndice ? 195.51 : 27,
-    reservarIndice,
-    inferior: y,
-    horizontales: 0,
-    verticales: 0,
-    tipoInicial: null,
-    elementos: []
-  };
-}
-
-function puedeEntrar(fila, horizontal) {
-  if (!fila.tipoInicial) return true;
-
-  // Última fila con índice reservado:
-  // solo 1 horizontal o 2 verticales, sin mezclar.
-  if (fila.reservarIndice) {
-    if (horizontal) return fila.horizontales === 0 && fila.verticales === 0;
-    return fila.horizontales === 0 && fila.verticales < 2;
-  }
-
-  // Una fila mixta de una horizontal y una vertical queda completa.
-  if (fila.horizontales > 0 && fila.verticales > 0) return false;
-
-  if (fila.tipoInicial === 'H') {
-    if (horizontal) return fila.horizontales < 2 && fila.verticales === 0;
-    return fila.horizontales === 1 && fila.verticales === 0;
-  }
-
-  if (fila.tipoInicial === 'V') {
-    if (!horizontal) return fila.verticales < 3 && fila.horizontales === 0;
-    return fila.verticales === 1 && fila.horizontales === 0;
-  }
-
-  return false;
-}
-
-function registrarEnFila(fila, posicion, horizontal) {
-  if (!fila.tipoInicial) {
-    fila.tipoInicial = horizontal ? 'H' : 'V';
-  }
-
-  if (horizontal) fila.horizontales++;
-  else fila.verticales++;
-
-  fila.elementos.push(posicion);
-  fila.derecha = Math.max(fila.derecha, posicion.x + posicion.w + SEPARACION);
-  fila.inferior = Math.max(fila.inferior, posicion.y + posicion.h);
+    ? { ...HORIZONTAL, orientacion: "H" }
+    : { ...VERTICAL, orientacion: "V" };
 }
 
 export function distribuirGaleriaNueva(
   fotos,
   altoDisponible,
   anchoDisponible,
-  inicioX = 27,
+  inicioX = MARGEN_IZQUIERDO,
   inicioY = 151
 ) {
-  const paginas = [];
-  const filasPorPagina = [];
+  const paginas = [[]];
+  const limiteDerecho = ANCHO_PAGINA - MARGEN_DERECHO;
+  const limiteInferior = inicioY + altoDisponible;
+  const anchoUtil = limiteDerecho - inicioX;
 
-  function asegurarPagina(indice) {
-    while (paginas.length <= indice) {
-      paginas.push([]);
-      filasPorPagina.push([]);
-    }
+  let pagina = 0;
+  let filas = [];
+  let filaActual = crearFila();
+
+  function crearFila() {
+    return { fotos: [], ancho: 0, x: inicioX };
   }
 
-  // Recuperar las posiciones anteriores sin cambiarlas.
-  let ultimaPagina = 0;
+  function nuevaFila() {
+    if (filaActual.fotos.length) filas.push(filaActual);
+    filaActual = crearFila();
+  }
 
-  for (const foto of fotos) {
-    const guardada = posicionGuardada(foto);
-    if (!guardada) continue;
+  function nuevaPagina() {
+    pagina++;
+    paginas[pagina] = [];
+    filas = [];
+    filaActual = crearFila();
+  }
 
-    const pagina = numeroPagina(guardada);
-    asegurarPagina(pagina);
-    ultimaPagina = Math.max(ultimaPagina, pagina);
+  function puedeAnadir(orientacion, ancho) {
+    const anteriores = filaActual.fotos;
+    const verticales = anteriores.filter(p => p.orientacion === "V").length;
+    const horizontales = anteriores.filter(p => p.orientacion === "H").length;
 
-    const posicion = {
-      x: Number(guardada.x),
-      y: Number(guardada.y),
-      w: Number(guardada.w),
-      h: Number(guardada.h),
-      foto
-    };
+    let permitido = anteriores.length === 0;
 
-    paginas[pagina].push(posicion);
+    if (orientacion === "V" && horizontales === 0 && verticales < 3) {
+      permitido = true;
+    }
 
-    let fila = filasPorPagina[pagina].find(
-      f => Math.abs(f.y - posicion.y) < 1
+    if (orientacion === "H" && verticales === 0 && horizontales < 2) {
+      permitido = true;
+    }
+
+    if (
+      anteriores.length === 1 &&
+      ((orientacion === "V" && horizontales === 1) ||
+       (orientacion === "H" && verticales === 1))
+    ) {
+      permitido = true;
+    }
+
+    const anchoTotal = filaActual.ancho === 0
+      ? ancho
+      : filaActual.ancho + SEPARACION + ancho;
+
+    return permitido && anchoTotal <= anchoUtil;
+  }
+
+  // Localiza la fotografía inmediatamente superior en la misma
+  // zona horizontal. No utiliza el borde global de la fila.
+  function buscarFotoSuperior(x, w, posiciones) {
+    const centro = x + w / 2;
+    const derecha = x + w;
+    const candidatas = [];
+
+    for (const anterior of posiciones) {
+      const solapamiento =
+        Math.min(derecha, anterior.x + anterior.w) -
+        Math.max(x, anterior.x);
+
+      if (solapamiento <= 0) continue;
+
+      candidatas.push({
+        foto: anterior,
+        contieneCentro:
+          centro >= anterior.x &&
+          centro <= anterior.x + anterior.w,
+        solapamiento
+      });
+    }
+
+    if (!candidatas.length) return null;
+
+    const centrales = candidatas.filter(c => c.contieneCentro);
+    const grupo = centrales.length ? centrales : candidatas;
+
+    grupo.sort((a, b) => {
+      if (!centrales.length && b.solapamiento !== a.solapamiento) {
+        return b.solapamiento - a.solapamiento;
+      }
+
+      return (b.foto.y + b.foto.h) - (a.foto.y + a.foto.h);
+    });
+
+    return grupo[0].foto;
+  }
+
+  function calcularY(x, w, posiciones) {
+    const superior = buscarFotoSuperior(x, w, posiciones);
+
+    return superior
+      ? superior.y + superior.h + SEPARACION
+      : inicioY;
+  }
+
+  // Zona protegida del Índice.
+  const zonaIndice = {
+    x: MARGEN_IZQUIERDO,
+    y: inicioY + (VERTICAL.h * 3) + (SEPARACION * 2),
+    w: VERTICAL.w,
+    h: HORIZONTAL.h
+  };
+
+  let fotosDerechaIndice = [];
+
+  function invadeIndice(x, y, w, h) {
+    return x < zonaIndice.x + zonaIndice.w &&
+      x + w > zonaIndice.x &&
+      y < zonaIndice.y + zonaIndice.h &&
+      y + h > zonaIndice.y;
+  }
+
+  function colisionConFoto(x, y, w, h, posiciones) {
+    return posiciones.some(p =>
+      x < p.x + p.w + SEPARACION &&
+      x + w + SEPARACION > p.x &&
+      y < p.y + p.h + SEPARACION &&
+      y + h + SEPARACION > p.y
     );
-
-    if (!fila) {
-      fila = crearFila(posicion.y);
-      filasPorPagina[pagina].push(fila);
-    }
-
-    registrarEnFila(fila, posicion, esHorizontal(foto));
   }
 
-  // Ordenar las filas recuperadas de arriba abajo.
-  for (const filas of filasPorPagina) {
-    filas.sort((a, b) => a.y - b.y);
+  function cabeDerechaIndice(x, y, tamano) {
+    return x >= zonaIndice.x + zonaIndice.w + SEPARACION &&
+      x + tamano.w <= limiteDerecho &&
+      y + tamano.h <= limiteInferior &&
+      !colisionConFoto(x, y, tamano.w, tamano.h, paginas[pagina]);
   }
 
-  // Incorporar nuevas fotos en orden de subida.
   for (const foto of fotos) {
-    if (posicionGuardada(foto)) continue;
-
     const tamano = tamanoFoto(foto);
-    const horizontal = esHorizontal(foto);
-    let pagina = ultimaPagina;
 
-    asegurarPagina(pagina);
-
-    let filas = filasPorPagina[pagina];
-    let fila = filas.length ? filas[filas.length - 1] : null;
-
-    let puedeUsarFila = fila && puedeEntrar(fila, horizontal);
-
-    if (puedeUsarFila) {
-      const x = fila.derecha;
-      puedeUsarFila =
-        x + tamano.w <= ANCHO_PAGINA - MARGEN_DERECHO + 0.001 &&
-        fila.y + tamano.h <= inicioY + altoDisponible + 0.001;
+    if (!puedeAnadir(tamano.orientacion, tamano.w)) {
+      nuevaFila();
     }
 
-    if (!puedeUsarFila) {
-      const y = fila
-        ? fila.inferior + SEPARACION
-        : inicioY;
+    let x;
+    let y;
+    let colocadaDerechaIndice = false;
 
-      if (y + tamano.h > inicioY + altoDisponible + 0.001) {
-        pagina++;
-        asegurarPagina(pagina);
-        filas = filasPorPagina[pagina];
-        fila = null;
-      } else {
-        fila = null;
-      }
+    if (fotosDerechaIndice.length) {
+      const anteriorIndice = fotosDerechaIndice[fotosDerechaIndice.length - 1];
 
-      if (!fila) {
-        const nuevaY = filas.length
-          ? Math.max(inicioY, filas[filas.length - 1].inferior + SEPARACION)
-          : inicioY;
+      // A la derecha del Índice solo se admite:
+      // una horizontal, o dos verticales.
+      const segundaVertical =
+        fotosDerechaIndice.length === 1 &&
+        anteriorIndice.orientacion === "V" &&
+        tamano.orientacion === "V";
 
-        if (nuevaY + tamano.h > inicioY + altoDisponible + 0.001) {
-          throw new Error("La fotografía no cabe en la nueva página.");
+      if (segundaVertical) {
+        x = anteriorIndice.x + anteriorIndice.w + SEPARACION;
+        y = calcularY(x, tamano.w, paginas[pagina]);
+
+        if (cabeDerechaIndice(x, y, tamano)) {
+          colocadaDerechaIndice = true;
+        } else {
+          nuevaPagina();
+          fotosDerechaIndice = [];
+          x = inicioX;
+          y = inicioY;
         }
-
-        const finalPagina = inicioY + altoDisponible;
-        const reservarIndice =
-          nuevaY + tamano.h + SEPARACION + tamano.h >
-          finalPagina + 0.001;
-
-        fila = crearFila(nuevaY, reservarIndice);
-        filas.push(fila);
+      } else {
+        nuevaPagina();
+        fotosDerechaIndice = [];
+        x = inicioX;
+        y = inicioY;
       }
-    }
+    } else {
+      x = filaActual.x;
+      y = calcularY(x, tamano.w, paginas[pagina]);
 
-    const x = fila.elementos.length
-      ? fila.derecha
-      : (fila.reservarIndice
-          ? (horizontal ? 195.51 : 139)
-          : inicioX);
+      if (invadeIndice(x, y, tamano.w, tamano.h)) {
+        nuevaFila();
 
-    if (x + tamano.w > ANCHO_PAGINA - MARGEN_DERECHO + 0.001) {
-      throw new Error("La fotografía supera el margen derecho.");
+        x = zonaIndice.x + zonaIndice.w + SEPARACION;
+        y = calcularY(x, tamano.w, paginas[pagina]);
+
+        if (cabeDerechaIndice(x, y, tamano)) {
+          colocadaDerechaIndice = true;
+        } else {
+          nuevaPagina();
+          fotosDerechaIndice = [];
+          x = inicioX;
+          y = inicioY;
+        }
+      } else if (y + tamano.h > limiteInferior) {
+        nuevaPagina();
+        fotosDerechaIndice = [];
+        x = inicioX;
+        y = inicioY;
+      }
     }
 
     const posicion = {
       x: Number(x.toFixed(2)),
-      y: Number(fila.y.toFixed(2)),
+      y: Number(y.toFixed(2)),
       w: tamano.w,
       h: tamano.h,
+      orientacion: tamano.orientacion,
       foto
     };
 
+    if (colocadaDerechaIndice) {
+      fotosDerechaIndice.push(posicion);
+    }
+
     paginas[pagina].push(posicion);
-    registrarEnFila(fila, posicion, horizontal);
+    filaActual.fotos.push(posicion);
+
+    filaActual.ancho = filaActual.ancho === 0
+      ? tamano.w
+      : filaActual.ancho + SEPARACION + tamano.w;
+
+    filaActual.x = x + tamano.w + SEPARACION;
 
     if (foto.entrada) {
       foto.entrada.galeriaPosicion = {
@@ -222,22 +249,19 @@ export function distribuirGaleriaNueva(
         h: posicion.h,
         pagina
       };
+
       foto._galeriaPosicionNueva = true;
     }
 
-    console.log(
-      "[GALERIA_POSICION_REAL]",
-      JSON.stringify({
-        orden: foto.orden,
-        pagina,
-        x: posicion.x,
-        y: posicion.y,
-        w: posicion.w,
-        h: posicion.h
-      })
-    );
-
-    ultimaPagina = pagina;
+    console.log("[GALERIA_POSICION_REAL]", JSON.stringify({
+      orden: foto.orden,
+      orientacion: posicion.orientacion,
+      pagina,
+      x: posicion.x,
+      y: posicion.y,
+      w: posicion.w,
+      h: posicion.h
+    }));
   }
 
   return paginas;

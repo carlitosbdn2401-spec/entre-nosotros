@@ -1,15 +1,14 @@
-import { mostrarAnimacionCanje } from "./tienda-animaciones.js";
 import { ponerTextoConIconos } from "./iconos-texto.js";
 const CLAVE = "entreNosotrosTiendaPruebaV1";
 const videosVales = {
-  r1: "Besos.mp4",
-  r2: "Abrazo.mp4",
-  r3: "Masaje.mp4",
-  r4: "Cena.mp4",
-  r5: "Peli.mp4",
-  r6: "Sorpresa-romantica.mp4",
-  r7: "Golfa.mp4",
-  r8: "Exclusivo.mp4"
+  r1: "Besos.comprimido.mp4",
+  r2: "Abraz.comprimido.mp4",
+  r3: "Masaje.comprimido.mp4",
+  r4: "Cena.comprimido.mp4",
+  r5: "Peli.comprimido.mp4",
+  r6: "Sorpresa romántica.comprimido.mp4",
+  r7: "Golfa.comprimido.mp4",
+  r8: "Exclusivo.comprimido.mp4"
 };
 
 function mostrarVideoVale(id) {
@@ -18,50 +17,88 @@ function mostrarVideoVale(id) {
 
   document.getElementById("modal-video-vale")?.remove();
 
+  const nombrePortada = archivo.replace(/\.mp4$/i, "");
+  const rutaVideo = `/assets/videos-vales/${encodeURIComponent(archivo)}`;
+  const rutaPortada = `/assets/videos-vales/portadas/${encodeURIComponent(`Portada-${nombrePortada}.jpg`)}`;
+
   const modal = document.createElement("div");
   modal.id = "modal-video-vale";
-  modal.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:0;box-sizing:border-box;";
+  modal.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:0;box-sizing:border-box;overflow:hidden;";
 
   modal.innerHTML = `
-    <div style="position:absolute;inset:0;width:100vw;height:100dvh;">
-      <video playsinline preload="auto"
-        style="display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;">
-        <source src="/assets/videos-vales/${encodeURIComponent(archivo)}" type="video/mp4">
+    <div style="position:absolute;inset:0;width:100vw;height:100dvh;background:#000;overflow:hidden;">
+      <video playsinline webkit-playsinline preload="auto"
+        style="position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;opacity:0;pointer-events:none;background:#000;">
+        <source src="${rutaVideo}" type="video/mp4">
         Tu navegador no puede reproducir este vídeo.
       </video>
+
+      <img class="portada-vale"
+        src="${rutaPortada}"
+        alt=""
+        draggable="false"
+        style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;z-index:5;pointer-events:none;background:#000;">
+
       <img class="capa-purpurina-vale"
         src="/assets/videos-vales/Pur.gif"
         alt="" draggable="false"
-        style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;">
+        style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;z-index:2;">
+
       <img class="capa-cora-vale"
         src="/assets/videos-vales/Cora-50-103.gif"
         alt="" draggable="false"
-        style="display:none;position:absolute;left:51%;top:26%;transform:translate(-50%,-50%);width:50%;height:auto;max-width:80%;pointer-events:none;">
+        style="display:none;position:absolute;left:51%;top:26%;transform:translate(-50%,-50%);width:50%;height:auto;max-width:80%;pointer-events:none;z-index:3;">
     </div>
-    <button type="button" aria-label="Reproducir o volver a la tienda"
-      style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;outline:none;appearance:none;-webkit-appearance:none;opacity:0;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent;">
+
+    <button type="button" aria-label="Abrir el sobre o volver a la tienda"
+      style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;outline:none;appearance:none;-webkit-appearance:none;opacity:0;z-index:999999;cursor:pointer;-webkit-tap-highlight-color:transparent;">
     </button>
   `;
 
   const video = modal.querySelector("video");
+  const portada = modal.querySelector(".portada-vale");
   const purpurina = modal.querySelector(".capa-purpurina-vale");
   const cora = modal.querySelector(".capa-cora-vale");
   const boton = modal.querySelector("button");
+
   let iniciado = false;
+  let reproduccionConfirmada = false;
+
+  function cerrarModal() {
+    video.pause();
+    video.removeAttribute("src");
+    const source = video.querySelector("source");
+    if (source) source.removeAttribute("src");
+    video.load();
+    modal.remove();
+  }
+
+  video.addEventListener("playing", () => {
+    reproduccionConfirmada = true;
+    portada.style.display = "none";
+    video.style.opacity = "1";
+    purpurina.style.display = "block";
+  });
 
   video.addEventListener("timeupdate", () => {
     cora.style.display = video.currentTime >= 3 ? "block" : "none";
   });
 
+  video.addEventListener("error", () => {
+    console.error("Error al cargar o reproducir el vídeo del vale:", archivo, video.error);
+  });
+
   boton.addEventListener("click", async () => {
     if (!iniciado) {
       iniciado = true;
-      purpurina.style.display = "block";
 
       try {
         await video.play();
       } catch (error) {
         iniciado = false;
+        reproduccionConfirmada = false;
+        portada.style.display = "block";
+        video.style.opacity = "0";
         purpurina.style.display = "none";
         cora.style.display = "none";
         console.error("No se pudo reproducir el vídeo:", error);
@@ -69,10 +106,9 @@ function mostrarVideoVale(id) {
       return;
     }
 
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
-    modal.remove();
+    if (!reproduccionConfirmada) return;
+
+    cerrarModal();
   });
 
   document.body.appendChild(modal);
@@ -172,8 +208,6 @@ document.addEventListener("click",e=>{
     guardar();renderizar();
     if (videosVales[r.id]) {
       mostrarVideoVale(r.id);
-    } else {
-      mostrarAnimacionCanje(r, r.tipo==="aprobacion"?"pendiente":"disponible");
     }
   }
 });
@@ -246,7 +280,7 @@ renderizar();
       margin:0;
       border:1.5px solid #D4AF37;
       border-radius:16px;
-      background-image:url("/assets/nuestra-historia/Fondo.jpg");
+      background-image:url("/assets/nuestra-historia/Fondo.webp");
       background-size:cover;
       background-position:center;
       color:#D6A46A!important;
@@ -276,7 +310,7 @@ renderizar();
       padding:5px;
       border:1.5px solid #D4AF37;
       border-radius:14px;
-      background:#20131b url("/assets/nuestra-historia/Fondo.jpg") center/cover;
+      background:#20131b url("/assets/nuestra-historia/Fondo.webp") center/cover;
       box-shadow:0 5px 16px rgba(0,0,0,.65);
       z-index:9999;
     }

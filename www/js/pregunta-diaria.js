@@ -59,7 +59,7 @@ raiz.innerHTML = `
   padding:12px 5px;text-align:center;display:flex;
   flex-direction:column;align-items:center;justify-content:center;gap:5px;
   border:1px solid #B89A62;border-radius:13px;
-  background-color:#351522;background-image:url("/assets/nuestra-historia/Fondo.jpg");background-size:cover;background-position:center;background-repeat:no-repeat;
+  background-color:#351522;background-image:url("/assets/nuestra-historia/Fondo.webp");background-size:cover;background-position:center;background-repeat:no-repeat;
   box-shadow:inset 1px 1px 0 rgba(247,217,165,.15),0 3px 0 #0b0609,0 5px 8px rgba(0,0,0,.3);
   color:#F7D9A5;font:inherit;
 }
@@ -69,7 +69,7 @@ raiz.innerHTML = `
 }
 #pregunta-diaria-contenido .momento-seleccionado {
   border:2px solid #F7D9A5 !important;
-  background-color:#603047 !important;background-image:url("/assets/nuestra-historia/Fondo.jpg") !important;background-size:cover !important;background-position:center !important;background-repeat:no-repeat !important;
+  background-color:#603047 !important;background-image:url("/assets/nuestra-historia/Fondo.webp") !important;background-size:cover !important;background-position:center !important;background-repeat:no-repeat !important;
   box-shadow:inset 0 0 0 1px rgba(247,217,165,.55),
     0 0 14px rgba(247,217,165,.5),0 3px 0 #0b0609 !important;
   filter:brightness(1.15);
@@ -90,7 +90,7 @@ raiz.innerHTML = `
 }
 #pregunta-diaria-contenido .pd-panel {
   margin-top:18px;padding:16px;border:1px solid #754052;border-radius:15px;
-  background-color:#21131b;background-image:url("/assets/nuestra-historia/Fondo.jpg");background-size:cover;background-position:center;background-repeat:no-repeat;color:#f5e9ed;
+  background-color:#21131b;background-image:url("/assets/nuestra-historia/Fondo.webp");background-size:cover;background-position:center;background-repeat:no-repeat;color:#f5e9ed;
 }
 #pregunta-diaria-contenido .pd-panel h3 {
   margin:0 0 12px;color:#F7D9A5;font-family:'Great Vibes',cursive;
@@ -103,10 +103,10 @@ raiz.innerHTML = `
 }
 #pregunta-diaria-contenido .pd-panel button {
   width:100%;padding:11px;border:1px solid #B89A62;border-radius:10px;
-  background-color:#681b32;background-image:url("/assets/nuestra-historia/Fondo.jpg");background-size:cover;background-position:center;background-repeat:no-repeat;color:#fff;font-family:'Great Vibes',cursive;font-size:20px;
+  background-color:#681b32;background-image:url("/assets/nuestra-historia/Fondo.webp");background-size:cover;background-position:center;background-repeat:no-repeat;color:#fff;font-family:'Great Vibes',cursive;font-size:20px;
 }
 #pregunta-diaria-contenido .pd-respuesta {
-  margin:10px 0;padding:12px;border-radius:10px;background-color:#351522;background-image:url("/assets/nuestra-historia/Fondo.jpg");background-size:cover;background-position:center;background-repeat:no-repeat;
+  margin:10px 0;padding:12px;border-radius:10px;background-color:#351522;background-image:url("/assets/nuestra-historia/Fondo.webp");background-size:cover;background-position:center;background-repeat:no-repeat;
   overflow-wrap:anywhere;white-space:pre-wrap;font-family:Lora,Georgia,serif;font-size:14px;line-height:1.6;
 }
 @media(max-width:360px) {
@@ -166,6 +166,24 @@ let cancelAuth = null;
 let guardando = false;
 
 const panel = () => document.getElementById("pd-panel");
+
+function aplicarCapaFondoPanel() {
+  const contenedor = panel();
+  if (!contenedor) return;
+
+  const capa = document.createElement("div");
+  capa.className = "capa-fondo-jpg";
+  capa.setAttribute("aria-hidden", "true");
+
+  const contenido = document.createElement("div");
+  contenido.className = "pd-contenido-capa";
+
+  while (contenedor.firstChild) {
+    contenido.appendChild(contenedor.firstChild);
+  }
+
+  contenedor.append(capa, contenido);
+}
 const base = () => ["parejas","nuestro-espacio","preguntas-diarias"];
 
 function actualizarTarjeta(seleccionada) {
@@ -183,8 +201,9 @@ function mostrarPregunta() {
     ? `<h3>La pregunta de hoy</h3>
        <p style="font-family:'Great Vibes',cursive;font-size:25px;line-height:1.5">${escapar(pregunta.texto)}</p>
        <p style="font-size:12px;color:#ead9df">Fecha: ${escapar(fechaActual)}</p>
-       <button type="button" data-ir-respuestas>Escribir nuestras respuestas ♡</button>`
+       <button type="button" data-ir-respuestas><div class="capa-fondo-jpg" aria-hidden="true"></div><span class="texto-boton-capa">Escribir nuestras respuestas ♡</span></button>`
     : "Cargando la pregunta de hoy…";
+  aplicarCapaFondoPanel();
 }
 
 function mostrarRespuestas() {
@@ -212,6 +231,7 @@ function mostrarRespuestas() {
     <div class="pd-respuesta"><strong>Respuesta de tu pareja</strong><p>${escapar(pareja?.respuesta || "Tu pareja aún no ha respondido.")}</p></div>
   `;
 
+  aplicarCapaFondoPanel();
   document.getElementById("pd-formulario").addEventListener("submit", guardarRespuesta);
 }
 

@@ -11,12 +11,12 @@ function plantillaPermitida(tipo, valor) {
 }
 
 const PLANTILLAS_DIARIO = {
-  recuerdo: "/assets/diario/Rgh.png?v=20261124-7",
-  recuerdoVertical: "/assets/diario/Rgv.png?v=20261124-8",
-  foto: "/assets/diario/Fgh.png?v=20261124-8",
-  fotoVertical: "/assets/diario/Fgv.png?v=20261124-8",
-  mensaje: "/assets/diario/Mensaje-formulario.png?v=20261124-1",
-  dedicatoria: "/assets/diario/Dedi.png?v=20261124-1"
+  recuerdo: "/assets/diario/Rgh.webp?v=20261124-7",
+  recuerdoVertical: "/assets/diario/Rgv.webp?v=20261124-8",
+  foto: "/assets/diario/Fgh.webp?v=20261124-8",
+  fotoVertical: "/assets/diario/Fgv.webp?v=20261124-8",
+  mensaje: "/assets/diario/Mensaje-formulario.webp?v=20261124-1",
+  dedicatoria: "/assets/diario/Dedi.webp?v=20261124-1"
 };;
 
 function aplicarPlantillaSeleccionada(valor) {

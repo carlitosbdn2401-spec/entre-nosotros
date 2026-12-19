@@ -12,22 +12,23 @@ const perfilRef = () =>
 
 let detenerEscucha = null;
 let guardandoDesdeNube = false;
+let cambiosLocalesPendientes = false;
 
 function normalizarAvatar(valor) {
   const antiguos = {
-    '❤️': '/assets/iconos-realistas/Icono1.png',
-    '💕': '/assets/iconos-realistas/Icono1.png',
-    '🌹': '/assets/iconos-realistas/perfil-rosa.png',
-    '🖤': '/assets/iconos-realistas/perfil-corazon-negro.png',
-    '🦋': '/assets/iconos-realistas/perfil-mariposa.png',
-    '🌙': '/assets/iconos-realistas/perfil-luna.png',
-    '🐻': '/assets/iconos-realistas/perfil-oso.png',
-    '😘': '/assets/iconos-realistas/perfil-beso.png',
-    '✨': '/assets/iconos-realistas/Icono8.png'
+    '❤️': '/assets/iconos-app/01_corazon-entrada.webp',
+    '💕': '/assets/iconos-app/01_corazon-entrada.webp',
+    '🌹': '/assets/iconos-realistas/perfil-rosa.webp',
+    '🖤': '/assets/iconos-realistas/perfil-corazon-negro.webp',
+    '🦋': '/assets/iconos-realistas/perfil-mariposa.webp',
+    '🌙': '/assets/iconos-realistas/perfil-luna.webp',
+    '🐻': '/assets/iconos-realistas/perfil-oso.webp',
+    '😘': '/assets/iconos-realistas/perfil-beso.webp',
+    '✨': '/assets/iconos-realistas/Icono8.webp'
   };
   if (antiguos[valor]) return antiguos[valor];
   if (Object.values(antiguos).includes(valor)) return valor;
-  return '/assets/iconos-realistas/Icono1.png';
+  return '/assets/iconos-app/01_corazon-entrada.webp';
 }
 
 
@@ -48,7 +49,7 @@ function aplicarPerfiles(datos) {
   datos = {
     ...datos,
     miAvatar: normalizarAvatar(datos.miAvatar || '❤️'),
-    parejaAvatar: normalizarAvatar(datos.parejaAvatar || '💕')
+    parejaAvatar: normalizarAvatar(datos.parejaAvatar || '❤️')
   };
 
 localStorage.setItem("perfiles-pareja", JSON.stringify(datos));
@@ -57,7 +58,7 @@ localStorage.setItem("perfiles-pareja", JSON.stringify(datos));
     miNombre: datos.miNombre || "",
     parejaNombre: datos.parejaNombre || "",
     miAvatar: datos.miAvatar || "❤️",
-    parejaAvatar: datos.parejaAvatar || "💕"
+    parejaAvatar: datos.parejaAvatar || "❤️"
   };
 
   for (const [id, valor] of Object.entries(campos)) {
@@ -87,6 +88,8 @@ async function guardarEnNube() {
       actualizadoPor: auth.currentUser.uid
     });
 
+    cambiosLocalesPendientes = false;
+
     const estado = document.getElementById("estado-perfiles");
     if (estado) estado.textContent = "Perfiles guardados y sincronizados ❤️";
   } catch (error) {
@@ -111,6 +114,8 @@ onAuthStateChanged(auth, (usuario) => {
     perfilRef(),
     async (snapshot) => {
       if (snapshot.exists()) {
+        // No aplicar datos antiguos mientras hay cambios locales pendientes.
+        if (cambiosLocalesPendientes) return;
         aplicarPerfiles(snapshot.data());
       } else {
         await guardarEnNube();
@@ -134,6 +139,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (boton) {
     boton.addEventListener("click", () => {
+      // Proteger la selección local antes de iniciar la sincronización.
+      cambiosLocalesPendientes = true;
       setTimeout(guardarEnNube, 0);
     });
   }

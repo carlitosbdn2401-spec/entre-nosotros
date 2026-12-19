@@ -396,7 +396,7 @@
 /* INTEGRACION VISUAL MUESTRA APROBADA - NUESTRA HISTORIA */
 .nuestra-historia {
   background-color: #310811 !important;
-  background-image: url("/assets/nuestra-historia/Aterciopeladocereza-final.jpg") !important;
+  background-image: url("/assets/nuestra-historia/Aterciopeladocereza-final.webp") !important;
   background-position: center center !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
@@ -615,10 +615,10 @@
   cursor: pointer;
 }
 .nh-recuerdos .nh-guardar {
-  background-image: url("../assets/nuestra-historia/Guardar.png") !important;
+  background-image: url("../assets/nuestra-historia/Guardar.webp") !important;
 }
 .nh-recuerdos .nh-subir {
-  background-image: url("../assets/nuestra-historia/Añadir.png") !important;
+  background-image: url("../assets/nuestra-historia/Añadir.webp") !important;
 }
 .nh-recuerdos .nh-foto button {
   width: 28px !important;
@@ -627,7 +627,7 @@
   border: 0 !important;
   border-radius: 0 !important;
   background-color: transparent !important;
-  background-image: url("../assets/nuestra-historia/Eliminar.png") !important;
+  background-image: url("../assets/nuestra-historia/Eliminar.webp") !important;
   background-size: 100% 100% !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
@@ -652,6 +652,13 @@
   object-position: center;
 }
 
+/* Ajuste proporcional exclusivo de la tarjeta 1 */
+.nuestra-historia .nh-tarjetas-nuevas img[src$="/11.png"] {
+  transform: scaleX(0.996) scaleY(0.998);
+  transform-origin: top center;
+}
+
+
 
 /* Botón inferior de Nuestra Historia */
 .nuestra-historia .nh-boton-final {
@@ -672,7 +679,7 @@ section.perfil.nuestra-historia[data-vista="nuestra-historia"] {
   border: 2px solid #D4AF37 !important;
   border-radius: 16px !important;
   background:
-    url("/assets/nuestra-historia/Aterciopeladocereza-final.jpg") center center / cover fixed no-repeat padding-box !important;
+    url("/assets/nuestra-historia/Aterciopeladocereza-final.webp") center center / cover fixed no-repeat padding-box !important;
   box-shadow:
     inset 0 1px 0 rgba(255,245,200,.85),
     inset 0 -1px 0 rgba(255,245,195,.95),
@@ -685,17 +692,88 @@ section.perfil.nuestra-historia[data-vista="nuestra-historia"] {
     0 14px 23px rgba(0,0,0,.50) !important;
 }
 
-/* Frase inferior debajo del botón de Nuestra Historia */
+/* TÍTULO Y FRASE: GREAT VIBES CON ORO METÁLICO */
+.nuestra-historia .nh-titulo-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1068 / 307;
+  position: relative;
+  z-index: 5;
+  line-height: 1;
+}
+
+.nuestra-historia .nh-titulo-texto,
+.nuestra-historia .nh-frase-texto {
+  font-family: 'Great Vibes', cursive !important;
+  font-style: normal !important;
+  font-weight: normal !important;
+  background: linear-gradient(
+    135deg,
+    #fff6c7 0%,
+    #f5cf63 12%,
+    #fff6c7 22%,
+    #c89228 36%,
+    #ffe999 48%,
+    #fff6c7 55%,
+    #b57c18 68%,
+    #f5cf63 82%,
+    #b57c18 90%,
+    #f7d774 100%
+  ) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: .45px rgba(245,207,99,.95) !important;
+  text-shadow: 0 0 8px rgba(255,220,130,.45), 0 2px 4px rgba(0,0,0,.8) !important;
+}
+
+.nuestra-historia .nh-titulo-texto {
+  margin: 0 !important;
+  padding: 0 8px !important;
+  text-align: center !important;
+  font-size: clamp(38px, 9.5vw, 76px) !important;
+  line-height: 1.1 !important;
+}
+
 .nuestra-historia .nh-frase-final {
   position: absolute;
   z-index: 50;
-  bottom: 1.5%;
+  bottom: auto;
   left: 50%;
-  transform: translate(-50%, calc(405px + 16.65vw - 70px));
-  display: block;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
   width: 90%;
-  height: auto;
-  object-fit: contain;
+  min-height: 16.65vw;
+  box-sizing: border-box;
+  text-align: center;
+  line-height: 1;
+  top: calc(100% + 0px);
+}
+
+.nuestra-historia .nh-frase-texto {
+  display: block;
+  width: 100%;
+  font-size: clamp(23px, 5vw, 40px) !important;
+  line-height: 1.2 !important;
+}
+
+.nuestra-historia .nh-corazon-ornamental {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: clamp(27px, 6vw, 43px) !important;
+  line-height: 1 !important;
+  color: #f5cf63 !important;
+  -webkit-text-fill-color: #f5cf63 !important;
+  -webkit-text-stroke: .5px #b57c18 !important;
+  text-shadow: 0 0 7px rgba(255,220,130,.75), 0 2px 3px #000 !important;
 }
 
 /* Ajuste exclusivo de las etiquetas MINUTOS y SEGUNDOS */
@@ -710,3 +788,301 @@ section.perfil.nuestra-historia[data-vista="nuestra-historia"] {
   top: 42% !important;
 }
 /* FIN FOTO PRINCIPAL DEBAJO DEL CONTADOR */
+
+
+/* CONTADOR NUESTRA HISTORIA: TODO COMPLETAMENTE NEGRO */
+.nuestra-historia .nh-contador-item span,
+.nuestra-historia .nh-contador-item small {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+  background: transparent !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  filter: none !important;
+}
+
+
+
+
+
+
+/* TRAZO NEGRO SUAVE PARA NÚMEROS Y LETRAS */
+.nuestra-historia .nh-contador-item span,
+.nuestra-historia .nh-contador-item small {
+  -webkit-text-stroke: 0.4px #000000 !important;
+}
+
+
+/* TÍTULO NUESTRA HISTORIA: MISMA TIPOGRAFÍA Y ORO QUE NUESTRO MUNDO */
+.nuestra-historia .nh-titulo-texto {
+  font-family: "Great Vibes", cursive !important;
+  font-weight: normal !important;
+  font-style: normal !important;
+  background: linear-gradient(
+    135deg,
+    #fff6c7 0%,
+    #f5cf63 12%,
+    #fff6c7 22%,
+    #c89228 36%,
+    #ffe999 48%,
+    #fff6c7 55%,
+    #b57c18 68%,
+    #f5cf63 82%,
+    #b57c18 90%,
+    #f7d774 100%
+  ) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245,207,99,0.95) !important;
+}
+
+
+/* ACABADO ORIGINAL EXACTO DE LOS TEXTOS DE NUESTRO MUNDO */
+.nuestra-historia .nh-titulo-texto {
+  background-image: linear-gradient(
+    135deg,
+    #fff6c7 0%,
+    #f5cf63 12%,
+    #fff6c7 22%,
+    #c89228 36%,
+    #ffe999 48%,
+    #fff6c7 55%,
+    #b57c18 68%,
+    #f5cf63 82%,
+    #b57c18 90%,
+    #f7d774 100%
+  ) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245,207,99,0.95) !important;
+
+  /* El original no añade resplandor exterior al texto */
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* AJUSTE VERTICAL DEL TÍTULO NUESTRA HISTORIA */
+.nuestra-historia .nh-titulo-texto {
+  position: relative !important;
+  top: -15px !important;
+}
+
+/* POSICIÓN DEFINITIVA DEL TÍTULO: 25 PX HACIA ARRIBA */
+.nuestra-historia .nh-titulo-texto {
+  top: -25px !important;
+}
+
+/* POSICIÓN DEL TÍTULO: 35 PX HACIA ARRIBA */
+.nuestra-historia .nh-titulo-texto {
+  top: -35px !important;
+}
+
+/* FRASE DE NUESTRA HISTORIA: DEBAJO DEL TITULO */
+.nuestra-historia .nh-frase-final {
+  position: relative !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  margin: 0 auto !important;
+}
+
+
+/* FRASE NUESTRA HISTORIA: 30 PX MAS ARRIBA */
+.nuestra-historia .nh-frase-final {
+  position: relative !important;
+  top: -30px !important;
+}
+
+
+/* FRASE: 10 PX MAS ARRIBA Y COMPLETA EN UNA SOLA LINEA */
+.nuestra-historia .nh-frase-final {
+  top: -40px !important;
+  width: max-content !important;
+  max-width: 96vw !important;
+}
+
+.nuestra-historia .nh-frase-texto {
+  white-space: nowrap !important;
+  font-size: clamp(9px, 3vw, 14px) !important;
+  line-height: 1.2 !important;
+}
+
+
+/* FRASE: TAMAÑO LEGIBLE EN UNA SOLA LINEA */
+.nuestra-historia .nh-frase-final {
+  top: -40px !important;
+  width: max-content !important;
+  max-width: 96vw !important;
+}
+
+.nuestra-historia .nh-frase-texto {
+  white-space: nowrap !important;
+  font-size: clamp(13px, 4vw, 18px) !important;
+  line-height: 1.2 !important;
+}
+
+
+/* FRASE NUESTRA HISTORIA: TAMANO FIJO DE 20 PX */
+.nuestra-historia .nh-frase-texto {
+  font-size: 20px !important;
+  white-space: nowrap !important;
+}
+
+
+/* FRASE NUESTRA HISTORIA: 10 PX MAS ARRIBA */
+.nuestra-historia .nh-frase-final {
+  top: -50px !important;
+}
+
+.nuestra-historia .nh-frase-texto {
+  font-size: 20px !important;
+  white-space: nowrap !important;
+}
+
+/* ORNAMENTO ORIGINAL ❦ CENTRADO BAJO LA FRASE */
+.nuestra-historia .nh-corazon-ornamental {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 4px auto 0 !important;
+}
+
+/* ORNAMENTO ❦ CON EL MISMO DORADO METALICO DE LOS TITULOS */
+.nuestra-historia .nh-corazon-ornamental span {
+  background: linear-gradient(135deg,
+    #fff6c7 0%,
+    #f5cf63 12%,
+    #fff6c7 22%,
+    #c89228 36%,
+    #ffe999 48%,
+    #fff6c7 55%,
+    #b57c18 68%,
+    #f5cf63 82%,
+    #b57c18 90%,
+    #f7d774 100%
+  ) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245,207,99,0.95) !important;
+}
+
+
+/* CORRECCION DEFINITIVA: MISMO ORO METALICO QUE EL TITULO */
+#contenidoApp .nuestra-historia .nh-corazon-ornamental {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+}
+
+#contenidoApp .nuestra-historia .nh-corazon-ornamental > span {
+  display: inline-block !important;
+  font-family: 'Great Vibes', cursive !important;
+  font-style: normal !important;
+  background: linear-gradient(
+    135deg,
+    #fff6c7 0%,
+    #f5cf63 12%,
+    #fff6c7 22%,
+    #c89228 36%,
+    #ffe999 48%,
+    #fff6c7 55%,
+    #b57c18 68%,
+    #f5cf63 82%,
+    #b57c18 90%,
+    #f7d774 100%
+  ) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245,207,99,0.95) !important;
+  text-shadow: none !important;
+}
+
+
+/* CONTADOR: SUBIR 20 PIXELES */
+.nuestra-historia .nh-casillas-wrap {
+  transform: translateY(-20px) !important;
+}
+
+
+/* CONTADOR: DESPLAZAMIENTO TOTAL DE 30 PIXELES */
+.nuestra-historia .nh-casillas-wrap {
+  transform: translateY(-30px) !important;
+}
+
+
+/* CONTADOR: DESPLAZAMIENTO TOTAL DE 40 PIXELES */
+.nuestra-historia .nh-casillas-wrap {
+  transform: translateY(-40px) !important;
+}
+
+
+/* FOTO PRINCIPAL: SUBIR 30 PIXELES */
+.nuestra-historia .nh-marco-principal {
+  translate: 0 -30px !important;
+}
+
+
+/* FOTO PRINCIPAL: DESPLAZAMIENTO TOTAL DE 50 PIXELES */
+.nuestra-historia .nh-marco-principal {
+  translate: 0 -50px !important;
+}
+
+
+/* FOTO PRINCIPAL: 15 PX MAS ARRIBA Y ABAJO, 20 PX A CADA LADO */
+.nuestra-historia .nh-marco-principal {
+  position: relative !important;
+  left: -20px !important;
+  top: -15px !important;
+  width: calc(100% + 40px) !important;
+  height: calc(100% + 30px) !important;
+}
+
+
+
+/* DESPLAZAMIENTOS INDIVIDUALES DEL CONTADOR MARI */
+.nuestra-historia .nh-contador-item:nth-child(1) {
+  transform: translate(-8px, -20px) !important;
+}
+.nuestra-historia .nh-contador-item:nth-child(2) {
+  transform: translate(-5px, -20px) !important;
+}
+.nuestra-historia .nh-contador-item:nth-child(3) {
+  transform: translate(-2px, -20px) !important;
+}
+.nuestra-historia .nh-contador-item:nth-child(4) {
+  transform: translate(0, -20px) !important;
+}
+.nuestra-historia .nh-contador-item:nth-child(5) {
+  transform: translate(2px, -20px) !important;
+}
+.nuestra-historia .nh-contador-item:nth-child(6) {
+  transform: translate(5px, -20px) !important;
+}
+
+
+/* TRAZO LIGERAMENTE MÁS GRUESO: MINUTOS Y SEGUNDOS */
+.nuestra-historia .nh-contador-item:nth-child(5) small,
+.nuestra-historia .nh-contador-item:nth-child(6) small {
+  -webkit-text-stroke: 0.5px #000000 !important;
+}

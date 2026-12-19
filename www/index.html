@@ -145,7 +145,7 @@
       font: 15px/1.5 Arial, sans-serif;
       resize: vertical;
     }
-  
+
     .perfil {
       background: linear-gradient(145deg, #211018, #130b10);
       border: 1px solid #754052;
@@ -198,7 +198,7 @@
       font-size: 14px;
     }
 
-  
+
 /* Navegación romántica */
 .app { padding-bottom: 100px; }
 #panel-inicio { margin-top: 22px; }
@@ -277,7 +277,7 @@ button.tarjeta-acceso {
   flex: 0 0 34px;
 }
 #pantalla-ruleta .ruleta-aviso {
-  background-image: url("./assets/ruleta-amor/Fondo.jpg") !important;
+  background-image: url("./assets/ruleta-amor/Fondo.webp") !important;
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
@@ -530,7 +530,7 @@ button.tarjeta-acceso {
   height: 54px;
   border: 1px solid #d5ad72;
   border-radius: 50%;
-  background-image: url("./assets/ruleta-amor/Fondo.jpg");
+  background-image: url("./assets/ruleta-amor/Fondo.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1126,7 +1126,17 @@ button:not(.tarjeta-acceso):not(.ruleta-boton):not(#navegacion-inferior button):
 }
 .portada-cabecera { text-align:center; padding: 4px 0 12px; }
 .portada-cabecera .portada-ornamento {
-  color:#F7D9A5; font-size:12px; letter-spacing:2px; margin-bottom:8px;
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:8px;
+  background-image:linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%);
+  background-size:1em 100%;
+  background-repeat:repeat;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  -webkit-text-stroke:.45px rgba(245,207,99,.95);
 }
 .portada-cabecera h1 {
   margin:0; padding:0; font-family:Qwigley,cursive!important;
@@ -2088,14 +2098,23 @@ button:not(.nav-imagen):not(.tarjeta-acceso):not(#navegacion-inferior button) {
   min-width: 0;
   box-sizing: border-box;
   padding: 4px 8px;
-  border: 1px solid #d4af37 !important;
-  border-radius: 12px;
+  border: 1px solid #D4AF37 !important;
+  border-radius: 12px !important;
   background-image: url("/assets/nuestra-historia/Fondo.jpg") !important;
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
   box-shadow:
-    inset 0 2px 4px rgba(0,0,0,.35);
+    inset 0 1px 0 rgba(255,250,220,.98),
+    inset 0 2px 3px rgba(255,239,190,.42),
+    inset 0 -1px 0 rgba(255,248,210,.98),
+    inset 0 -2px 3px rgba(120,83,19,.55),
+    inset 0 0 0 1px rgba(255,230,150,.38),
+    0 1px 0 rgba(255,231,160,.65),
+    0 3px 0 #9A7426,
+    0 5px 0 #4A321B,
+    0 9px 16px rgba(0,0,0,.48),
+    0 0 9px rgba(232,194,91,.22) !important;
 }
 
 .perfil[data-vista="nosotros"] .campo-nombre-avatar input {
@@ -2219,13 +2238,18 @@ button:not(.nav-imagen):not(.tarjeta-acceso):not(#navegacion-inferior button) {
 }
 
 .perfil[data-vista="nosotros"] .lugares-acceso h3 {
-  color: #FBD28C !important;
-  font: 30px "Great Vibes", cursive !important;
+  font: 40px "Great Vibes", cursive !important;
 }
 
 .perfil[data-vista="nosotros"] .lugares-acceso p {
   color: #DEA55C !important;
   font: 22px "Great Vibes", cursive !important;
+}
+
+/* El relieve dorado nuevo sustituye los reflejos antiguos */
+.perfil[data-vista="nosotros"] .campo-nombre-avatar::before,
+.perfil[data-vista="nosotros"] .campo-nombre-avatar::after {
+  content: none !important;
 }
 </style>
 
@@ -2570,7 +2594,7 @@ button:not(.nav-imagen):not(.tarjeta-acceso):not(#navegacion-inferior button) {
   height: min(76dvh, 540px);
   padding: 17% 13%;
   box-sizing: border-box;
-  background: url("assets/ruleta-hot-test/Perga.png") center / 100% 100% no-repeat;
+  background: url("assets/ruleta-hot-test/Perga.webp") center / 100% 100% no-repeat;
   color: #35120e;
   text-align: center;
 }
@@ -2889,6 +2913,7 @@ section.sobre[data-vista='retos'],
 section.sobre[data-vista='diario'],
 #diario-libro-contenido,
 #pantalla-ruleta,
+#pantalla-ruleta .ruleta-premios-marco,
 #pantalla-ruleta .ruleta-aviso,
 #pantalla-ruleta .ruleta-leyenda > div,
 #pantalla-ruleta .ruleta-nota,
@@ -2938,8 +2963,8 @@ section.perfil[data-vista='nosotros'],
 
 /* TAMAÑOS FORZADOS PNG RULETA DEL AMOR */
 #pantalla-ruleta .ruleta-cabecera h2 img.ruleta-logo-historia {
-  width: 120px !important;
-  height: 120px !important;
+  width: 100px !important;
+  height: 100px !important;
   max-width: none !important;
   max-height: none !important;
   flex-shrink: 0 !important;
@@ -3087,9 +3112,7 @@ section[data-vista="retos"] > button[onclick^="abrirReto"],
 }
 
 /* NUESTRO MUNDO: solo el título */
-.perfil[data-vista="nosotros"] .lugares-acceso h3 {
-  color: #F7D9A5 !important;
-}
+/* El título utiliza exclusivamente el relleno metálico posterior. */
 
 /* NUESTRA PREGUNTA DIARIA */
 [data-vista="pregunta-diaria"] .hora,
@@ -3185,19 +3208,40 @@ section[data-vista="retos"] > button[onclick^="abrirReto"],
   height:auto !important;
   margin:4px 0 2px !important;
   padding:0 !important;
-  font-size:0 !important;
-  line-height:0 !important;
   overflow:visible !important;
+  text-align:center !important;
+  white-space:nowrap !important;
+  font-family:Qwigley,cursive !important;
+  font-size:88px !important;
+  font-weight:normal !important;
+  line-height:0.9 !important;
+  background-image:linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%) !important;
+  background-size:1em 100% !important;
+  background-repeat:repeat !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  -webkit-text-stroke:.45px rgba(245,207,99,.95) !important;
+  -webkit-box-decoration-break:clone !important;
+  box-decoration-break:clone !important;
+  -webkit-text-fill-color:transparent !important;
+  text-shadow:none !important;
 }
-#contenidoApp .portada-marco .portada-cabecera h1.portada-titulo-imagen img {
-  display:block !important;
-  width:100% !important;
-  max-width:100% !important;
-  height:auto !important;
-  max-height:none !important;
-  object-fit:contain !important;
-  object-position:center !important;
-  margin:0 auto !important;
+#contenidoApp .portada-marco .portada-cabecera .portada-titulo-final {
+  display:inline-block !important;
+  position:relative !important;
+  left:calc(-.12em - 6px) !important;
+  padding-right:.07em !important;
+  margin-right:-.07em !important;
+  background-image:linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%) !important;
+  background-size:100% 100% !important;
+  background-repeat:no-repeat !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  -webkit-text-stroke:.45px rgba(245,207,99,.95) !important;
 }
 </style>
 
@@ -3309,6 +3353,9 @@ section[data-vista="diario"] > .hora {
 section[data-vista="diario"] > .descripcion {
   font-family: 'Great Vibes', cursive !important;
   font-size: 20px !important;
+}
+section[data-vista="diario"] > .descripcion .diario-portada-oro {
+  font-size: 22px !important;
 }
 </style>
 <style id="oro-great-vibes-retos">
@@ -3547,13 +3594,125 @@ section[data-vista="retos"] .respuestas-compartidas * {
 }
 </style>
 
+
+<style id="fecha-general-tamano">
+#contenidoApp #fecha {
+  font-size: 20px !important;
+}
+</style>
+\n
+<style id="iconos-imagen-leyenda-ruleta">
+#pantalla-ruleta .ruleta-leyenda > div > i {
+  width: 28px !important;
+  height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#pantalla-ruleta .ruleta-leyenda > div > i img {
+  width: 28px !important;
+  height: 28px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+</style>
+
+
+<style id="marcos-3d-pregunta-diaria">
+/* EXACTAMENTE EL MISMO ACABADO DORADO DEL MARCO pd-panel */
+section.sobre[data-vista="pregunta-diaria"] > button.boton-fondo-pregunta,
+#pregunta-diaria-contenido #pd-panel button[data-ir-respuestas] {
+  border: 2px solid #D4AF37 !important;
+  border-radius: 15px !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,250,220,.98),
+    inset 0 2px 3px rgba(255,239,190,.42),
+    inset 0 -1px 0 rgba(255,248,210,.98),
+    inset 0 -2px 3px rgba(120,83,19,.55),
+    inset 0 0 0 1px rgba(255,230,150,.38),
+    0 1px 0 rgba(255,231,160,.65),
+    0 3px 0 #9A7426,
+    0 5px 0 #4A321B,
+    0 9px 16px rgba(0,0,0,.48),
+    0 0 9px rgba(232,194,91,.22) !important;
+}
+
+/* Quitamos el reflejo adicional que habíamos añadido */
+section.sobre[data-vista="pregunta-diaria"] > button.boton-fondo-pregunta::after,
+#pregunta-diaria-contenido #pd-panel button[data-ir-respuestas]::after {
+  content: none !important;
+}
+
+/* Conservamos la fotografía y el texto por encima */
+section.sobre[data-vista="pregunta-diaria"] > button.boton-fondo-pregunta .capa-fondo-jpg,
+#pregunta-diaria-contenido #pd-panel button[data-ir-respuestas] .capa-fondo-jpg {
+  z-index: 0 !important;
+}
+
+section.sobre[data-vista="pregunta-diaria"] > button.boton-fondo-pregunta .texto-boton-capa,
+#pregunta-diaria-contenido #pd-panel button[data-ir-respuestas] .texto-boton-capa {
+  position: relative !important;
+  z-index: 2 !important;
+  text-shadow: 0 2px 3px rgba(0,0,0,.9);
+}
+</style>
+
+
+<style id="dorado-metalico-textos-retos">
+.texto-dorado-retos {
+  background-image:linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%) !important;
+  background-size:1em 100% !important;
+  background-repeat:repeat !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  -webkit-text-stroke:.45px rgba(245,207,99,.95) !important;
+  text-shadow:none !important;
+}
+#respuesta-manana::placeholder,
+#respuesta-noche::placeholder {
+  background-image:linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%) !important;
+  background-size:1em 100% !important;
+  background-repeat:repeat !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  opacity:1 !important;
+}
+</style>
+
+
+
+<style>
+/* Líneas ornamentales doradas del acceso */
+#accesoFirebase #adornos-inicio {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+}
+#accesoFirebase #adornos-inicio::before,
+#accesoFirebase #adornos-inicio::after {
+  content: "" !important;
+  display: block !important;
+  flex: 1 1 0 !important;
+  max-width: 74px !important;
+  min-width: 28px !important;
+  height: 2px !important;
+  background: linear-gradient(90deg, transparent, #F7D9A5, transparent) !important;
+}
+</style>
+
 </head>
 <body>
   <main class="app">
     <section id="accesoFirebase" style="padding:24px;margin:20px 0;background:#21131b;border:1px solid #8b2945;border-radius:18px;">
-      <div style="font-size:30px;text-align:center;color:#d4af70;">♡ ✦ ♡</div>
-      <h2 style="display:flex;align-items:center;justify-content:center;text-align:center;margin:16px 0;min-height:90px;" id="titulo-inicio"><img src="/assets/nuestra-historia/Ini.png" alt="Entre Nosotros" style="display:block;width:100%;max-width:560px;height:auto;margin:auto;object-fit:contain;"></h2>
-      <p style="text-align:center;color:#d4af70" id="subtitulo-inicio">Inicia sesión para entrar en Entre Nosotros</p>
+      <h2 id="titulo-entre-nosotros" style="margin:0;text-align:center;font-family:Qwigley,cursive !important;font-size:clamp(54px,15vw,80px);font-weight:normal;line-height:1.15;background-image:linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%);background-size:1em 100%;background-repeat:repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.45px rgba(245,207,99,.95);">Entre Nosotros</h2>
+      <div id="adornos-inicio" style="font-size:30px;text-align:center;line-height:1.2;margin:0 0 5px;background-image:linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%);background-size:1em 100%;background-repeat:repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.45px rgba(245,207,99,.95);">❦ ✦ ❦</div>
+      <h2 id="titulo-inicio" style="display:flex;align-items:center;justify-content:center;text-align:center;width:100%;max-width:560px;min-height:90px;margin:0 auto 16px;font-family:'Great Vibes',cursive;font-size:clamp(28px,9vw,50px);font-weight:normal;line-height:1.2;background-image:linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%);background-size:1em 100%;background-repeat:repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.45px rgba(245,207,99,.95);">Nuestro pequeño universo</h2>
 
       <form id="formularioAcceso">
         <label for="correoAcceso">Correo electrónico</label>
@@ -3570,7 +3729,7 @@ section[data-vista="retos"] .respuestas-compartidas * {
         </label>
 
         <button type="submit" style="width:100%;padding:13px;border-radius:12px;background:#8b2945;font-size:2em;color:#d4af70 !important;text-align:center;background-image:url('/assets/nuestra-historia/Fondo.jpg');background-size:cover;background-position:center;background-repeat:no-repeat;border:2px solid #d4af70;border-radius:15px;" class="boton-Entrar-fondo">
-          <b style="position:relative;top:2px;font-weight:inherit;">Entrar</b> <img src="/assets/Iconos/Icono9.png" alt="" style="width:1em;height:1em;object-fit:contain;vertical-align:middle;transform-origin:center;transform:translateX(5px) scale(2.0);">
+          <b style="position:relative;top:2px;font-weight:inherit;">Entrar</b> <img src="/assets/Iconos/Icono9.webp" alt="" style="width:1em;height:1em;object-fit:contain;vertical-align:middle;transform-origin:center;transform:translateX(5px) scale(2.0);">
         </button>
       </form>
 
@@ -3582,10 +3741,8 @@ section[data-vista="retos"] .respuestas-compartidas * {
 
     <div class="portada-marco">
       <header class="portada-cabecera">
-        <div class="portada-ornamento">✦ ━━━━━ ♡ ━━━━━ ✦</div>
-        <h1 class="portada-titulo-imagen">
-<img src="/assets/nuestra-historia/Ent.png" alt="Entre Nosotros">
-</h1>
+        <div class="portada-ornamento">✦ ━━━━━ ❦ ━━━━━ ✦</div>
+        <h1 class="portada-titulo-imagen">Entre Nosotros<span class="portada-titulo-final">s</span></h1>
         <div class="portada-subtitulo">Nuestro Pequeño Universo</div>
         <div class="portada-separador"><span>❦</span></div>
       </header>
@@ -3595,7 +3752,7 @@ section[data-vista="retos"] .respuestas-compartidas * {
       <section id="panel-inicio" class="portada-inicio">
         <div class="portada-bienvenida">
           <div class="portada-etiqueta">✧ Un Lugar Solo Nuestro ✧</div>
-          <div class="portada-corazon"><img src="/assets/Iconos/Icono1.png" alt="Corazón rojo" /></div>
+          <div class="portada-corazon"><img src="/assets/Iconos/Icono1.webp" alt="Corazón rojo" /></div>
           <h2>Qué Bonito Tenerte Aquí</h2>
           <p>Un pequeño universo para cuidarnos, compartir momentos y guardar todo aquello que nos une.</p>
           <div class="portada-firma">Ahora y Siempre Tú y Yo <span>♥</span></div>
@@ -3616,7 +3773,7 @@ section[data-vista="retos"] .respuestas-compartidas * {
         <div class="portada-grid">
           <button type="button" class="tarjeta-acceso portada-tarjeta btn-metal btn-metal" data-vista-menu="tienda">
             <span class="portada-icono">♕</span>
-            <img class="icono-acceso-img" src="/assets/iconos-realistas/01_tienda_regalo.png" alt="Regalo de Nuestra tienda">
+            <img class="icono-acceso-img" src="/assets/iconos-realistas/01_tienda_regalo.webp" alt="Regalo de Nuestra tienda">
             <span class="nombre-acceso">Nuestra tienda</span>
             <span class="detalle-acceso">Premios y pequeños caprichos</span>
             <span class="portada-flecha">✧</span>
@@ -3624,7 +3781,7 @@ section[data-vista="retos"] .respuestas-compartidas * {
 
           <button type="button" class="tarjeta-acceso portada-tarjeta btn-metal btn-metal" data-vista-menu="mensajes">
             <span class="portada-icono">♡</span>
-            <img class="icono-acceso-img" src="/assets/iconos-realistas/02_mensajes_sobre.png" alt="Sobre de Mensajes">
+            <img class="icono-acceso-img" src="/assets/iconos-realistas/02_mensajes_sobre.webp" alt="Sobre de Mensajes">
             <span class="nombre-acceso">Mensajes <span id="contador-no-leidos" style="display:none;background:#F7D9A5;color:#1b1017;border-radius:20px;padding:2px 7px;font-size:12px;">0</span></span>
             <span class="detalle-acceso">Palabras solo para nosotros</span>
             <span class="portada-flecha">✧</span>
@@ -3632,7 +3789,7 @@ section[data-vista="retos"] .respuestas-compartidas * {
 
           <button type="button" class="tarjeta-acceso portada-tarjeta btn-metal btn-metal" data-vista-menu="retos">
             <span class="portada-icono">✧</span>
-            <img class="icono-acceso-img" src="/assets/iconos-realistas/03_retos_rosa.png" alt="Rosa de Nuestros retos">
+            <img class="icono-acceso-img" src="/assets/iconos-realistas/03_retos_rosa.webp" alt="Rosa de Nuestros retos">
             <span class="nombre-acceso">Nuestros retos</span>
             <span class="detalle-acceso">Experiencias para compartir</span>
             <span class="portada-flecha">✧</span>
@@ -3640,7 +3797,7 @@ section[data-vista="retos"] .respuestas-compartidas * {
 
           <button type="button" class="tarjeta-acceso portada-tarjeta btn-metal btn-metal" data-vista-menu="diario">
             <span class="portada-icono">❦</span>
-            <img class="icono-acceso-img" src="/assets/iconos-realistas/04_diario_libro.png" alt="Libro de Nuestro diario">
+            <img class="icono-acceso-img" src="/assets/iconos-realistas/04_diario_libro.webp" alt="Libro de Nuestro diario">
             <span class="nombre-acceso">Nuestro diario</span>
             <span class="detalle-acceso">Recuerdos que permanecen</span>
             <span class="portada-flecha">✧</span>
@@ -3648,7 +3805,7 @@ section[data-vista="retos"] .respuestas-compartidas * {
 
           <button type="button" class="tarjeta-acceso portada-tarjeta btn-metal btn-metal" data-vista-menu="nosotros">
             <span class="portada-icono">♡</span>
-            <img class="icono-acceso-img" src="/assets/iconos-realistas/05_nosotros_anillos.png" alt="Anillos de Nosotros">
+            <img class="icono-acceso-img" src="/assets/iconos-realistas/05_nosotros_anillos.webp" alt="Anillos de Nosotros">
             <span class="nombre-acceso">Nosotros</span>
             <span class="detalle-acceso">Nuestra historia y símbolos</span>
             <span class="portada-flecha">✧</span>
@@ -3656,7 +3813,7 @@ section[data-vista="retos"] .respuestas-compartidas * {
 
           <button type="button" class="tarjeta-acceso portada-tarjeta btn-metal btn-metal" data-vista-menu="ruleta">
             <span class="portada-icono">✦</span>
-            <img class="icono-acceso-img" src="/assets/iconos-realistas/06_ruleta_amor.png" alt="Ruleta del amor">
+            <img class="icono-acceso-img" src="/assets/iconos-realistas/06_ruleta_amor.webp" alt="Ruleta del amor">
             <span class="nombre-acceso">Ruleta del amor</span>
             <span class="detalle-acceso">Una sorpresa para los dos</span>
             <span class="portada-flecha">✧</span>
@@ -3670,16 +3827,11 @@ section[data-vista="retos"] .respuestas-compartidas * {
     <section class="sobre" data-vista="tienda" id="pantalla-tienda" style="display:none">
       <div class="tienda-contenedor">
         <header class="tienda-cabecera cabecera">
-          <img class="titulo-tienda-imagen" src="/assets/nuestra-historia/Titulo.png" alt="Nuestra tienda" style="display:block;width:100%;max-width:560px;height:auto;margin:auto;object-fit:contain;object-position:center;">
+          <h1 class="titulo-tienda-texto oro-palabra" style="font-family:'Great Vibes',cursive!important;font-size:52px!important;font-weight:normal!important;line-height:1.1!important;margin:8px auto 12px!important;">Nuestra tienda</h1>
           <div class="tienda-sello sello">Detalles Solo Nuestros</div>
           <div class="tienda-adornos adornos">✦ ❧ ♥ ❧ ✦</div>
           <p style="font-family:Qwigley,cursive!important;font-size:30px!important;">Pequeñas recompensas para seguir creando recuerdos juntos.</p>
         </header>
-
-        <section class="tienda-aviso marco aviso">
-          <h2 style="font-family:'Great Vibes',cursive!important;font-size:25px!important;font-weight:600!important;">Nuestros puntos</h2>
-          <p style="font-family:'Great Vibes',cursive!important;font-size:25px!important;">Cada persona tiene su propio saldo y elige cómo gastarlo.</p>
-        </section>
 
         <section class="tienda-selector marco selector">
           <label for="tienda-persona" style="font-family:'Great Vibes',cursive!important;;font-size:25px!important;">¿Quién va a comprar?</label>
@@ -3689,7 +3841,7 @@ section[data-vista="retos"] .respuestas-compartidas * {
           </select>
           <div class="tienda-saldo saldo">
             <span style="font-family:'Great Vibes',cursive!important;font-size:25px!important;">Tu saldo disponible</span>
-            <strong><span id="tienda-puntos">0</span> <img src="/assets/nuestra-historia/Di.png" alt="" class="tienda-icono-puntos"></strong>
+            <strong><span id="tienda-puntos">0</span> <img src="/assets/nuestra-historia/Di.webp" alt="" class="tienda-icono-puntos"></strong>
           </div>
         </section>
 
@@ -3748,32 +3900,43 @@ section[data-vista="retos"] .respuestas-compartidas * {
     <section class="sobre" data-vista="ruleta" id="pantalla-ruleta" style="display:none">
   <div class="ruleta-cabecera">
     <h2>La ruleta del amor</h2>
-    <img class="ruleta-logo-historia" src="./assets/ruleta-amor/Rul-transparente.png" alt="Corazón de la ruleta del amor">
+    <img class="ruleta-logo-historia" src="./assets/ruleta-amor/Rul-transparente.webp" alt="Corazón de la ruleta del amor">
     <p>Un giro, una sorpresa y un recuerdo más juntos.</p>
   </div>
   <div class="ruleta-aviso">
-    <img class="ruleta-icono-historia" src="./assets/ruleta-amor/Co.png" alt=""><div><strong>Nuestro momento especial</strong>
+    <img class="ruleta-icono-historia" src="./assets/ruleta-amor/Co.webp" alt=""><div><strong>Nuestro momento especial</strong>
     <p>La suerte decidirá qué categoría de premio te espera.</p></div>
   </div>
   <div id="ruleta-contador" class="ruleta-contador" aria-label="Tiradas mensuales">
-    <img class="ruleta-tirada" src="./assets/ruleta-amor/C1.png" alt="Tirada disponible">
-    <img class="ruleta-tirada" src="./assets/ruleta-amor/C1.png" alt="Tirada disponible">
+    <img class="ruleta-tirada" src="./assets/ruleta-amor/C1.webp" alt="Tirada disponible">
+    <img class="ruleta-tirada" src="./assets/ruleta-amor/C1.webp" alt="Tirada disponible">
   </div>
   <p id="ruleta-tiradas-texto" class="ruleta-tiradas-texto">Tienes 2 tiradas disponibles este mes ❤️</p>
+<h3 class="ruleta-premios-titulo"><span class="oro-palabra">Premios</span></h3>
+<div id="ruleta-premios-marco" class="ruleta-premios-marco marco" role="button"
+ tabindex="0"
+ aria-label="Abrir almacén de vales"
+ onclick="mostrarVista('vales-ruleta'); pintarAlmacenVales()"
+ onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mostrarVista('vales-ruleta');pintarAlmacenVales()}"
+ style="cursor:pointer">
+<img id="ruleta-premio-tarjeta"
+       class="ruleta-premio-tarjeta"
+       alt="Último premio conseguido"
+       hidden>
+</div>
+
+
   <div class="ruleta-contenedor">
-    <video id="ruleta-hotboton"
-           src="./assets/Hotboton4-sin-fondo.webm"
-           autoplay loop muted playsinline
-           aria-hidden="true"></video>
+
     <img id="ruleta-dadosboton"
-           src="./assets/dados-eroticos/Kama.png"
+           src="./assets/dados-eroticos/Kama.webp"
            alt=""
            aria-hidden="true">
     <button type="button" id="boton-abrir-dados"
             aria-label="Abrir Dados del amor"
             onclick="mostrarVista('dados-eroticos')"></button>
     <div id="ruleta-dados-texto" aria-label="Dados del amor">Dados del amor</div>
-    <button type="button" id="boton-abrir-ruleta-hot"
+    <img id="ruleta-hotboton-imagen" src="./assets/Bb.webp" alt="" aria-hidden="true"><button type="button" id="boton-abrir-ruleta-hot"
             aria-label="Abrir Hot Roulette"
             onclick="mostrarVista('ruleta-hot')"></button>
 <div id="ruleta-hotroulette-texto" aria-label="Hot Roulette"><span class="hot-palabra">Hot</span><span class="roulette-palabra">Roulette</span></div>
@@ -3785,24 +3948,15 @@ section[data-vista="retos"] .respuestas-compartidas * {
   </div>
   <button type="button" id="boton-girar-ruleta" class="ruleta-boton">✨ Girar mi ruleta</button>
   <div class="ruleta-leyenda">
-    <div><i>🪙</i><span>Puntos extra</span><b>30%</b></div>
-    <div><i>💋</i><span>Vales románticos</span><b>25%</b></div>
-    <div><i>🍽️</i><span>Cenas y experiencias</span><b>20%</b></div>
-    <div><i>🔥</i><span>Premios picantes normales</span><b>19%</b></div>
-    <div class="ruleta-secreto"><i>🖤❔</i><span>Premio secreto</span><b>1%</b></div>
-    <div><i>👑</i><span>Premios exclusivos legendarios</span><b>5%</b></div>
+    <div><i><img src="./assets/ruleta-amor/premios/Mo.webp" alt="Puntos extra"></i><span>Puntos extra</span><b>30%</b></div>
+    <div><i><img src="./assets/ruleta-amor/premios/La.webp" alt="Vales románticos"></i><span>Vales románticos</span><b>25%</b></div>
+    <div><i><img src="./assets/ruleta-amor/premios/Pl.webp" alt="Cenas y experiencias"></i><span>Cenas y experiencias</span><b>20%</b></div>
+    <div><i><img src="./assets/ruleta-amor/premios/Fu.webp" alt="Premios picantes normales"></i><span>Premios picantes normales</span><b>19%</b></div>
+    <div class="ruleta-secreto"><i><img src="./assets/ruleta-amor/premios/Di.webp" alt="Premio secreto"></i><span>Premio secreto</span><b>1%</b></div>
+    <div><i><img src="./assets/ruleta-amor/premios/Co.webp" alt="Premios exclusivos legendarios"></i><span>Premios exclusivos legendarios</span><b>5%</b></div>
   </div>
   <p id="ruleta-estado" class="ruleta-estado" aria-live="polite">Giro de prueba disponible en este dispositivo.</p>
-  <div id="ruleta-resultado" class="ruleta-resultado" hidden aria-live="polite">
-    <div id="ruleta-resultado-icono" class="ruleta-resultado-icono">❤️</div>
-    <div class="ruleta-resultadotitulo" id="ruleta-resultado-titulo">Tu premio</div>
-    <p id="ruleta-resultado-texto"></p>
-    <div id="ruleta-secreto-revelado" hidden class="ruleta-revelacion">
-      <div class="ruleta-corazon-misterio">🖤</div>
-      <h3>Nuestro secreto ❤️‍🔥</h3>
-      <p>La experiencia concreta deberá respetar las preferencias aprobadas por ambos.</p>
-    </div>
-  </div>
+
   <div class="ruleta-nota"><span>🔒</span><p><strong>Versión de prueba:</strong> el resultado se guarda solo en este dispositivo. Aún falta sincronizarlo y proteger el límite mensual con Firebase.</p></div>
 
 
@@ -3836,12 +3990,21 @@ section[data-vista="retos"] .respuestas-compartidas * {
 </div>
 
     <section class="perfil" data-vista="nosotros">
-      <div class="hora">Solo nosotros · Nuestros perfiles</div>
-      <h2>Las dos mitades ♡</h2>
-      <div class="descripcion">
-        Personalizad vuestros nombres y elegid un pequeño símbolo
-        que os represente.
-      </div>
+      <h2 style="
+  text-align:center;
+  font-size:calc(1.15em + 20px);
+  position:relative;
+  top:-10px;
+  background-image:linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%);
+  background-size:1em 100%;
+  background-repeat:repeat;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  -webkit-text-stroke:.45px rgba(245,207,99,.95);
+  text-shadow:none;
+">Las dos mitades ♡</h2>
 
       <label for="miNombre">Tu nombre o apodo</label>
       <div class="campo-nombre-avatar">
@@ -3852,14 +4015,14 @@ section[data-vista="retos"] .respuestas-compartidas * {
       <label for="miAvatar">Tu avatar</label>
       <div class="cuadricula-avatares" id="cuadriculaMiAvatar" role="group" aria-label="Tu avatar" style="display:none"></div>
       <select id="miAvatar" aria-label="Tu avatar" style="display:none">
-        <option value="/assets/iconos-realistas/Icono1.png">Corazón</option>
-        <option value="/assets/iconos-realistas/perfil-rosa.png">Rosa</option>
-        <option value="/assets/iconos-realistas/perfil-corazon-negro.png">Corazón negro</option>
-        <option value="/assets/iconos-realistas/perfil-mariposa.png">Mariposa</option>
-        <option value="/assets/iconos-realistas/perfil-luna.png">Luna</option>
-        <option value="/assets/iconos-realistas/perfil-oso.png">Oso</option>
-        <option value="/assets/iconos-realistas/perfil-beso.png">Beso</option>
-        <option value="/assets/iconos-realistas/Icono8.png">Destellos</option>
+        <option value="/assets/iconos-app/01_corazon-entrada.webp">Corazón</option>
+        <option value="/assets/iconos-realistas/perfil-rosa.webp">Rosa</option>
+        <option value="/assets/iconos-realistas/perfil-corazon-negro.webp">Corazón negro</option>
+        <option value="/assets/iconos-realistas/perfil-mariposa.webp">Mariposa</option>
+        <option value="/assets/iconos-realistas/perfil-luna.webp">Luna</option>
+        <option value="/assets/iconos-realistas/perfil-oso.webp">Oso</option>
+        <option value="/assets/iconos-realistas/perfil-beso.webp">Beso</option>
+        <option value="/assets/iconos-realistas/Icono8.webp">Destellos</option>
       </select>
 
       <label for="parejaNombre">Nombre o apodo de tu pareja</label>
@@ -3871,42 +4034,47 @@ section[data-vista="retos"] .respuestas-compartidas * {
       <label for="parejaAvatar">Avatar de tu pareja</label>
       <div class="cuadricula-avatares" id="cuadriculaParejaAvatar" role="group" aria-label="Avatar de tu pareja" style="display:none"></div>
       <select id="parejaAvatar" aria-label="Avatar de tu pareja" style="display:none">
-        <option value="/assets/iconos-realistas/Icono1.png">Corazón</option>
-        <option value="/assets/iconos-realistas/perfil-rosa.png">Rosa</option>
-        <option value="/assets/iconos-realistas/perfil-corazon-negro.png">Corazón negro</option>
-        <option value="/assets/iconos-realistas/perfil-mariposa.png">Mariposa</option>
-        <option value="/assets/iconos-realistas/perfil-luna.png">Luna</option>
-        <option value="/assets/iconos-realistas/perfil-oso.png">Oso</option>
-        <option value="/assets/iconos-realistas/perfil-beso.png">Beso</option>
-        <option value="/assets/iconos-realistas/Icono8.png">Destellos</option>
+        <option value="/assets/iconos-app/01_corazon-entrada.webp">Corazón</option>
+        <option value="/assets/iconos-realistas/perfil-rosa.webp">Rosa</option>
+        <option value="/assets/iconos-realistas/perfil-corazon-negro.webp">Corazón negro</option>
+        <option value="/assets/iconos-realistas/perfil-mariposa.webp">Mariposa</option>
+        <option value="/assets/iconos-realistas/perfil-luna.webp">Luna</option>
+        <option value="/assets/iconos-realistas/perfil-oso.webp">Oso</option>
+        <option value="/assets/iconos-realistas/perfil-beso.webp">Beso</option>
+        <option value="/assets/iconos-realistas/Icono8.webp">Destellos</option>
       </select>
 
       <div class="pareja-resumen">
         <div>
           <div class="avatar" id="vistaMiAvatar" role="button" tabindex="0" aria-label="Elegir tu avatar" aria-expanded="false">❤️</div>
-          <div class="nombre-perfil" id="vistaMiNombre">Tú</div>
+          <div class="nombre-perfil" id="vistaMiNombre"><img src="/assets/Ca1.webp" alt="" style="max-width:100%;height:auto;display:block;"></div>
         </div>
         <div>
           <div class="avatar" id="vistaParejaAvatar" role="button" tabindex="0" aria-label="Elegir avatar de tu pareja" aria-expanded="false">💕</div>
-          <div class="nombre-perfil" id="vistaParejaNombre">Tu pareja</div>
+          <div class="nombre-perfil" id="vistaParejaNombre"><img src="/assets/F1.webp" alt="" style="max-width:100%;height:auto;display:block;"></div>
         </div>
       </div>
 
-      <button onclick="guardarPerfiles()">Guardar nuestros perfiles ♡</button>
+      <button onclick="guardarPerfiles()"><div class="capa-fondo-jpg" aria-hidden="true"></div><span class="texto-boton-capa">Guardar nuestros perfiles ♡</span></button>
       <div class="estado" id="estado-perfiles"></div>
 
       <button id="boton-pregunta-diaria" type="button"
         onclick="mostrarVista('pregunta-diaria')"
         aria-label="Abrir Nuestra pregunta diaria"
         style="padding:8px;background:transparent;border:2px solid #754052;border-radius:16px;">
-        <img src="/assets/BotonPre.png" alt="Nuestra pregunta diaria"
+<div class="capa-fondo-jpg" aria-hidden="true"></div>
+
+        <img src="/assets/BotonPre.webp" alt="Nuestra pregunta diaria"
           style="display:block;width:100%;max-width:420px;height:auto;margin:auto;border-radius:12px;">
       </button>
 
-      <button type="button" class="lugares-acceso" onclick="mostrarVista('lugares-especiales')">
-        <img src="/assets/globo-lugares-recortado.png" alt="Globo terráqueo" style="display:block;width:190px;height:190px;object-fit:contain;margin:0 auto -32px;transform:translateY(20px) scale(1.10);transform-origin:center bottom;">
-        <h3>Nuestro Mundo</h3>
-        <p>Los rincones que forman nuestra historia.</p>
+      <button type="button" class="lugares-acceso" onclick="mostrarVista('lugares-especiales')"><div class="capa-fondo-jpg" aria-hidden="true"></div>
+        <img src="/assets/Glo.webp" alt="Nuestro Mundo" style="display:block;width:190px;height:190px;object-fit:contain;margin:0 auto -32px;transform:translateY(20px) scale(1.10);transform-origin:center bottom;">
+
+
+
+<h3 style="position:relative;z-index:5;margin:12px 0 4px;background-image:linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%);background-size:1em 100%;background-repeat:repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.45px rgba(245,207,99,.95);">Nuestro Mundo</h3>
+        <p style="position:relative;z-index:5;margin:0 0 12px;font-size:21px;background-image:linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%);background-size:1em 100%;background-repeat:repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.45px rgba(245,207,99,.95);">Los rincones que forman nuestra historia</p>
       </button>
 
     </section>
@@ -3914,18 +4082,17 @@ section[data-vista="retos"] .respuestas-compartidas * {
 
     <section class="perfil lugares-contenedor" data-vista="lugares-especiales" style="display:none">
   <div style="text-align:center;margin:12px auto 4px;">
-    <img src="/assets/Nu.png" alt="Nuestro Mundo"
-      style="display:block;width:250px;height:auto;max-width:85%;object-fit:contain;margin:0 auto 8px;transform:translateY(-20px);">
-    <img src="/assets/So.png" alt="So" style="display:block;width:140px;height:auto;max-width:85%;object-fit:contain;margin:0 auto 8px;transform:translateY(-30px);">
-    <img src="/assets/globo-lugares-recortado.png" alt="Globo terráqueo"
+    <h1 class="titulo-nuestro-mundo">Nuestro Mundo</h1>
+    <h2 class="subtitulo-solo-nosotros">Solo Nosotros</h2>
+    <img src="/assets/globo-lugares-recortado.webp" alt="Globo terráqueo"
       style="display:block;width:300px;height:300px;object-fit:contain;margin:0 auto -36px;transform:translateY(40px) scale(1.15);transform-origin:center bottom;">
   </div>
 
 
   <div class="lugares-acciones">
-    <button type="button" id="lugares-ver-todos">Ver todos nuestros lugares</button>
-    <button type="button" id="lugares-mostrar-lista">Nuestros lugares</button>
-    <button type="button" class="lugar-anadir" id="lugares-abrir-formulario">+ Añadir lugar</button>
+    <button type="button" id="lugares-ver-todos"><span style="position:relative !important;z-index:5 !important;background-image:linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%) !important;background-size:1em 100% !important;background-repeat:repeat !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important;-webkit-text-stroke:.45px rgba(245,207,99,.95) !important;">Ver todos nuestros lugares</span></button>
+    <button type="button" id="lugares-mostrar-lista"><span style="position:relative !important;z-index:5 !important;background-image:linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%) !important;background-size:1em 100% !important;background-repeat:repeat !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important;-webkit-text-stroke:.45px rgba(245,207,99,.95) !important;">Nuestros lugares</span></button>
+    <button type="button" class="lugar-anadir" id="lugares-abrir-formulario"><span style="position:relative !important;z-index:5 !important;background-image:linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%) !important;background-size:1em 100% !important;background-repeat:repeat !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important;-webkit-text-stroke:.45px rgba(245,207,99,.95) !important;">+ Añadir lugar</span></button>
   </div>
 
   <div id="formulario-lugar" class="lugar-formulario" hidden>
@@ -3955,15 +4122,15 @@ section[data-vista="retos"] .respuestas-compartidas * {
   <div id="mapa-lugares"></div>
 
   <div class="lugares-categorias">
-    <button type="button" data-categoria="Citas románticas">Citas románticas</button>
-    <button type="button" data-categoria="Restaurantes y cafeterías">Restaurantes y cafeterías</button>
-    <button type="button" data-categoria="Viajes y escapadas">Viajes y escapadas</button>
-    <button type="button" data-categoria="Paseos y lugares especiales">Paseos y lugares especiales</button>
-    <button type="button" data-categoria="Favoritos">Favoritos</button>
+    <button type="button" data-categoria="Citas románticas"><span style="position:relative !important;z-index:5 !important;background-image:linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%) !important;background-size:1em 100% !important;background-repeat:repeat !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important;-webkit-text-stroke:.45px rgba(245,207,99,.95) !important;">Citas románticas</span></button>
+    <button type="button" data-categoria="Restaurantes y cafeterías"><span style="position:relative !important;z-index:5 !important;background-image:linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%) !important;background-size:1em 100% !important;background-repeat:repeat !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important;-webkit-text-stroke:.45px rgba(245,207,99,.95) !important;">Restaurantes y cafeterías</span></button>
+    <button type="button" data-categoria="Viajes y escapadas"><span style="position:relative !important;z-index:5 !important;background-image:linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%) !important;background-size:1em 100% !important;background-repeat:repeat !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important;-webkit-text-stroke:.45px rgba(245,207,99,.95) !important;">Viajes y escapadas</span></button>
+    <button type="button" data-categoria="Paseos y lugares especiales"><span style="position:relative !important;z-index:5 !important;background-image:linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%) !important;background-size:1em 100% !important;background-repeat:repeat !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important;-webkit-text-stroke:.45px rgba(245,207,99,.95) !important;">Paseos y lugares especiales</span></button>
+    <button type="button" data-categoria="Favoritos"><span style="position:relative !important;z-index:5 !important;background-image:linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%) !important;background-size:1em 100% !important;background-repeat:repeat !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important;-webkit-text-stroke:.45px rgba(245,207,99,.95) !important;">Favoritos</span></button>
   </div>
   <div id="lista-lugares" class="lista-lugares" hidden></div>
   <button type="button" class="historia-acceso" onclick="mostrarVista('nuestra-historia')">
-    <img src="/assets/nuestra-historia/Botonhistoria.png" alt="Nuestra Historia">
+    <img src="/assets/nuestra-historia/Botonhistoria.webp" alt="Nuestra Historia">
     <span>Nuestra Historia</span>
   </button>
   <button type="button" onclick="mostrarVista('nosotros')">Volver a Nosotros</button>
@@ -3973,12 +4140,16 @@ section[data-vista="retos"] .respuestas-compartidas * {
 <section class="perfil lugares-contenedor nuestra-historia" data-vista="nuestra-historia" style="display:none">
   <div class="nuestra-historia-container">
     <div class="nh-historia">
-      <img class="nh-interfaz"
-           src="/assets/nuestra-historia/tarjetas-nuevas/Ti.png"
-           alt="Nuestra Historia">
+      <div class="nh-titulo-area">
+  <h1 class="nh-titulo-texto">Nuestra Historia</h1>
+</div>
+      <div class="nh-frase-final">
+  <div class="nh-frase-texto">Cada instante juntos merece quedarse para siempre</div>
+  <div class="portada-separador nh-corazon-ornamental"><span>❦</span></div>
+</div>
       <div class="nh-casillas-wrap">
         <img class="nh-casillas"
-             src="/assets/nuestra-historia/tarjetas-nuevas/Nu.png"
+             src="/assets/nuestra-historia/Mari.PNG"
              alt="Casillas doradas del contador"
              style="display:block;width:100%;height:auto;position:relative;z-index:1;">
 
@@ -3993,25 +4164,23 @@ section[data-vista="retos"] .respuestas-compartidas * {
       </div>
 </div>
       <img class="nh-marco-principal"
-           src="/assets/nuestra-historia/Mmarcori-Fo.png" alt="">
+           src="/assets/nuestra-historia/Mmarcori-Fo.webp" alt="">
 <div class="nh-tarjetas-nuevas">
-<img src="/assets/nuestra-historia/tarjetas-prueba/I1.png" alt="" style="position:absolute;object-fit:fill;left:calc(2.32% - 3px);top:calc(7.33% + 290px);width:47.68%;height:28.46%;">
-<img src="/assets/nuestra-historia/tarjetas-prueba/I2.png" alt="" style="position:absolute;object-fit:fill;left:calc(50% + 3px);top:calc(7.33% + 290px);width:47.55%;height:43.39%;">
-<img src="/assets/nuestra-historia/tarjetas-prueba/I3.png" alt="" style="position:absolute;object-fit:fill;left:calc(2.32% - 3px);top:calc(36.30% + 290px);width:47.68%;height:37.35%;">
-<img src="/assets/nuestra-historia/tarjetas-prueba/I4.png" alt="" style="position:absolute;object-fit:fill;left:calc(50% + 3px);top:calc(51.45% + 290px);width:47.40%;height:22.82%;">
-<img src="/assets/nuestra-historia/tarjetas-prueba/I5.png" alt="" style="position:absolute;object-fit:fill;left:calc(1.78147%  - 48px);top:calc(74.38313% - 10px + 300px);width:calc(97.14964% + 91px);height:calc(13.23463% + 10%);">
+<img src="/assets/nuestra-historia/tarjetas-prueba/11.webp" alt="" style="position:absolute;object-fit:fill;left:calc(2.32% - 3px);top:calc(7.33% + 273px);width:47.68%;height:calc(28.46% - 3px);">
+<img src="/assets/nuestra-historia/tarjetas-prueba/22.webp" alt="" style="position:absolute;object-fit:fill;left:calc(50% + 3px);top:calc(7.33% + 290px);width:47.55%;height:43.39%;">
+<img src="/assets/nuestra-historia/tarjetas-prueba/33.webp" alt="" style="position:absolute;object-fit:fill;left:calc(2.32% - 3px);top:calc(36.30% + 290px);width:47.68%;height:37.35%;">
+<img src="/assets/nuestra-historia/tarjetas-prueba/44.webp" alt="" style="position:absolute;object-fit:fill;left:calc(50% + 3px);top:calc(51.45% + 290px);width:47.40%;height:22.82%;">
+<img src="/assets/nuestra-historia/tarjetas-prueba/55.webp" alt="" style="position:absolute;object-fit:fill;left:calc(1.78147%  - 48px);top:calc(74.38313% - 10px + 300px);width:calc(97.14964% + 91px);height:calc(13.23463% + 10%);">
 </div>
 <img class="nh-boton-final"
-     src="/assets/nuestra-historia/tarjetas-nuevas/Boton.png"
+     src="/assets/nuestra-historia/tarjetas-nuevas/Boton.webp"
      alt="Volver a nuestro mundo"
      role="button"
      tabindex="0"
      onclick="mostrarVista('lugares-especiales')"
      onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mostrarVista('lugares-especiales')}">
 
-      <img class="nh-frase-final"
-           src="/assets/nuestra-historia/frase.png"
-           alt="">
+
 
 
     </div>
@@ -4049,8 +4218,8 @@ section[data-vista="retos"] .respuestas-compartidas * {
 
       <div id="pregunta-diaria-contenido" aria-live="polite"
         style="font-family:'Fontix',sans-serif;margin-top:20px;"></div>
-      <button type="button" class="secundario"
-        onclick="mostrarVista('nosotros')">Volver a nuestros perfiles ♡</button>
+      <button type="button" class="secundario boton-fondo-pregunta"
+        onclick="mostrarVista('nosotros')"><div class="capa-fondo-jpg" aria-hidden="true"></div><span class="texto-boton-capa">Volver a nuestros perfiles ♡</span></button>
     </section>
 
 
@@ -4067,7 +4236,7 @@ section[data-vista="retos"] .respuestas-compartidas * {
       <div id="reto-manana" class="reto">
         <p>¿Qué pequeño detalle de nuestra relación te hace sonreír incluso cuando no estamos juntos?</p>
         <textarea id="respuesta-manana" placeholder="Escribe aquí lo que sientes..."></textarea>
-        <button onclick="guardar('manana')">Guardar mi respuesta</button>
+        <button onclick="guardar('manana')"><span class="texto-dorado-retos">Guardar mi respuesta</span></button>
       </div>
     </section>
 
@@ -4078,13 +4247,13 @@ section[data-vista="retos"] .respuestas-compartidas * {
         Cuando termine el día, reservemos un momento para nosotros.
         Sin prisas, sin distracciones.
       </div>
-      <button onclick="abrirReto('noche')">Descubrir el reto ✧</button>
+      <button onclick="abrirReto('noche')"><span class="texto-dorado-retos">Descubrir el reto ✧</span></button>
       <div class="estado" id="estado-noche"></div>
       <div id="respuestas-noche" class="respuestas-compartidas" aria-live="polite"></div>
       <div id="reto-noche" class="reto">
         <p>Si pudieras revivir un momento conmigo, ¿cuál elegirías y por qué?</p>
         <textarea id="respuesta-noche" placeholder="Cuéntamelo con sinceridad..."></textarea>
-        <button onclick="guardar('noche')">Guardar mi respuesta</button>
+        <button onclick="guardar('noche')"><span class="texto-dorado-retos">Guardar mi respuesta</span></button>
       </div>
     </section>
 
@@ -4116,8 +4285,8 @@ section[data-vista="retos"] .respuestas-compartidas * {
 
     <section class="sobre" data-vista="diario">
 <div class="hora">Nuestro espacio privado</div>
-<h2>Un secreto compartido</h2>
-<div class="descripcion"><span class="diario-portada-oro">Nuestro libro de recuerdos</span> ❤️</div>
+
+<div class="descripcion"><span class="diario-portada-oro">Nuestro libro de recuerdos</span> <img src="/assets/diario/Coo.webp" alt="" style="height:1em;width:auto;object-fit:contain;vertical-align:middle;"></div>
 
 <div id="diario" class="diario-libro" style="display:none">
 <div id="diario-animacion">
@@ -4132,26 +4301,25 @@ section[data-vista="retos"] .respuestas-compartidas * {
 </section>
 
     <div class="pie">
-      <span style="color:#F7D9A5 !important;">Dos Personas · Un Pequeño Universo<br>
-      Hecho para nosotros ♡</span>
+
 
     <nav id="navegacion-inferior" aria-label="Navegación principal">
-      <button type="button" data-vista-menu="inicio" class="activo btn-metal"><span class="nav-icono"><img class="nav-imagen" src="/assets/iconos-barra/inicio.png" alt=""></span>Inicio</button>
-      <button type="button" data-vista-menu="mensajes"><span class="nav-icono" style="position:relative;display:inline-block;"><img class="nav-imagen" src="/assets/iconos-barra/mensajes.png" alt=""><span id="contador-no-leidos-menu" style="display:none;position:absolute;top:-5px;right:-13px;background:#c52c4b;color:white;border-radius:12px;min-width:17px;padding:2px 4px;font-size:10px;font-weight:bold;line-height:1.3;">0</span></span>Mensajes</button>
-      <button type="button" data-vista-menu="retos"><span class="nav-icono"><img class="nav-imagen" src="/assets/iconos-barra/retos.png" alt=""></span>Retos</button>
-      <button type="button" data-vista-menu="diario"><span class="nav-icono"><img class="nav-imagen" src="/assets/iconos-barra/diario.png" alt=""></span>Diario</button>
-      <button type="button" data-vista-menu="nosotros"><span class="nav-icono"><img class="nav-imagen" src="/assets/iconos-barra/nosotros.png" alt=""></span>Nosotros</button>
-    
+      <button type="button" data-vista-menu="inicio" class="activo btn-metal"><span class="nav-icono"><img class="nav-imagen" src="/assets/iconos-barra/inicio.webp" alt=""></span>Inicio</button>
+      <button type="button" data-vista-menu="mensajes"><span class="nav-icono" style="position:relative;display:inline-block;"><img class="nav-imagen" src="/assets/iconos-barra/mensajes.webp" alt=""><span id="contador-no-leidos-menu" style="display:none;position:absolute;top:-5px;right:-13px;background:#c52c4b;color:white;border-radius:12px;min-width:17px;padding:2px 4px;font-size:10px;font-weight:bold;line-height:1.3;">0</span></span>Mensajes</button>
+      <button type="button" data-vista-menu="retos"><span class="nav-icono"><img class="nav-imagen" src="/assets/iconos-barra/retos.webp" alt=""></span>Retos</button>
+      <button type="button" data-vista-menu="diario"><span class="nav-icono"><img class="nav-imagen" src="/assets/iconos-barra/diario.webp" alt=""></span>Diario</button>
+      <button type="button" data-vista-menu="nosotros"><span class="nav-icono"><img class="nav-imagen" src="/assets/iconos-barra/nosotros.webp" alt=""></span>Nosotros</button>
+
 <button type="button" data-vista-menu="tienda" aria-label="Nuestra tienda">
-  <span class="nav-icono"><img class="nav-imagen" src="/assets/iconos-barra/tienda.png" alt=""></span>Tienda
+  <span class="nav-icono"><img class="nav-imagen" src="/assets/iconos-barra/tienda.webp" alt=""></span>Tienda
 </button>
     <button type="button" data-vista-menu="ruleta" aria-label="Ruleta del amor">
-  <span class="nav-icono"><img class="nav-imagen" src="/assets/iconos-barra/ruleta.png" alt=""></span>Ruleta
+  <span class="nav-icono"><img class="nav-imagen" src="/assets/iconos-barra/ruleta.webp" alt=""></span>Ruleta
 </button>
 </nav>
     <script>
     function mostrarVista(nombre) {
-      const validas = ['inicio','mensajes','retos','diario','nosotros','ruleta','ruleta-hot','dados-eroticos','tienda','pregunta-diaria','lugares-especiales', 'nuestra-historia'];
+      const validas = ['inicio','mensajes','retos','diario','nosotros','ruleta','ruleta-hot','dados-eroticos','tienda','pregunta-diaria','lugares-especiales', 'nuestra-historia', 'vales-ruleta'];
       if (!validas.includes(nombre)) return;
       document.body.dataset.vistaActual = nombre;
       document.dispatchEvent(new CustomEvent('vista-cambiada', { detail: { nombre: nombre } }));
@@ -4175,7 +4343,22 @@ section[data-vista="retos"] .respuestas-compartidas * {
     </script>
 
     </div>
-  </main>
+
+<section class="sobre" data-vista="vales-ruleta"
+ id="pantalla-vales-ruleta" style="display:none">
+  <div class="vales-ruleta-interfaz">
+    <img class="vales-ruleta-fondo"
+      src="./assets/ruleta-amor/vales-disponibles-interfaz.webp"
+      alt="Almacén de vales">
+    <div id="vales-ruleta-lista" class="vales-ruleta-lista"></div>
+    <div class="vales-ruleta-frase">Dos Personas · Un Pequeño Universo · Hecho para nosotros ♡</div>
+
+<button type="button" class="vales-ruleta-volver"
+    onclick="mostrarVista('ruleta')">Volver a la ruleta</button>
+  </div>
+</section>
+
+</main>
 
   <script>
     const fecha = new Date();
@@ -4191,23 +4374,23 @@ section[data-vista="retos"] .respuestas-compartidas * {
 
     // El Diario utiliza su propio módulo: /js/diario-libro.js
 
-  
+
 
     function normalizarAvatar(valor) {
       const antiguos = {
-        '❤️': '/assets/iconos-realistas/Icono1.png',
-        '💕': '/assets/iconos-realistas/Icono1.png',
-        '🌹': '/assets/iconos-realistas/perfil-rosa.png',
-        '🖤': '/assets/iconos-realistas/perfil-corazon-negro.png',
-        '🦋': '/assets/iconos-realistas/perfil-mariposa.png',
-        '🌙': '/assets/iconos-realistas/perfil-luna.png',
-        '🐻': '/assets/iconos-realistas/perfil-oso.png',
-        '😘': '/assets/iconos-realistas/perfil-beso.png',
-        '✨': '/assets/iconos-realistas/Icono8.png'
+        '❤️': '/assets/iconos-app/01_corazon-entrada.webp',
+        '💕': '/assets/iconos-app/01_corazon-entrada.webp',
+        '🌹': '/assets/iconos-realistas/perfil-rosa.webp',
+        '🖤': '/assets/iconos-realistas/perfil-corazon-negro.webp',
+        '🦋': '/assets/iconos-realistas/perfil-mariposa.webp',
+        '🌙': '/assets/iconos-realistas/perfil-luna.webp',
+        '🐻': '/assets/iconos-realistas/perfil-oso.webp',
+        '😘': '/assets/iconos-realistas/perfil-beso.webp',
+        '✨': '/assets/iconos-realistas/Icono8.webp'
       };
       if (antiguos[valor]) return antiguos[valor];
       if (Object.values(antiguos).includes(valor)) return valor;
-      return '/assets/iconos-realistas/Icono1.png';
+      return '/assets/iconos-app/01_corazon-entrada.webp';
     }
 
 
@@ -4259,7 +4442,7 @@ section[data-vista="retos"] .respuestas-compartidas * {
       document.getElementById('miNombre').value = datos.miNombre || '';
       document.getElementById('parejaNombre').value = datos.parejaNombre || '';
       document.getElementById('miAvatar').value = normalizarAvatar(datos.miAvatar || '❤️');
-      document.getElementById('parejaAvatar').value = normalizarAvatar(datos.parejaAvatar || '💕');
+      document.getElementById('parejaAvatar').value = normalizarAvatar(datos.parejaAvatar || '❤️');
       actualizarVistaPerfiles();
     }
 
@@ -4283,8 +4466,6 @@ section[data-vista="retos"] .respuestas-compartidas * {
       const miNombre = document.getElementById('miNombre').value.trim() || 'Tú';
       const parejaNombre = document.getElementById('parejaNombre').value.trim() || 'Tu pareja';
 
-      document.getElementById('vistaMiNombre').textContent = miNombre;
-      document.getElementById('vistaParejaNombre').textContent = parejaNombre;
 
       const mostrar = (id, ruta, nombre) => {
         const contenedor = document.getElementById(id);
@@ -4361,8 +4542,9 @@ section[data-vista="retos"] .respuestas-compartidas * {
   <script type="module" src="/js/auth-ui.js"></script>
   <script type="module" src="/js/sync-perfiles.js"></script>
   <script type="module" src="/js/notificaciones.js"></script>
-  <script type="module" src="/js/mensajes.js"></script>
+  <script type="module" src="/js/mensajes.js?v=20261213-2"></script>
   <script type="module" src="/js/ruleta.js"></script>
+<script type="module" src="/js/vales-ruleta.js"></script>
   <script type="module" src="/js/tienda.js"></script>
     <script type="module" src="/js/recordatorios.js"></script>
     <script type="module" src="/js/retos.js"></script>
@@ -4374,7 +4556,7 @@ section[data-vista="retos"] .respuestas-compartidas * {
   position: relative !important;
   width: min(96vw, 500px) !important;
   height: auto !important;
-  aspect-ratio: 1080 / 2400 !important;
+  aspect-ratio: 1080 / 1428 !important;
   margin: 18px auto 26px !important;
   isolation: isolate !important;
   overflow: visible !important;
@@ -4392,7 +4574,7 @@ section[data-vista="retos"] .respuestas-compartidas * {
   position: absolute !important;
   z-index: 1 !important;
   left: 9.0741% !important;
-  top: 27.875% !important;
+  top: 13.1653% !important;
   width: 79.0741% !important;
   height: auto !important;
   aspect-ratio: 1 / 1 !important;
@@ -4402,7 +4584,7 @@ section[data-vista="retos"] .respuestas-compartidas * {
   outline: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  background: url("./assets/disco_recortado.png") center / 100% 100% no-repeat !important;
+  background: url("./assets/disco_recortado.webp") center / 100% 100% no-repeat !important;
   overflow: visible !important;
   transform-origin: 50% 50% !important;
 }
@@ -4413,7 +4595,7 @@ section[data-vista="retos"] .respuestas-compartidas * {
   display: block !important;
   z-index: 5 !important;
   pointer-events: none !important;
-  background: url("./assets/marco_recortado.png") center / 100% 100% no-repeat !important;
+  background: url("./assets/marco_ruleta_sin_huecos.webp") center / 100% 100% no-repeat !important;
 
   top: 0px;
   transform: translateY(40px) !important;
@@ -4837,7 +5019,7 @@ a:active {
     .brillo-casilla {
      animation:pulsoCasilla 1.5s ease-in-out infinite alternate;
     }
-   
+
 
 
 /* INICIO: GREAT VIBES SOLO EN TEXTOS */
@@ -4948,15 +5130,18 @@ a:active {
 
 
   <link rel="stylesheet" href="/css/nueva-historia.css">
+
   <script src="/js/nuestra-historia-foto.js"></script>
   <script src="/js/nuestra-historia.js"></script>
-  <script src="/js/nuestra-historia-posiciones.js"></script>
+  <script src="/js/nuestra-historia-posiciones-v2.js?v=20261214"></script>
+  <script src="/js/nuestra-historia-editor-posiciones.js?v=20261214d"></script>
   <script type="module" src="/js/nuestra-historia-recuerdos.js"></script>
-  <script src="/js/nuestra-historia-acciones.js"></script>
-  <script src="/js/nuestra-historia-editor-botones.js"></script>
+  <script src="/js/nuestra-historia-acciones.js?v=20261218-recuerdo-directo"></script>
+  <script src="/js/nuestra-historia-editor-botones.js?v=20261217-zoom-json-letras"></script>
   <script src="/js/nuestra-historia-editor-conjunto.js"></script>
 
-  
+
+
 
 
 <style id="restauracion-terciopelo-exteriores">
@@ -5290,7 +5475,7 @@ section.perfil[data-vista='nosotros'],
 <style id="fondo-imagen-casillas-ruleta">
 #pantalla-ruleta .ruleta-boton,
 #pantalla-ruleta .ruleta-leyenda > div {
-  background-image: url("assets/ruleta-amor/Fondo.jpg") !important;
+  background-image: url("assets/ruleta-amor/Fondo.webp") !important;
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
@@ -5314,7 +5499,7 @@ section.perfil[data-vista='nosotros'],
   background-repeat: no-repeat !important;
 }
 #seccion-mensajes #lista-mensajes {
-  background: url("/assets/nuestra-historia/Aterciopeladocereza-final.jpg") center center / cover no-repeat !important;
+  background: #310811 url("/assets/nuestra-historia/Aterciopeladocereza-final.jpg") center center / cover fixed no-repeat !important;
 }
 </style>
 
@@ -5398,7 +5583,7 @@ section.sobre[data-vista="pregunta-diaria"] > button.secundario {
 
 <style id="bajar-conjunto-ruleta-30px">
 #pantalla-ruleta .ruleta-contenedor {
-  top: 180px !important;
+  top: 0 !important;
 }
 </style>
 <style id="bajar-base-ruleta-40px-definitivo">
@@ -5594,7 +5779,7 @@ section.sobre[data-vista="pregunta-diaria"] > button.secundario {
 
 
 
-  
+
 
 <style id="fondo-imagen-tarjetas-canjes">
 #pantalla-tienda .tienda-canje {
@@ -5979,6 +6164,19 @@ section.sobre[data-vista="pregunta-diaria"] > button.secundario {
   -webkit-text-stroke: 0.45px rgba(245,207,99,0.95) !important;
 }
 
+/* Subtítulo: mismo dorado metálico que el título principal */
+#contenidoApp .portada-cabecera .portada-subtitulo {
+  font-size:22px !important;
+  background-image:linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%) !important;
+  background-size:1em 100% !important;
+  background-repeat:repeat !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  -webkit-text-stroke:.45px rgba(245,207,99,.95) !important;
+}
+
 /* Líneas ornamentales de ambos lados del símbolo */
 #contenidoApp .portada-cabecera .portada-separador::before,
 #contenidoApp .portada-cabecera .portada-separador::after {
@@ -6047,6 +6245,811 @@ section.sobre[data-vista="pregunta-diaria"] > button.secundario {
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
   -webkit-text-stroke: 0.45px rgba(245,207,99,0.95) !important;
+}
+</style>
+
+<style id="tipografia-oro-metalico-nosotros">
+/* Tipografía común en las dos pantallas de Nosotros */
+section.perfil[data-vista="nosotros"] *,
+section.sobre[data-vista="pregunta-diaria"] * {
+  font-family: 'Great Vibes', cursive !important;
+}
+
+/* Dorado metálico para todos los textos visibles */
+section.perfil[data-vista="nosotros"] :is(
+  .hora, h2, h3, p, .descripcion, .estado, label,
+  #vistaMiNombre, #vistaParejaNombre,
+  .nombre-perfil, .avatar, button, span, strong, small
+),
+section.sobre[data-vista="pregunta-diaria"] :is(
+  .hora, h2, h3, h4, p, .descripcion, .estado,
+  label, button, span, strong, small,
+  .momento-titulo, .momento-nombre, .momento-detalle,
+  .pd-panel, .pd-respuesta
+) {
+  background-image: linear-gradient(
+    135deg,
+    #fff6c7 0%,
+    #f5cf63 12%,
+    #fff6c7 22%,
+    #c89228 36%,
+    #ffe999 48%,
+    #fff6c7 55%,
+    #b57c18 68%,
+    #f5cf63 82%,
+    #b57c18 90%,
+    #f7d774 100%
+  ) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245,207,99,0.95) !important;
+}
+
+/* Campos: tipografía y color dorado, sin alterar sus fondos */
+section.perfil[data-vista="nosotros"] :is(input, textarea, select),
+section.sobre[data-vista="pregunta-diaria"] :is(input, textarea, select) {
+  font-family: 'Great Vibes', cursive !important;
+  color: #D6A46A !important;
+  -webkit-text-fill-color: #D6A46A !important;
+}
+
+section.perfil[data-vista="nosotros"] input::placeholder,
+section.perfil[data-vista="nosotros"] textarea::placeholder,
+section.sobre[data-vista="pregunta-diaria"] input::placeholder,
+section.sobre[data-vista="pregunta-diaria"] textarea::placeholder {
+  color: #D6A46A !important;
+  -webkit-text-fill-color: #D6A46A !important;
+  opacity: 1 !important;
+}
+
+section.perfil[data-vista="nosotros"] select option,
+section.sobre[data-vista="pregunta-diaria"] select option {
+  font-family: 'Great Vibes', cursive !important;
+  color: #D6A46A !important;
+  -webkit-text-fill-color: #D6A46A !important;
+}
+</style>
+
+
+<style id="aumento-textos-nosotros">
+/* Aumento del 10 % en los textos de Nosotros */
+section.perfil[data-vista="nosotros"] :is(
+  .hora, h2, .descripcion, .estado, label,
+  .nombre-perfil, .avatar, span, strong, small,
+  input, textarea, select
+):not(.lugares-acceso):not(.lugares-acceso *) {
+  zoom: 1.1 !important;
+}
+
+/* Aumento de botones, respetando las excepciones */
+section.perfil[data-vista="nosotros"] button:not(.lugares-acceso)
+:not([onclick="guardarPerfiles()"]):not(#boton-pregunta-diaria) {
+  zoom: 1.1 !important;
+}
+</style>
+
+
+<style id="retoques-finales-perfiles-nosotros">
+/* Frase personalizada y etiquetas de los perfiles */
+section.perfil[data-vista="nosotros"] .descripcion {
+  font-size: 21px !important;
+}
+
+section.perfil[data-vista="nosotros"] label {
+  font-size: 18px !important;
+}
+
+/* Avatares de las dos tarjetas */
+section.perfil[data-vista="nosotros"] .pareja-resumen .avatar {
+  width: 62px !important;
+  height: 62px !important;
+  font-size: 30px !important;
+}
+
+section.perfil[data-vista="nosotros"] .pareja-resumen .avatar img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+/* Nombres de ambos perfiles con idéntico acabado dorado */
+section.perfil[data-vista="nosotros"] .pareja-resumen .nombre-perfil {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 25px !important;
+  font-weight: 600 !important;
+  background-image: linear-gradient(
+    135deg,
+    #fff6c7 0%,
+    #f5cf63 12%,
+    #fff6c7 22%,
+    #c89228 36%,
+    #ffe999 48%,
+    #fff6c7 55%,
+    #b57c18 68%,
+    #f5cf63 82%,
+    #b57c18 90%,
+    #f7d774 100%
+  ) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245,207,99,0.95) !important;
+  text-shadow: 0 2px 3px rgba(0,0,0,.7) !important;
+}
+
+/* Estado de sincronización */
+section.perfil[data-vista="nosotros"] #estado-perfiles {
+  font-size: 18px !important;
+}
+</style>
+
+
+<style id="oro-metalico-apodos-nosotros">
+/* EXACTAMENTE EL MISMO ORO METALICO DE LOS TITULOS */
+#miNombre,
+#parejaNombre {
+  font-size: 22px !important;
+  background-image: linear-gradient(
+    135deg,
+    #fff6c7 0%,
+    #f5cf63 12%,
+    #fff6c7 22%,
+    #c89228 36%,
+    #ffe999 48%,
+    #fff6c7 55%,
+    #b57c18 68%,
+    #f5cf63 82%,
+    #b57c18 90%,
+    #f7d774 100%
+  ) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245,207,99,0.95) !important;
+}
+</style>
+
+\n<style id="relleno-metalico-acceso-nuestro-mundo">
+.perfil[data-vista="nosotros"] .lugares-acceso h3,
+.perfil[data-vista="nosotros"] .lugares-acceso p {
+  background-image: linear-gradient(
+    135deg,
+    #fff6c7 0%,
+    #f5cf63 12%,
+    #fff6c7 22%,
+    #c89228 36%,
+    #ffe999 48%,
+    #fff6c7 55%,
+    #b57c18 68%,
+    #f5cf63 82%,
+    #b57c18 90%,
+    #f7d774 100%
+  ) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245,207,99,0.95) !important;
+}
+.perfil[data-vista="nosotros"] .lugares-acceso h3 {
+  font: 40px "Great Vibes", cursive !important;
+}
+.perfil[data-vista="nosotros"] .lugares-acceso p {
+  font: 22px "Great Vibes", cursive !important;
+}
+</style>
+
+
+
+
+<style id="capa-real-fondo-jpg-tres-botones">
+.perfil[data-vista="nosotros"] button[onclick="guardarPerfiles()"],
+.perfil[data-vista="nosotros"] #boton-pregunta-diaria,
+.perfil[data-vista="nosotros"] button.lugares-acceso {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+
+.perfil[data-vista="nosotros"] .capa-fondo-jpg {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  border-radius: inherit !important;
+  background-image: url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  pointer-events: none !important;
+}
+
+.perfil[data-vista="nosotros"] button[onclick="guardarPerfiles()"] > .texto-boton-capa,
+.perfil[data-vista="nosotros"] #boton-pregunta-diaria > img,
+.perfil[data-vista="nosotros"] button.lugares-acceso > img {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.perfil[data-vista="nosotros"] button[onclick="guardarPerfiles()"]::before,
+.perfil[data-vista="nosotros"] button[onclick="guardarPerfiles()"]::after,
+.perfil[data-vista="nosotros"] button.lugares-acceso::before,
+.perfil[data-vista="nosotros"] button.lugares-acceso::after,
+.perfil[data-vista="nosotros"] #boton-pregunta-diaria::before,
+.perfil[data-vista="nosotros"] #boton-pregunta-diaria::after {
+  z-index: 3 !important;
+}
+
+/* La capa JPG de Guardar perfiles no debe recibir el dorado de los textos */
+section.perfil[data-vista="nosotros"] button[onclick="guardarPerfiles()"] > div.capa-fondo-jpg {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  background: url("/assets/nuestra-historia/Fondo.jpg") center center / cover no-repeat !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  -webkit-text-fill-color: initial !important;
+  -webkit-text-stroke: 0 !important;
+  zoom: 1 !important;
+  pointer-events: none !important;
+}
+</style>
+
+
+<style id="capas-jpg-pregunta-diaria">
+/* Recuadro grande de la pregunta */
+#pregunta-diaria-contenido #pd-panel {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+
+/* Imagen JPG independiente, igual que en la interfaz Nosotros */
+section.sobre[data-vista="pregunta-diaria"] .capa-fondo-jpg {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  border-radius: inherit !important;
+  background: url("/assets/nuestra-historia/Fondo.jpg") center center / cover no-repeat !important;
+  pointer-events: none !important;
+}
+
+/* Todo el contenido del recuadro queda por encima de la imagen */
+#pregunta-diaria-contenido #pd-panel > .pd-contenido-capa {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Botón Escribir nuestras respuestas */
+#pregunta-diaria-contenido #pd-panel button[data-ir-respuestas],
+section.sobre[data-vista="pregunta-diaria"] > button.boton-fondo-pregunta {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+
+/* Texto de ambos botones por encima del JPG */
+section.sobre[data-vista="pregunta-diaria"] .texto-boton-capa {
+  position: relative !important;
+  z-index: 1 !important;
+  display: block !important;
+  color: #F7D9A5 !important;
+  -webkit-text-fill-color: #F7D9A5 !important;
+}
+
+/* Conservamos los marcos y los bordes de los botones */
+section.sobre[data-vista="pregunta-diaria"] button.boton-fondo-pregunta {
+  border-color: #B89A62 !important;
+}
+</style>
+\n
+<style id="oro-metalico-crear-recompensa">
+#pantalla-tienda .tienda-formulario label,
+#pantalla-tienda .tienda-formulario button,
+#pantalla-tienda .tienda-formulario button *,
+#pantalla-tienda .tienda-formulario select,
+#pantalla-tienda .tienda-formulario select option {
+  background-image: linear-gradient(
+    135deg,
+    #fff6c7 0%,
+    #f5cf63 12%,
+    #fff6c7 22%,
+    #c89228 36%,
+    #ffe999 48%,
+    #fff6c7 55%,
+    #b57c18 68%,
+    #f5cf63 82%,
+    #b57c18 90%,
+    #f7d774 100%
+  ) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245,207,99,0.95) !important;
+}
+
+#pantalla-tienda .tienda-formulario input,
+#pantalla-tienda .tienda-formulario textarea {
+  color: #f5cf63 !important;
+  -webkit-text-fill-color: #f5cf63 !important;
+  caret-color: #f5cf63 !important;
+}
+
+#pantalla-tienda .tienda-formulario input::placeholder,
+#pantalla-tienda .tienda-formulario textarea::placeholder {
+  color: #f5cf63 !important;
+  -webkit-text-fill-color: #f5cf63 !important;
+  opacity: 1 !important;
+}
+</style>
+\n
+<style id="login-cinco-textos-dorado-great-vibes">
+/* MISMO DORADO METÁLICO ORIGINAL DE NUESTRO MUNDO */
+#accesoFirebase form#formularioAcceso > label[for="correoAcceso"],
+#accesoFirebase form#formularioAcceso > label[for="claveAcceso"],
+#accesoFirebase #recordarme-dorado,
+#accesoFirebase input#correoAcceso::placeholder,
+#accesoFirebase input#claveAcceso::placeholder {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: calc(1em + 4px) !important;
+  background-image: linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: .45px rgba(245,207,99,.95) !important;
+}
+
+/* SOLO LOS DOS PLACEHOLDERS: 2 PX ADICIONALES */
+#accesoFirebase input#correoAcceso::placeholder,
+#accesoFirebase input#claveAcceso::placeholder {
+  font-size: calc(1em + 6px) !important;
+}
+</style>
+
+
+<style id="login-texto-escrito-dorado">
+/* TEXTO ESCRITO: MISMO DORADO METÁLICO ORIGINAL */
+#accesoFirebase input#correoAcceso,
+#accesoFirebase input#claveAcceso {
+  background-image:
+    linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%),
+    linear-gradient(90deg, transparent, #F7D9A5, transparent),
+    linear-gradient(90deg, transparent, #fff0c2, #fff9e8, #fff0c2, transparent),
+    url('/assets/nuestra-historia/Fondo.jpg') !important;
+  background-position:
+    0 0,
+    center top,
+    center bottom,
+    center !important;
+  background-size:
+    1em 100%,
+    68% 1px,
+    78% 2px,
+    cover !important;
+  background-repeat:
+    repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat !important;
+  -webkit-background-clip: text, border-box, border-box, border-box !important;
+  background-clip: text, border-box, border-box, border-box !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+</style>
+\n<style id="login-boton-entrar-great-vibes-dorado">
+/* SOLO EL TEXTO ENTRAR: GREAT VIBES Y DORADO METÁLICO ORIGINAL */
+#accesoFirebase button[type="submit"].boton-Entrar-fondo > b {
+  font-family: "Great Vibes" !important;
+  background-image: linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: .45px rgba(245,207,99,.95) !important;
+}
+</style>
+<style id="login-subtitulo-great-vibes-dorado">
+/* SOLO EL SUBTÍTULO DE INICIO DE SESIÓN */
+#accesoFirebase #subtitulo-inicio {
+  font-family: "Great Vibes" !important;
+  background-image: linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: .45px rgba(245,207,99,.95) !important;
+
+  font-size: calc(1em + 15px) !important;
+}
+</style>
+<style id="ajuste-separacion-tarjeta-ruleta">
+#pantalla-ruleta .ruleta-contenedor {
+  margin-top: 0 !important;
+}
+</style>
+
+<style id="oro-metalico-textos-accesos-ruleta">
+.ruleta-contenedor #ruleta-hotroulette-texto .hot-palabra,
+.ruleta-contenedor #ruleta-hotroulette-texto .roulette-palabra,
+.ruleta-contenedor #ruleta-dados-texto {
+  background-image: linear-gradient(
+    135deg,
+    #fff6c7 0%,
+    #f5cf63 12%,
+    #fff6c7 22%,
+    #c89228 36%,
+    #ffe999 48%,
+    #f5cf63 60%,
+    #fff6c7 72%,
+    #c89228 82%,
+    #b57c18 90%,
+    #f7d774 100%
+  ) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245,207,99,0.95) !important;
+  text-shadow: none !important;
+}
+</style>
+
+<style id="bajada-140px-accesos-ruleta">
+/* Imagen, zona táctil y texto de Dados del amor */
+.ruleta-contenedor #ruleta-dadosboton,
+.ruleta-contenedor #boton-abrir-dados,
+.ruleta-contenedor #ruleta-dados-texto {
+  translate: -20px 0px !important;
+}
+
+/* Zona táctil y texto de Hot Roulette */
+.ruleta-contenedor #boton-abrir-ruleta-hot,
+.ruleta-contenedor #ruleta-hotroulette-texto {
+  translate: 20px -10px !important;
+}
+</style>
+
+<style id="nuevo-grafico-hot-roulette">
+.ruleta-contenedor #ruleta-hotboton-imagen {
+  position: absolute !important;
+  left: calc(50% + 118px) !important;
+  top: calc(100% - 41px) !important;
+  width: 100px !important;
+  height: 100px !important;
+  object-fit: contain !important;
+  transform: translate(-50%, -50%) !important;
+  pointer-events: none !important;
+  z-index: 21 !important;
+}
+</style>
+
+
+<style id="reducir-texto-hot-roulette-3px">
+.ruleta-contenedor #ruleta-hotroulette-texto .hot-palabra,
+.ruleta-contenedor #ruleta-hotroulette-texto .roulette-palabra {
+  font-size: calc(1em - 3px) !important;
+}
+</style>
+\n
+<style id="nitidez-posicion-corazon-ruleta">
+/* Título: 20 px hacia arriba */
+#pantalla-ruleta .ruleta-cabecera h2 {
+  position: relative !important;
+  top: -20px !important;
+}
+
+/* Imagen decorativa: 140 x 140 px y 10 px a la derecha */
+#pantalla-ruleta .ruleta-cabecera > img.ruleta-logo-historia {
+  width: 260px !important;
+  height: 260px !important;
+  max-width: 260px !important;
+  max-height: 260px !important;
+  object-fit: contain !important;
+  position: relative !important;
+  left: 5px !important;
+}
+
+/* Frase: 15 px hacia abajo */
+#pantalla-ruleta .ruleta-cabecera > p {
+  position: relative !important;
+  top: 15px !important;
+}
+</style>
+
+
+<style id="interfaz-almacen-vales-ruleta">
+
+
+
+.vales-ruleta-fondo {
+  display:block;
+  width:100%;
+  height:auto;
+}
+.vales-ruleta-lista {
+  position:absolute;
+  inset:0;
+  box-sizing:border-box;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-content:start;
+  gap:12px;
+  padding:24% 7% 12%;
+  overflow-y:auto;
+}
+.vale-ruleta-item {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  line-height:normal;
+}
+.vale-ruleta-item img {
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+}
+.vale-ruleta-item button {
+  width:100%;
+  padding:8px 4px;
+  border:1px solid #D4AF37;
+  border-radius:8px;
+  color:#fff6c7;
+  background:#35101c;
+  cursor:pointer;
+}
+
+
+
+.vales-ruleta-interfaz {
+  position:relative !important;
+  width:calc(100vw - 32px) !important;
+  max-width:none !important;
+  margin-left:50% !important;
+  transform:translateX(-50%) !important;
+}
+.vales-ruleta-fondo {
+  width:100% !important;
+  height:auto !important;
+}
+#pantalla-vales-ruleta {
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+}
+
+.vales-ruleta-interfaz {
+  position:relative !important;
+}
+.vales-ruleta-volver {
+  position:absolute !important;
+  left:15% !important;
+  top:89% !important;
+  width:70% !important;
+  height:9% !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:transparent !important;
+  font-size:0 !important;
+  cursor:pointer !important;
+  z-index:20 !important;
+  -webkit-tap-highlight-color:transparent !important;
+}
+
+/* BOTÓN VOLVER: TRANSPARENTE TAMBIÉN AL PULSAR O ENFOCAR */
+.vales-ruleta-volver,
+.vales-ruleta-volver:hover,
+.vales-ruleta-volver:active,
+.vales-ruleta-volver:focus,
+.vales-ruleta-volver:focus-visible {
+  background:transparent !important;
+  background-color:transparent !important;
+  border:0 !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+  outline:0 !important;
+  filter:none !important;
+  transform:none !important;
+  -webkit-tap-highlight-color:transparent !important;
+  appearance:none !important;
+  -webkit-appearance:none !important;
+}
+
+/* MARCO METÁLICO ORIGINAL + IMAGEN SIN SEPARACIÓN */
+#pantalla-ruleta .ruleta-premios-marco {
+  box-sizing:border-box!important;
+  width:100%!important;
+  padding:0!important;
+  border:2px solid #D4AF37!important;
+  border-radius:16px!important;
+  border-image:none!important;
+  box-shadow:
+    inset 0 2px 2px rgba(255,239,207,.28),
+    inset 0 -5px 8px rgba(0,0,0,.32),
+    inset 0 0 0 1px rgba(212,175,55,.10),
+    0 3px 0 #8b6938,
+    0 5px 0 #34202a,
+    0 9px 0 #170c13,
+    0 13px 22px rgba(0,0,0,.48)!important;
+  overflow:visible!important;
+}
+#pantalla-ruleta .ruleta-premio-tarjeta {
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:240px!important;
+  max-width:100%!important;
+  max-height:240px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:14px!important;
+  object-fit:contain!important;
+}
+</style>
+
+
+<style id="marco-premios-proporcion-1400x800">
+/* Marco ajustado a las imágenes originales 1400 x 800 */
+#pantalla-ruleta .ruleta-premios-marco {
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+
+#pantalla-ruleta .ruleta-premio-tarjeta {
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-width:100%!important;
+  max-height:none!important;
+  aspect-ratio:7 / 4!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:14px!important;
+  object-fit:contain!important;
+}
+</style>
+
+
+
+<style id="frase-final-almacen-vales">
+.vales-ruleta-interfaz {
+  position:relative!important;
+}
+.vales-ruleta-fondo {
+  transform:translateY(-40px)!important;
+}
+.vales-ruleta-frase {
+  position:absolute!important;
+  left:50%!important;
+  right:auto!important;
+  bottom:2%!important;
+  width:96%!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+  transform:translate(-50%,30px)!important;
+  z-index:10!important;
+  display:block!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  font-family:'Great Vibes',cursive!important;
+  font-size:clamp(12px,4vw,23px)!important;
+  font-weight:400!important;
+  line-height:1!important;
+  letter-spacing:-.35px!important;
+  background-image:linear-gradient(
+    135deg,
+    #fff6c7 0%,
+    #f5cf63 12%,
+    #fff6c7 22%,
+    #c89228 36%,
+    #ffe999 48%,
+    #f5cf63 60%,
+    #fff6c7 72%,
+    #c89228 82%,
+    #b57c18 90%,
+    #f7d774 100%
+  )!important;
+  background-size:1em 100%!important;
+  background-repeat:repeat!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  -webkit-text-stroke:.45px rgba(245,207,99,.95)!important;
+  pointer-events:none!important;
+}
+</style>
+
+\n
+<style id="rejilla-vales-dos-columnas-7px">
+#pantalla-vales-ruleta .vales-ruleta-lista {
+  box-sizing:border-box!important;
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  column-gap:7px!important;
+  row-gap:12px!important;
+  padding-left:7px!important;
+  padding-right:7px!important;
+  padding-top:24%!important;
+  padding-bottom:12%!important;
+}
+#pantalla-vales-ruleta .vale-ruleta-item {
+  box-sizing:border-box!important;
+  min-width:0!important;
+  width:100%!important;
+  margin:0!important;
+}
+#pantalla-vales-ruleta .vale-ruleta-item img,
+#pantalla-vales-ruleta .vale-ruleta-item button {
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+}
+</style>
+
+
+<style id="ajuste-ancho-tarjetas-vales">
+#pantalla-vales-ruleta .vale-ruleta-item:nth-child(odd) {
+  transform:translateX(5px)!important;
+}
+#pantalla-vales-ruleta .vale-ruleta-item:nth-child(even) {
+  transform:translateX(-5px)!important;
+}
+#pantalla-vales-ruleta .vale-ruleta-item img {
+  width:calc(100% - 10px)!important;
+  max-width:calc(100% - 10px)!important;
+  height:auto!important;
+  aspect-ratio:7 / 4!important;
+  object-fit:contain!important;
+  display:block!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  cursor:pointer!important;
 }
 </style>
 </body>
@@ -6200,9 +7203,14 @@ section.sobre[data-vista='retos'] > button[onclick^='abrirReto'],
 
 #respuesta-manana::placeholder,
 #respuesta-noche::placeholder {
-  color: #D4AF37 !important;
-  -webkit-text-fill-color: #D4AF37 !important;
-  opacity: 1 !important;
+  background-image:linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%) !important;
+  background-size:1em 100% !important;
+  background-repeat:repeat !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  opacity:1 !important;
 }
 
 
@@ -6242,7 +7250,7 @@ section.sobre[data-vista="diario"] > button.secundario {
 
 <style id="fondo-imagen-barra-navegacion">
 main.app #navegacion-inferior {
-  background-image: url("assets/ruleta-amor/Fondo.jpg") !important;
+  background-image: url("assets/ruleta-amor/Fondo.webp") !important;
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
@@ -6382,4 +7390,140 @@ main.app #navegacion-inferior {
   font-size: 25px !important;
 }
 
+
+</style>
+
+<style id="ocultar-antigua-leyenda-premios">
+#pantalla-ruleta .ruleta-leyenda {
+  display: none !important;
+}
+</style>
+
+<style id="contenido-tarjeta-premios-ruleta">
+#pantalla-ruleta .ruleta-premios-marco {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 18px 0 20px;
+  padding: 10px;
+}
+#pantalla-ruleta .ruleta-premios-titulo {
+  margin: 0 0 10px !important;
+  text-align: center !important;
+  font-family: "Great Vibes", cursive !important;
+  font-size: 42px !important;
+  font-weight: normal !important;
+  line-height: 1.2 !important;
+  position: relative !important;
+  top: 10px !important;
+}
+#pantalla-ruleta .ruleta-premio-tarjeta {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: 240px;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+  border-radius: 9px;
+}
+#pantalla-ruleta .ruleta-premio-tarjeta[hidden] {
+  display: none !important;
+}
+</style>
+
+<style id="marco-metalico-fino-vales">
+#pantalla-vales-ruleta .vale-ruleta-item img {
+  border:0.75px solid #D4AF37!important;
+  border-radius:8px!important;
+  box-shadow:
+    inset 0 1px 1px rgba(255,239,207,.22),
+    inset 0 -2px 3px rgba(0,0,0,.25),
+    inset 0 0 0 .5px rgba(212,175,55,.10),
+    0 1px 0 #8b6938,
+    0 2px 0 #34202a,
+    0 3px 0 #170c13,
+    0 4px 7px rgba(0,0,0,.40)!important;
+}
+</style>
+
+<style id="recorte-cuadrado-final-vales">
+#pantalla-vales-ruleta .vale-ruleta-item:nth-child(odd) img {
+  width:calc(100% - 14px)!important;
+  max-width:calc(100% - 14px)!important;
+  aspect-ratio:1 / 1!important;
+  height:auto!important;
+  object-fit:fill!important;
+  align-self:flex-start!important;
+  margin-left:4px!important;
+  margin-right:0!important;
+}
+#pantalla-vales-ruleta .vale-ruleta-item:nth-child(even) img {
+  width:calc(100% - 14px)!important;
+  max-width:calc(100% - 14px)!important;
+  aspect-ratio:1 / 1!important;
+  height:auto!important;
+  object-fit:fill!important;
+  align-self:flex-end!important;
+  margin-left:0!important;
+  margin-right:4px!important;
+}
+#pantalla-vales-ruleta .vale-ruleta-item {
+  transform:none!important;
+}
+#pantalla-vales-ruleta .vale-ruleta-item img {
+  box-sizing:border-box!important;
+  border:0.75px solid #D4AF37!important;
+  border-radius:8px!important;
+  box-shadow:
+    inset 0 1px 1px rgba(255,239,207,.22),
+    inset 0 -2px 3px rgba(0,0,0,.25),
+    inset 0 0 0 .5px rgba(212,175,55,.10),
+    0 1px 0 #8b6938,
+    0 2px 0 #34202a,
+    0 3px 0 #170c13,
+    0 4px 7px rgba(0,0,0,.40)!important;
+}
+</style>
+
+<style id="ajuste-separacion-central-vales">
+#pantalla-vales-ruleta .vale-ruleta-item:nth-child(odd) img {
+  transform:translateX(4px)!important;
+}
+#pantalla-vales-ruleta .vale-ruleta-item:nth-child(even) img {
+  transform:translateX(-4px)!important;
+}
+</style>
+
+<style id="altura-extra-60-vales">
+#pantalla-vales-ruleta .vale-ruleta-item img {
+  height:calc((100vw - 81px)/2 + 60px)!important;
+  aspect-ratio:auto!important;
+  object-fit:fill!important;
+}
+</style>
+
+<style id="altura-extra-100-vales">
+#pantalla-vales-ruleta .vale-ruleta-item img {
+  height:calc((100vw - 81px)/2 + 100px)!important;
+  aspect-ratio:auto!important;
+  object-fit:fill!important;
+}
+</style>
+
+<style id="altura-definitiva-vales">
+#pantalla-vales-ruleta #vales-ruleta-lista .vale-ruleta-item > img {
+  height:calc((100vw - 81px)/2 + 60px)!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  object-fit:fill!important;
+  flex:none!important;
+}
+</style>
+
+<style id="subir-vales-20px">
+#pantalla-vales-ruleta #vales-ruleta-lista .vale-ruleta-item > img {
+  position:relative!important;
+  top:-28px!important;
+}
 </style>

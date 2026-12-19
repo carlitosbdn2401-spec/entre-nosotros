@@ -120,6 +120,21 @@ function leerConfiguracion(plantilla) {
     }
   }
 
+  // Coordenadas definitivas del JSON para Mensaje y Dedicatoria.
+  if (plantilla === "mensaje" || plantilla === "dedicatoria") {
+    Object.assign(base, {
+      "no-me-gusta": { x: 155, y: 775, ancho: 496, alto: 63 },
+      "me-encanta": { x: 151, y: 680, ancho: 505, alto: 71 },
+      "me-emociona": { x: 152, y: 860, ancho: 500, alto: 68 },
+      "me-hace-reir": { x: 153, y: 950, ancho: 500, alto: 68 },
+      "me-calienta": { x: 150, y: 1040, ancho: 500, alto: 68 },
+      "indice": { x: 36, y: 1140, ancho: 215, alto: 78 },
+      "eliminar": { x: 542, y: 1135, ancho: 210, alto: 88 },
+      "galeria": { x: 152, y: 139, ancho: 501, alto: 261 },
+      "fotografia": { x: 0, y: 0, ancho: 0, alto: 0 }
+    });
+  }
+
   return base;
 }
 
@@ -198,9 +213,7 @@ async function cargarFotosGaleria(recuperarEntradas, tipo) {
     )
     .sort((a, b) => fechaOrdenGaleria(a) - fechaOrdenGaleria(b));
 
-  const fotos = [];
-
-  for (const entrada of candidatas) {
+  const resultados = await Promise.all(candidatas.map(async (entrada, orden) => {
     const fuente = entrada.fotoData || entrada.foto;
     let src = fuente;
     let temporal = false;
@@ -222,24 +235,23 @@ async function cargarFotosGaleria(recuperarEntradas, tipo) {
       });
 
       if (medidas.ancho && medidas.alto) {
-        fotos.push({
+        return {
           entrada,
           src,
           temporal,
-          orden: fotos.length,
+          orden,
           anchoOriginal: medidas.ancho,
           altoOriginal: medidas.alto,
           galeriaPosicion: entrada.galeriaPosicion || null
-        });
-      } else if (temporal) {
-        URL.revokeObjectURL(src);
+        };
       }
-    } catch {
-      if (temporal) URL.revokeObjectURL(src);
-    }
-  }
+    } catch {}
 
-  return fotos;
+    if (temporal) URL.revokeObjectURL(src);
+    return null;
+  }));
+
+  return resultados.filter(Boolean);
 }
 
 function tamanoFotoGaleria(foto) {
@@ -261,7 +273,7 @@ function crearMarcoFotoGaleria(foto, posicion, desplazamientoY = 0) {
   marcoFoto.style.cssText =
     `position:absolute;left:${izquierda}px;top:${arriba}px;` +
     `width:${ancho}px;height:${alto}px;` +
-    "box-sizing:border-box;overflow:hidden;" +
+    "box-sizing:border-box;overflow:visible;" +
     "border-radius:16px;pointer-events:none;";
 
   const imagen = document.createElement("img");
@@ -279,44 +291,33 @@ function crearMarcoFotoGaleria(foto, posicion, desplazamientoY = 0) {
   imagen.style.setProperty("max-height", "none", "important");
   imagen.style.setProperty("object-fit", "cover", "important");
   imagen.style.setProperty("object-position", "center", "important");
-  imagen.style.setProperty("border-radius", "0", "important");
+  imagen.style.setProperty("border-radius", "14px", "important");
   imagen.style.setProperty("clip-path", "none", "important");
   imagen.style.setProperty("-webkit-clip-path", "none", "important");
   imagen.style.setProperty("margin", "0", "important");
 
   marcoFoto.append(imagen);
 
+
+
   const borde = document.createElement("div");
   borde.style.cssText =
     "position:absolute;inset:0;" +
     "box-sizing:border-box;" +
-    "border:2px solid transparent;" +
+    "border:2px solid #D4AF37;" +
     "border-radius:16px;" +
-    "padding:2px;" +
-    "background:linear-gradient(135deg,#9A7B1C 0%,#D4AF37 18%,#F3E5AB 38%,#D4AF37 55%,#B38F27 78%,#F3E5AB 100%);" +
+    "background:transparent;" +
     "box-shadow:" +
       "inset 0 1px 0 rgba(255,245,200,.85)," +
       "inset 0 -1px 0 rgba(255,245,195,.95)," +
-      "0 4px 0 #8b6938," +
-      "0 6px 0 #34202a," +
-      "0 10px 0 #170c13," +
-      "0 14px 23px rgba(0,0,0,.50);" +
+      "inset 0 2px 2px rgba(255,239,207,.28)," +
+      "inset 0 -5px 8px rgba(0,0,0,.32)," +
+      "inset 0 0 0 1px rgba(212,175,55,.10)," +
+      "0 0 0 rgba(0,0,0,0);" +
     "pointer-events:none;z-index:2;";
 
-  borde.style.setProperty(
-    "-webkit-mask",
-    "linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0)"
-  );
-  borde.style.setProperty("-webkit-mask-composite", "xor");
-  borde.style.setProperty(
-    "mask",
-    "linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0)"
-  );
-  borde.style.setProperty("mask-composite", "exclude");
-
   marcoFoto.append(borde);
-
-  return marcoFoto;
+return marcoFoto;
 }
 function abrirFotoAmpliada(foto, fondo) {
   const visor = document.createElement("div");
@@ -325,7 +326,7 @@ function abrirFotoAmpliada(foto, fondo) {
     "position:fixed;inset:0;z-index:2147483647;" +
     "display:flex;align-items:center;justify-content:center;" +
     "width:100%;height:100%;padding:12px;" +
-    "box-sizing:border-box;background:url(\"/assets/nuestra-historia/Aterciopeladocereza-final.jpg\") center center / cover no-repeat;" +
+    "box-sizing:border-box;background:url(\"/assets/nuestra-historia/Aterciopeladocereza-final.webp\") center center / cover no-repeat;" +
     "cursor:zoom-out;";
 
   const marco = document.createElement("div");
@@ -463,10 +464,10 @@ async function mostrarGaleria(plantilla, recuperarEntradas) {
   const esGaleriaFotos = !esTexto && !esRecuerdo;
   const tipo = esTexto ? plantilla : esRecuerdo ? "recuerdo" : "foto";
   const src = esTexto
-    ? (esMensaje ? "/assets/Me.png" : "/assets/De.png")
+    ? (esMensaje ? "/assets/Me.webp" : "/assets/De.webp")
     : esRecuerdo
-      ? "/assets/diario/GaleriaRecuerdos.png"
-      : "/assets/diario/GaleriaFotos.png";
+      ? "/assets/diario/GaleriaRecuerdos.webp"
+      : "/assets/diario/GaleriaFotos.webp";
 
   const scrollX = window.scrollX;
   const scrollY = window.scrollY;
@@ -479,15 +480,17 @@ async function mostrarGaleria(plantilla, recuperarEntradas) {
     overflow: document.body.style.overflow
   };
 
-  document.documentElement.style.overflow = "hidden";
-  document.body.style.position = "fixed";
-  document.body.style.top = `-${scrollY}px`;
-  document.body.style.left = `-${scrollX}px`;
-  document.body.style.width = "100%";
-  document.body.style.overflow = "hidden";
-
   const fondo = document.createElement("div");
   fondo.className = "diario-galeria-nueva";
+
+    // Reverso vacío exclusivo de las galerías Fotos y Recuerdos.
+    if (!esTexto) {
+      fondo.classList.add("diario-galeria-con-reverso");
+      fondo.style.setProperty(
+        "--diario-galeria-reverso",
+        esRecuerdo ? "rgb(157, 127, 101)" : "rgb(148, 121, 92)"
+      );
+    }
 
   fondo.style.setProperty("position", "fixed", "important");
   fondo.style.setProperty("inset", "0", "important");
@@ -499,7 +502,7 @@ async function mostrarGaleria(plantilla, recuperarEntradas) {
   fondo.style.setProperty("justify-content", "center", "important");
   fondo.style.setProperty(
     "background",
-    'url("/assets/diario/fondo-aterciopelado-cereza.jpg") center center / cover no-repeat',
+    'url("/assets/diario/fondo-aterciopelado-cereza.webp") center center / cover no-repeat',
     "important"
   );
   fondo.style.setProperty("overflow", "hidden", "important");
@@ -552,32 +555,36 @@ async function mostrarGaleria(plantilla, recuperarEntradas) {
       ? distribuirTextosGaleria(entradasTexto)
       : distribuirGaleriaNueva(fotos, altoDisponible, window.innerWidth, 27, 151);
 
-    // Guardar únicamente las posiciones recién calculadas.
+    // Guardar las posiciones en segundo plano, sin retrasar la apertura.
     if (!esTexto) {
+      const guardados = [];
+
       for (let numeroPagina = 0; numeroPagina < paginas.length; numeroPagina++) {
         for (const posicion of paginas[numeroPagina]) {
           const foto = posicion.foto;
 
           if (!foto?._galeriaPosicionNueva || !foto.entrada) continue;
 
-          try {
-            await guardarPosicionGaleria(foto.entrada, {
+          guardados.push(
+            guardarPosicionGaleria(foto.entrada, {
               x: posicion.x,
               y: posicion.y,
               w: posicion.w,
               h: posicion.h,
               pagina: numeroPagina
-            });
-
-            foto._galeriaPosicionNueva = false;
-          } catch (error) {
-            console.error(
-              "No se pudo guardar la posición de una fotografía:",
-              error
-            );
-          }
+            }).then(() => {
+              foto._galeriaPosicionNueva = false;
+            }).catch(error => {
+              console.error(
+                "No se pudo guardar la posición de una fotografía:",
+                error
+              );
+            })
+          );
         }
       }
+
+      void Promise.all(guardados);
     }
 
     const pista = document.createElement("div");
@@ -595,6 +602,7 @@ async function mostrarGaleria(plantilla, recuperarEntradas) {
         "display:flex;align-items:center;justify-content:center;";
 
       const marco = document.createElement("div");
+      marco.className = "diario-galeria-frontal";
       marco.style.setProperty("position", "relative", "important");
       marco.style.setProperty("height", "100dvh", "important");
       marco.style.setProperty("width", "100vw", "important");
@@ -786,7 +794,23 @@ async function mostrarGaleria(plantilla, recuperarEntradas) {
       cerrar.addEventListener("click", terminar);
 
       marco.append(imagenFondo, capaFotos, cerrar);
-      pagina.append(marco);
+      if (!esTexto) {
+        const reverso = document.createElement("div");
+        reverso.className = "diario-galeria-reverso";
+        reverso.setAttribute("aria-hidden", "true");
+        reverso.style.cssText =
+          "position:absolute!important;inset:0!important;width:100%!important;height:100%!important;" +
+          "background:var(--diario-galeria-reverso)!important;" +
+          "transform:rotateY(180deg)!important;" +
+          "backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;" +
+          "pointer-events:none!important;";
+        marco.style.setProperty("backface-visibility", "hidden", "important");
+        marco.style.setProperty("-webkit-backface-visibility", "hidden", "important");
+
+        pagina.append(reverso, marco);
+      } else {
+        pagina.append(marco);
+      }
       pista.append(pagina);
     }
 
@@ -798,8 +822,35 @@ async function mostrarGaleria(plantilla, recuperarEntradas) {
       if (evento.target === fondo) terminar();
     });
 
+    // PREDECODIFICAR EN PARALELO LAS IMÁGENES DE TODAS LAS HOJAS.
+    // Evita que el navegador tenga que decodificarlas durante los giros.
+    if (!esTexto) {
+      const imagenesGaleria = Array.from(pista.querySelectorAll("img"));
+
+      await Promise.all(
+        imagenesGaleria.map(imagen =>
+          typeof imagen.decode === "function"
+            ? imagen.decode().catch(() => {})
+            : Promise.resolve()
+        )
+      );
+
+      console.info(
+        "Galería: imágenes decodificadas en paralelo:",
+        imagenesGaleria.length
+      );
+    }
+
     fondo.append(pista);
+
     document.body.append(fondo);
+
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.left = `-${scrollX}px`;
+    document.body.style.width = "100%";
+    document.body.style.overflow = "hidden";
 
     const anchoVista = Math.max(1, Math.round(pista.clientWidth));
     const altoVista = Math.max(1, Math.round(pista.clientHeight));
@@ -814,9 +865,9 @@ async function mostrarGaleria(plantilla, recuperarEntradas) {
       maxHeight: altoVista,
       showCover: false,
       usePortrait: true,
-      drawShadow: true,
+      drawShadow: false,
       maxShadowOpacity: 0.5,
-      flippingTime: 2600,
+      flippingTime: 2200,
       mobileScrollSupport: false,
       useMouseEvents: true,
       showPageCorners: false,
@@ -841,17 +892,27 @@ async function mostrarGaleria(plantilla, recuperarEntradas) {
       }
 
       controlador.stopMove = function () {
-        const calculo = this.getCalculation();
-        if (!calculo) return;
+        if (null === this.calc) return;
 
-        const rect = this.render.getRect();
-        const y = calculo.getCorner() === "bottom" ? rect.height : 0;
+        const posicion = this.calc.getPosition();
+        const rect = this.getBoundsRect();
+        const progreso = this.calc.getFlippingProgress();
+        const completar = progreso >= 10;
+        const y = "bottom" === this.calc.getCorner() ? rect.height : 0;
 
-        this.animateFlippingTo(
-          calculo.getPosition(),
-          { x: -rect.pageWidth, y },
-          true
-        );
+        if (posicion.x <= 0) {
+          this.animateFlippingTo(
+            posicion,
+            completar ? { x: -rect.pageWidth, y } : { x: 0, y },
+            true
+          );
+        } else {
+          this.animateFlippingTo(
+            posicion,
+            completar ? { x: rect.pageWidth, y } : { x: 0, y },
+            false
+          );
+        }
       };
     }
 

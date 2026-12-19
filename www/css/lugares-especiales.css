@@ -5,7 +5,7 @@
   margin-top:14px;
   border-radius:16px;
   text-align:center;
-  background-image:url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-image:url("/assets/nuestra-historia/Fondo.webp") !important;
   background-size:cover !important;
   background-position:center !important;
   background-repeat:no-repeat !important;
@@ -70,7 +70,7 @@
   margin:14px 0;
   padding:14px;
   border-radius:14px;
-  background-image:url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-image:url("/assets/nuestra-historia/Fondo.webp") !important;
   background-size:cover !important;
   background-position:center !important;
   background-repeat:no-repeat !important;
@@ -98,7 +98,7 @@
   padding:11px;
   border-radius:10px;
   font:inherit;
-  background-image:url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-image:url("/assets/nuestra-historia/Fondo.webp") !important;
   background-size:cover !important;
   background-position:center !important;
   background-repeat:no-repeat !important;
@@ -129,7 +129,7 @@
   text-align:left;
   overflow-wrap:anywhere;
   border-radius:12px;
-  background-image:url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-image:url("/assets/nuestra-historia/Fondo.webp") !important;
   background-size:cover !important;
   background-position:center !important;
   background-repeat:no-repeat !important;
@@ -152,7 +152,7 @@
   margin:18px 0;
   padding:12px;
   border-radius:15px;
-  background-image:url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-image:url("/assets/nuestra-historia/Fondo.webp") !important;
   background-size:cover !important;
   background-position:center !important;
   background-repeat:no-repeat !important;
@@ -187,7 +187,7 @@
 .lugares-contenedor .lugar-tarjeta,
 .lugares-contenedor .historia-acceso,
 #lugares-categoria {
-  background-image: url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-image: url("/assets/nuestra-historia/Fondo.webp") !important;
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
@@ -320,4 +320,267 @@ section.perfil.lugares-contenedor[data-vista="lugares-especiales"] #mapa-lugares
     inset 0 -2px 4px rgba(0,0,0,.30),
     0 3px 0 #8b6938,
     0 5px 8px rgba(0,0,0,.30);
+}
+
+/* MISMO DORADO METÁLICO ORIGINAL — TEXTOS DE NUESTRO MUNDO */
+.lugares-contenedor :is(h1,h2,h3,h4,h5,h6,p,label,span,strong,small) {
+  background-image: linear-gradient(
+    135deg,
+    #fff6c7 0%,
+    #f5cf63 12%,
+    #fff6c7 22%,
+    #c89228 36%,
+    #ffe999 48%,
+    #fff6c7 55%,
+    #b57c18 68%,
+    #f5cf63 82%,
+    #b57c18 90%,
+    #f7d774 100%
+  ) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245,207,99,0.95) !important;
+}
+
+/* OPCIONES DEL DESPLEGABLE DE CATEGORÍAS */
+.lugares-contenedor .lugar-formulario select option {
+  color: #D4AF37 !important;
+  -webkit-text-fill-color: #D4AF37 !important;
+}
+
+/* TIPOGRAFÍA DE LOS TÍTULOS NUESTRO MUNDO */
+.lugares-contenedor .titulo-nuestro-mundo {
+  display: block;
+  font-family: "Great Vibes", cursive !important;
+  font-size: 60px !important;
+  font-weight: normal !important;
+  line-height: normal !important;
+  margin: 0 auto 8px !important;
+  transform: translateY(-20px);
+}
+
+.lugares-contenedor .subtitulo-solo-nosotros {
+  display: block;
+  font-family: "Great Vibes", cursive !important;
+  font-size: 40px !important;
+  font-weight: normal !important;
+  line-height: normal !important;
+  margin: 0 auto 8px !important;
+  transform: translateY(-30px);
+}
+
+/* NUESTRO MUNDO EN UNA SOLA LÍNEA */
+.lugares-contenedor .titulo-nuestro-mundo {
+  white-space: nowrap !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  font-size: clamp(30px, 7.5vw, 52px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* INTERCAMBIO DE TAMAÑOS DE LOS DOS TÍTULOS */
+.lugares-contenedor .titulo-nuestro-mundo {
+  font-size: 40px !important;
+}
+
+.lugares-contenedor .subtitulo-solo-nosotros {
+  font-size: clamp(30px, 7.5vw, 52px) !important;
+}
+
+/* RELLENO DORADO METÁLICO EN EL ACCESO DE NUESTRO MUNDO */
+.perfil[data-vista="nosotros"] .lugares-acceso h3,
+.perfil[data-vista="nosotros"] .lugares-acceso p {
+  background-image: linear-gradient(
+    135deg,
+    #fff6c7 0%,
+    #f5cf63 12%,
+    #fff6c7 22%,
+    #c89228 36%,
+    #ffe999 48%,
+    #fff6c7 55%,
+    #b57c18 68%,
+    #f5cf63 82%,
+    #b57c18 90%,
+    #f7d774 100%
+  ) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245,207,99,0.95) !important;
+}
+
+/* ==========================================================
+   ACABADO METÁLICO UNIFICADO — BOTONES DE NUESTRO MUNDO
+   Conserva dimensiones, contenido, imágenes y funcionamiento.
+   ========================================================== */
+
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] .lugares-acciones > button,
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] .lugares-categorias > button,
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] > button.historia-acceso,
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] > button[onclick="mostrarVista('nosotros')"] {
+  background-image: url("/assets/nuestra-historia/Fondo.webp") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+
+  color: #D4AF37 !important;
+  -webkit-text-fill-color: #D4AF37 !important;
+  text-shadow:
+    0 1px 0 rgba(255,250,220,.75),
+    0 0 5px rgba(245,207,99,.65),
+    0 2px 3px rgba(0,0,0,.85) !important;
+
+  border: 1.25px solid #D4AF37 !important;
+  border-image: none !important;
+
+  box-shadow:
+    inset 0 2px 0 rgba(255,250,220,.88),
+    inset 0 -2px 0 rgba(255,235,175,.82),
+    inset 0 2px 3px rgba(255,239,207,.24),
+    inset 0 -4px 6px rgba(0,0,0,.30),
+    inset 0 0 0 1px rgba(212,175,55,.14),
+    0 3px 0 #8b6938,
+    0 5px 0 #34202a,
+    0 9px 0 #170c13,
+    0 13px 22px rgba(0,0,0,.48) !important;
+}
+
+/* El texto de Nuestra Historia conserva su dorado metálico */
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] .historia-acceso span {
+  text-shadow:
+    0 1px 0 rgba(255,250,220,.55),
+    0 0 6px rgba(245,207,99,.65),
+    0 2px 3px rgba(0,0,0,.85) !important;
+}
+
+/* Los botones del formulario mantienen el mismo relieve */
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] .lugar-formulario .lugares-acciones > button {
+  background-image: url("/assets/nuestra-historia/Fondo.webp") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  color: #D4AF37 !important;
+  -webkit-text-fill-color: #D4AF37 !important;
+  border: 1.25px solid #D4AF37 !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255,250,220,.88),
+    inset 0 -2px 0 rgba(255,235,175,.82),
+    inset 0 2px 3px rgba(255,239,207,.24),
+    inset 0 -4px 6px rgba(0,0,0,.30),
+    0 3px 0 #8b6938,
+    0 5px 0 #34202a,
+    0 9px 0 #170c13,
+    0 13px 22px rgba(0,0,0,.48) !important;
+}
+
+
+/* Aumento ligero del texto de todos los botones de Nuestro Mundo */
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] .lugares-acciones > button,
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] .lugares-categorias > button,
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] > button.historia-acceso,
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] > button[onclick="mostrarVista('nosotros')"] {
+  font-size: 1.05em !important;
+}
+
+
+/* MISMO ACABADO SIN SOMBRA QUE LAS DOS MITADES */
+.perfil[data-vista="nosotros"] .lugares-acceso h3,
+.perfil[data-vista="nosotros"] .lugares-acceso p {
+  text-shadow: none !important;
+}
+
+/* DORADO METÁLICO EN EL TEXTO DEL ACCESO A NUESTRA HISTORIA */
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] .historia-acceso > span {
+  font-size: calc(1.25rem + 20px) !important;
+  background-image: linear-gradient(135deg,#fff6c7 0%,#f5cf63 12%,#fff6c7 22%,#c89228 36%,#ffe999 48%,#fff6c7 55%,#b57c18 68%,#f5cf63 82%,#b57c18 90%,#f7d774 100%) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: .45px rgba(245,207,99,.95) !important;
+  text-shadow: none !important;
+}
+
+/* DORADO METÁLICO EN LOS TEXTOS DE ACCIONES Y CATEGORÍAS */
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] .lugares-acciones > button,
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] .lugares-categorias > button {
+  font-size: calc(1.05em + 3px) !important;
+}
+
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] .lugares-acciones > button > span,
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] .lugares-categorias > button > span {
+background-image: linear-gradient(
+    135deg,
+    #fff6c7 0%,
+    #f5cf63 12%,
+    #fff6c7 22%,
+    #c89228 36%,
+    #ffe999 48%,
+    #fff6c7 55%,
+    #b57c18 68%,
+    #f5cf63 82%,
+    #b57c18 90%,
+    #f7d774 100%
+  ) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245,207,99,0.95) !important;
+}
+
+/* GREAT VIBES EXCLUSIVAMENTE PARA EL ESTADO DE SINCRONIZACIÓN */
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] #estado-ubicacion {
+  font-family: 'Great Vibes', cursive !important;
+}
+
+/* CORRECCIÓN DE COLOR: OCHO TEXTOS DE NUESTRO MUNDO */
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] .lugares-acciones > button > span,
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] .lugares-categorias > button > span {
+  background-image: linear-gradient(
+    135deg,
+    #fff6c7 0%,
+    #f5cf63 12%,
+    #fff6c7 22%,
+    #c89228 36%,
+    #ffe999 48%,
+    #fff6c7 55%,
+    #b57c18 68%,
+    #f5cf63 82%,
+    #b57c18 90%,
+    #f7d774 100%
+  ) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245,207,99,0.95) !important;
+}
+
+
+/* ELIMINAR DORADO PLANO D4AF37 DE LOS OCHO BOTONES */
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] #lugares-ver-todos,
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] #lugares-mostrar-lista,
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] #lugares-abrir-formulario,
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] .lugares-categorias > button[data-categoria="Citas románticas"],
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] .lugares-categorias > button[data-categoria="Restaurantes y cafeterías"],
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] .lugares-categorias > button[data-categoria="Viajes y escapadas"],
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] .lugares-categorias > button[data-categoria="Paseos y lugares especiales"],
+section.perfil.lugares-contenedor[data-vista="lugares-especiales"] .lugares-categorias > button[data-categoria="Favoritos"] {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
 }

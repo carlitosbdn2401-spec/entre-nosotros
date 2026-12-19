@@ -166,3 +166,23 @@
 .diario-editor-texto-nuevo[data-plantilla="fotoVertical"] {
   font-size: clamp(20px, 3.2vw, 33px) !important;
 }
+
+/* REVERSO REAL VACÍO EXCLUSIVO DE GALERÍAS */
+.diario-galeria-con-reverso .stf__item {
+  transform-style: preserve-3d !important;
+}
+
+.diario-galeria-con-reverso .stf__item .diario-galeria-reverso {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  background: var(--diario-galeria-reverso) !important;
+  transform: rotateY(180deg) translateZ(1px) !important;
+  transform-origin: center center !important;
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+  pointer-events: none !important;
+  z-index: 2147483647 !important;
+}

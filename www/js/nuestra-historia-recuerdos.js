@@ -4,8 +4,8 @@
   const DB_NAME = 'entre-nosotros-historia';
   const STORE = 'recuerdos';
   const DB_VERSION = 1;
-  const MARCO_V = 'assets/nuestra-historia/Marcov1.png';
-  const MARCO_H = 'assets/nuestra-historia/Marcoh7.png';
+  const MARCO_V = 'assets/nuestra-historia/Marcov1.webp';
+  const MARCO_H = 'assets/nuestra-historia/Marcoh7.webp';
 
   const estilos = `
     .nh-recuerdos {

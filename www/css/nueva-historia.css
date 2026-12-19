@@ -5,7 +5,7 @@
 /* 1. EL FONDO DE TERCIOPELO EN TODA LA PANTALLA */
 .nuestra-historia[data-vista="nuestra-historia"] {
   position: relative !important;
-  background-image: url('/assets/nuestra-historia/Interfazhistoria-hueco.png') !important;
+  background-image: url('/assets/nuestra-historia/Interfazhistoria-hueco.webp') !important;
   background-size: 100% auto !important;
   background-position: top center !important;
   background-repeat: no-repeat !important;
@@ -62,7 +62,7 @@
 }
 
 .nh-tarjeta {
-  background-image: url('/assets/nuestra-historia/Tarjeta.jpg') !important;
+  background-image: url('/assets/nuestra-historia/Tarjeta.webp') !important;
   background-size: 100% 100% !important;
   background-repeat: no-repeat !important;
   background-color: transparent !important;
@@ -95,9 +95,9 @@
   font-family: 'Great Vibes', cursive !important; color: #3b1717 !important; font-size: 14px !important;
   font-weight: bold !important; display: flex !important; align-items: center !important; justify-content: center !important;
 }
-.nh-btn-guardar { background-image: url('/assets/nuestra-historia/Guardar.png') !important; }
-.nh-btn-anadir { background-image: url('/assets/nuestra-historia/Añadir.png') !important; }
-.nh-btn-eliminar { background-image: url('/assets/nuestra-historia/Eliminar.png') !important; }
+.nh-btn-guardar { background-image: url('/assets/nuestra-historia/Guardar.webp') !important; }
+.nh-btn-anadir { background-image: url('/assets/nuestra-historia/Añadir.webp') !important; }
+.nh-btn-eliminar { background-image: url('/assets/nuestra-historia/Eliminar.webp') !important; }
 
 /* 6. EXPERIENCIA Y CONTADOR */
 .nh-experiencia-box { background: rgba(0,0,0,0.3) !important; border: 1px solid #80613f !important; border-radius: 10px !important; padding: 10px !important; margin-bottom: 10px !important; }
@@ -147,7 +147,7 @@
 }
 
 .nuestra-historia .tarjeta-recuerdo {
-  background-image: url('/assets/nuestra-historia/Tarjeta.jpg') !important;
+  background-image: url('/assets/nuestra-historia/Tarjeta.webp') !important;
   background-size: 100% 100% !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
@@ -219,15 +219,15 @@
 }
 
 .nuestra-historia button.btn-guardar {
-  background-image: url('/assets/nuestra-historia/Guardar.png') !important;
+  background-image: url('/assets/nuestra-historia/Guardar.webp') !important;
 }
 
 .nuestra-historia button.btn-anadir {
-  background-image: url('/assets/nuestra-historia/Añadir.png') !important;
+  background-image: url('/assets/nuestra-historia/Añadir.webp') !important;
 }
 
 .nuestra-historia button.btn-eliminar-foto {
-  background-image: url('/assets/nuestra-historia/Eliminar.png') !important;
+  background-image: url('/assets/nuestra-historia/Eliminar.webp') !important;
 }
 
 @media (max-width: 360px) {
@@ -398,10 +398,13 @@ section.marco.tienda-formulario {
 }
 
 .nuestra-historia .nh-frase-final {
-  top: calc((100vw * 2.6473 + 40px) * 0.9761776 + 16.65vw + 320px) !important;
+  position: relative !important;
+  top: auto !important;
   bottom: auto !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  margin: 0 auto !important;
 }
 
 section.perfil.nuestra-historia[data-vista="nuestra-historia"] {
@@ -443,3 +446,93 @@ section.perfil.nuestra-historia[data-vista="nuestra-historia"],
   object-fit: fill !important;
 }
 /* FIN MMARCO */
+
+
+/* FRASE NUESTRA HISTORIA: 30 PX MAS ARRIBA */
+.nuestra-historia .nh-frase-final {
+  position: relative !important;
+  top: -30px !important;
+}
+
+
+/* FRASE: 10 PX MAS ARRIBA Y COMPLETA EN UNA SOLA LINEA */
+.nuestra-historia .nh-frase-final {
+  top: -40px !important;
+  width: max-content !important;
+  max-width: 96vw !important;
+}
+
+.nuestra-historia .nh-frase-texto {
+  white-space: nowrap !important;
+  font-size: clamp(9px, 3vw, 14px) !important;
+  line-height: 1.2 !important;
+}
+
+
+/* FRASE: TAMAÑO LEGIBLE EN UNA SOLA LINEA */
+.nuestra-historia .nh-frase-final {
+  top: -40px !important;
+  width: max-content !important;
+  max-width: 96vw !important;
+}
+
+.nuestra-historia .nh-frase-texto {
+  white-space: nowrap !important;
+  font-size: clamp(13px, 4vw, 18px) !important;
+  line-height: 1.2 !important;
+}
+
+
+/* FRASE NUESTRA HISTORIA: TAMANO FIJO DE 20 PX */
+.nuestra-historia .nh-frase-texto {
+  font-size: 20px !important;
+  white-space: nowrap !important;
+}
+
+
+/* FRASE NUESTRA HISTORIA: 10 PX MAS ARRIBA */
+.nuestra-historia .nh-frase-final {
+  top: -50px !important;
+}
+
+.nuestra-historia .nh-frase-texto {
+  font-size: 20px !important;
+  white-space: nowrap !important;
+}
+
+/* AMPLIACION REAL DEL MARCO PRINCIPAL */
+.nuestra-historia .nuestra-historia-container > .nh-marco-principal {
+  width: calc(88.48% - 30px) !important;
+  height: auto !important;
+  aspect-ratio: 359.3 / 279.6 !important;
+  margin: 19px auto 0 !important;
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  translate: 0 -50px !important;
+  box-sizing: border-box !important;
+  max-width: none !important;
+}
+
+
+
+/* FONDO ATERCIOPELADO RECUERDOS - PANTALLA COMPLETA */
+.nh-archivo-historia,
+.nh-archivo-nuevo-tarjeta-1 {
+  background-color: #310811 !important;
+  background-image: url('/assets/nuestra-historia/Aterciopeladocereza-final.webp') !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* FONDO EXTERIOR ATERCIOPELADO A PANTALLA COMPLETA */
+.nh-recuerdos-capa {
+  background-color: #310811 !important;
+  background-image: url('/assets/nuestra-historia/Aterciopeladocereza-final.webp') !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+}
