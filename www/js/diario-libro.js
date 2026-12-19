@@ -912,7 +912,7 @@ async function crearPaginaEntrada(entrada, tipo) {
       "position:absolute!important;inset:0!important;" +
       "width:100%!important;height:100%!important;" +
       "background:var(--diario-galeria-reverso)!important;" +
-      "transform:rotateY(180deg)!important;" +
+      "transform:rotateY(180deg) translateZ(1px)!important;" +
       "backface-visibility:hidden!important;" +
       "-webkit-backface-visibility:hidden!important;" +
       "pointer-events:none!important;";
@@ -1272,6 +1272,58 @@ async function construirPaginas() {
   paginasApartados.historia = inicioHistoria;
 }
 
+
+async function precargarImagenesDiario(paginasPreparadas) {
+  const imagenes = new Set();
+  const fondos = new Set();
+
+  for (const pagina of paginasPreparadas) {
+    const elementos = [pagina, ...pagina.querySelectorAll("*")];
+
+    for (const elemento of elementos) {
+      if (elemento instanceof HTMLImageElement) {
+        const fuente = elemento.currentSrc || elemento.src;
+        if (fuente) imagenes.add(fuente);
+      }
+
+      const fondo = window.getComputedStyle(elemento).backgroundImage;
+      if (!fondo || fondo === "none") continue;
+
+      const expresion = /url\((?:"|')?([^"')]+)(?:"|')?\)/g;
+      let coincidencia;
+
+      while ((coincidencia = expresion.exec(fondo)) !== null) {
+        if (coincidencia[1]) fondos.add(coincidencia[1]);
+      }
+    }
+  }
+
+  await Promise.all([
+    ...Array.from(imagenes, async fuente => {
+      const imagen = new Image();
+      imagen.src = fuente;
+
+      if (typeof imagen.decode === "function") {
+        await imagen.decode().catch(() => {});
+      }
+    }),
+
+    ...Array.from(fondos, async fuente => {
+      const imagen = new Image();
+      imagen.src = fuente;
+
+      if (typeof imagen.decode === "function") {
+        await imagen.decode().catch(() => {});
+      }
+    })
+  ]);
+
+  console.info(
+    "Diario: imágenes preparadas antes de PageFlip:",
+    { fotografias: imagenes.size, fondos: fondos.size }
+  );
+}
+
 async function reconstruirLibro(destino = navegacion) {
   const elemento = document.getElementById("diario-pageflip");
   if (!elemento) return;
@@ -1283,6 +1335,23 @@ async function reconstruirLibro(destino = navegacion) {
   urlsFotos = [];
 
   await construirPaginas();
+  await precargarImagenesDiario(paginas);
+
+  // La Galería activa el efecto 3D desde el contenedor
+  // que envuelve los elementos internos de PageFlip.
+  const tieneCarasTraseras = paginas.some(pagina =>
+    pagina.querySelector(".diario-galeria-reverso")
+  );
+
+  elemento.classList.toggle(
+    "diario-galeria-con-reverso",
+    tieneCarasTraseras
+  );
+
+  elemento.style.setProperty(
+    "--diario-galeria-reverso",
+    "rgb(157, 127, 101)"
+  );
 
   if (pageFlip) {
     if (typeof pageFlip.updateFromHtml !== "function") {

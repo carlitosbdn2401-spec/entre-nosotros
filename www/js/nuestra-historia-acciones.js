@@ -404,10 +404,19 @@
 
       datos.texto = texto;
       await guardar(datos);
-    window.NHZoomTarjetas?.cerrar();
 
       restaurarMedidasEscritura(zona);
-      mostrarTexto(indice, texto);
+      window.NHZoomTarjetas?.cerrar();
+
+      for (let tarjeta = 0; tarjeta < 5; tarjeta++) {
+        const datosTarjeta = await obtener(tarjeta);
+        const ultimoRecuerdo =
+          datosTarjeta.texto ||
+          datosTarjeta.memorias[datosTarjeta.memorias.length - 1] ||
+          '';
+        mostrarTexto(tarjeta, ultimoRecuerdo);
+      }
+
       mostrarEstado(indice, 'Recuerdo guardado.');
       window.dispatchEvent(new CustomEvent('nh:tarjeta-guardado', { detail: { card: indice } }));
     } catch (_) {
@@ -1244,7 +1253,7 @@ document.getElementById(nhEstilosRecuerdos.id)?.remove();
 
     #nh-recuerdos-portal .nh-archivo-volver,
     #nh-recuerdos-portal .nh-archivo-eliminar {
-      opacity: 0 !important;
+      opacity: 1 !important;
       background: transparent !important;
       border: 0 !important;
       border-radius: 0 !important;
@@ -1252,7 +1261,11 @@ document.getElementById(nhEstilosRecuerdos.id)?.remove();
     }
 
     #nh-recuerdos-portal .nh-archivo-acciones img {
-      display: none !important;
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain !important;
+      pointer-events: none !important;
     }
 
     #nh-recuerdos-portal .nh-archivo-contenido {
@@ -1430,6 +1443,20 @@ document.getElementById(nhEstilosRecuerdos.id)?.remove();
       width: 100% !important;
       height: auto !important;
       object-fit: contain !important;
+    }
+  `;
+
+  nhEstilosRecuerdos.textContent += `
+    /* Halo dorado de selección: prioridad sobre el marco de las tarjetas */
+    #nh-recuerdos-portal .nh-recuerdos-tarjeta.nh-recuerdos-seleccionado {
+      outline: 2px solid #F3E5AB !important;
+      outline-offset: 3px !important;
+      box-shadow:
+        0 0 8px #D4AF37,
+        0 0 18px rgba(212,175,55,.95),
+        0 0 30px rgba(212,175,55,.75),
+        inset 0 0 12px rgba(212,175,55,.35) !important;
+      transition: box-shadow .25s ease, outline .25s ease !important;
     }
   `;
 
