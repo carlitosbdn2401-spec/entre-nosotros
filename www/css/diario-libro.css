@@ -973,3 +973,14 @@ main.app button.tarjeta-acceso {
   pointer-events: none !important;
   z-index: 1 !important;
 }
+
+
+/* PRUEBA: REACCIONES DESACTIVADAS EN EL DIARIO */
+#diario-pageflip .diario-boton-nuevo[data-editor-element="no-me-gusta"],
+#diario-pageflip .diario-boton-nuevo[data-editor-element="me-encanta"],
+#diario-pageflip .diario-boton-nuevo[data-editor-element="me-emociona"],
+#diario-pageflip .diario-boton-nuevo[data-editor-element="me-hace-reir"],
+#diario-pageflip .diario-boton-nuevo[data-editor-element="me-calienta"],
+#diario-pageflip .diario-reacciones-pie {
+  display: none !important;
+}

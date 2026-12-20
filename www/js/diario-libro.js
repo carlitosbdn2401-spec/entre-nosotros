@@ -431,7 +431,7 @@ function fotoEntrada(entrada, contenedor, plantilla) {
     "top:calc(" + (posicion.y / 1264 * 100) + "% + " + (desplazamientoY + (esVertical ? (plantilla === "recuerdoVertical" ? 8 : 12) : 5)) + "px);" +
     "width:" + (esVertical ? (posicion.ancho / 848 * 100) + "%" : plantilla === "recuerdo" ? "calc(" + (posicion.ancho / 848 * 100) + "% + 1px)" : "calc(" + (posicion.ancho / 848 * 100) + "% + 8px)") + ";" +
     "height:" + (esVertical ? "calc(" + (posicion.alto / 1264 * 100) + "% - " + (plantilla === "recuerdoVertical" ? 6 : 10) + "px)" : plantilla === "recuerdo" ? "calc(" + (posicion.alto / 1264 * 100) + "% - 2px)" : "calc(" + (posicion.alto / 1264 * 100) + "% + 3px)") + ";" +
-    "overflow:visible;z-index:2;pointer-events:none;margin:0;padding:0;";
+    "overflow:visible;z-index:2147483646;pointer-events:none;margin:0;padding:0;";
 
   const img = document.createElement("img");
   img.src = src;
@@ -568,6 +568,9 @@ async function ejecutarReaccionBoton(entrada, emoji, pagina) {
 }
 
 function mostrarReaccionesPie(p, entrada) {
+  // PRUEBA: REACCIONES DESACTIVADAS
+  return;
+
   const opciones = {
     "❤️": ["Cora.png", "Me encanta"],
     "💔": ["Corp.png", "No me gusta"],
