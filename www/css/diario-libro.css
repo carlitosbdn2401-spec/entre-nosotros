@@ -953,9 +953,24 @@ main.app button.tarjeta-acceso {
 }
 
 
-/* REVERSO 3D CONTROLADO: MISMA ESTRUCTURA QUE LA GALERÍA */
-#diario-pageflip .diario-galeria-con-reverso {
+/* PRUEBA: MISMA ESTRUCTURA 3D QUE LA GALERÍA EN EL DIARIO */
+#diario-pageflip.diario-galeria-con-reverso .stf__item {
   transform-style: preserve-3d !important;
+}
+
+#diario-pageflip.diario-galeria-con-reverso .stf__item .diario-galeria-reverso {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  background: var(--diario-galeria-reverso) !important;
+  transform: rotateY(180deg) translateZ(1px) !important;
+  transform-origin: center center !important;
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+  pointer-events: none !important;
+  z-index: 2147483647 !important;
 }
 
 #diario-pageflip .diario-galeria-con-reverso .diario-galeria-reverso {
