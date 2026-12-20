@@ -8,5 +8,8 @@
       "autoUpdate": "atBackground",
       "appReadyTimeout": 30000
     }
+  },
+  "server": {
+    "androidScheme": "http"
   }
 }
