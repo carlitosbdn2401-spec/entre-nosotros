@@ -949,6 +949,16 @@ export function crearBotonesPlantilla(pagina, plantilla, entrada, acciones, indi
     boton.className = "diario-boton-nuevo";
     boton.dataset.editorElemento = definicion.id;
     boton.dataset.plantilla = plantilla;
+
+    if ([
+      "no-me-gusta",
+      "me-encanta",
+      "me-emociona",
+      "me-hace-reir",
+      "me-calienta"
+    ].includes(definicion.id)) {
+      boton.style.setProperty("display", "none", "important");
+    }
     const nombreBoton = definicion.id === "galeria"
       ? (plantilla === "mensaje" ? "Mensaje" :
          plantilla === "dedicatoria" ? "Dedicatoria" : definicion.texto)
