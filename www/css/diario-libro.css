@@ -938,11 +938,7 @@ main.app button.tarjeta-acceso {
 }
 
 
-/* DIAGNOSTICO TEMPORAL: fondo de paginas transparente */
-#diario-pageflip .page {
-  background: transparent !important;
-  background-color: transparent !important;
-}
+
 
 
 /* AJUSTE REV: 5 PX ARRIBA Y 3 PX ABAJO */
