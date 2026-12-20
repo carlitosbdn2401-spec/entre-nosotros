@@ -1464,12 +1464,6 @@ function prepararPortadaDiario() {
   formularioActivo = false;
   animacion.hidden = false;
 
-  preparacionIndiceDiario = reconstruirLibro({ tipo: "indice", numero: 0 })
-    .catch(error => {
-      console.error("No se pudo preparar el índice del Diario:", error);
-      throw error;
-    });
-
   video.pause();
   video.currentTime = 0;
   video.onended = null;
@@ -1493,7 +1487,12 @@ function prepararPortadaDiario() {
     video.pause();
 
     try {
-      await preparacionIndiceDiario;
+      if (!abierto) return;
+
+      animacion.hidden = true;
+      contenido.hidden = false;
+
+      await reconstruirLibro({ tipo: "indice", numero: 0 });
       if (!abierto) return;
 
       indicePagina = 0;
