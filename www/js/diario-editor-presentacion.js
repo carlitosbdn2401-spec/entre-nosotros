@@ -146,11 +146,11 @@ export function actualizarEditorCalibracionFoto(pagina) {
   if (!estilosPlantillasAplicados) {
     const css = document.createElement("style");
     css.textContent = `
-      #diario-pageflip .page.diario-pagina {
+      #diario-paginas-estaticas .page.diario-pagina {
         clip-path: none !important;
         -webkit-clip-path: none !important;
       }
-      #diario-pageflip .diario-calibracion-fondo {
+      #diario-paginas-estaticas .diario-calibracion-fondo {
         position: absolute;
         z-index: 0;
         display: block;

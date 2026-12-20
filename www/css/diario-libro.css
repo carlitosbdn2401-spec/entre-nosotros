@@ -432,28 +432,25 @@ main.app button.tarjeta-acceso {
 }
 
 
-/* Visor físico del Diario: el fondo exterior permanece fijo */
-#diario-pageflip{
+/* Visor del Diario */
+#diario-paginas-estaticas{
  width:100%;
  height:auto;
  aspect-ratio:848 / 1264;
  position:relative;
 }
-#diario-pageflip .page{
+#diario-paginas-estaticas .page{
  background:#f4e8ca;
 
  box-sizing:border-box;
 }
-#diario-pageflip .page .diario-pagina{
+#diario-paginas-estaticas .page .diario-pagina{
  box-sizing:border-box;
  width:100%;
  height:100%;
  min-height:0;
  margin:0;
  border-radius:0;
-}
-#diario-pageflip .stf__parent{
- margin:0 auto;
 }
 
 /* Prueba: integrar el fondo negro de la animación */
@@ -496,21 +493,21 @@ main.app button.tarjeta-acceso {
 #diario-abrir-candado[hidden] { display:none !important; }
 
 
-/* Todos los recorridos del Diario utilizan el mismo visor PageFlip. */
-#diario-pageflip {
+/* Visor provisional del Diario */
+#diario-paginas-estaticas {
   width: 100%;
   height: auto;
   aspect-ratio: 848 / 1264;
   position: relative;
 }
 
-#diario-pageflip .page {
+#diario-paginas-estaticas .page {
   background: #f4e8ca;
 
   box-sizing: border-box;
 }
 
-#diario-pageflip .page.diario-pagina {
+#diario-paginas-estaticas .page.diario-pagina {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -521,7 +518,7 @@ main.app button.tarjeta-acceso {
   border-radius: 0;
 }
 
-#diario-pageflip .diario-pie-acciones {
+#diario-paginas-estaticas .diario-pie-acciones {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -531,7 +528,7 @@ main.app button.tarjeta-acceso {
   box-sizing: border-box;
 }
 
-#diario-pageflip .diario-accion-texto {
+#diario-paginas-estaticas .diario-accion-texto {
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -543,29 +540,24 @@ main.app button.tarjeta-acceso {
   color: #6b4b50;
 }
 
-#diario-pageflip .stf__parent {
-  margin: 0 auto;
-}
-
 
 /* Los fondos de las plantillas se aplican desde JavaScript. */
 
 /* FASE 1: LIMPIAR LOS CONTROLES ANTIGUOS SOBRE LAS PLANTILLAS */
-#diario-pageflip .diario-guardar-recuerdo,
-#diario-pageflip .diario-pie-acciones,
-#diario-pageflip .diario-seleccionar-foto,
-#diario-pageflip .diario-reacciones {
+#diario-paginas-estaticas .diario-guardar-recuerdo,
+#diario-paginas-estaticas .diario-pie-acciones,
+#diario-paginas-estaticas .diario-seleccionar-foto {
   display: none !important;
 }
 
 /* FASE 1: MOSTRAR SOLO LAS PLANTILLAS */
-#diario-pageflip .diario-pagina h3,
-#diario-pageflip .diario-pagina textarea {
+#diario-paginas-estaticas .diario-pagina h3,
+#diario-paginas-estaticas .diario-pagina textarea {
   display: none !important;
 }
 
 /* PLANTILLAS: OCUPAR TODA LA SUPERFICIE */
-#diario-pageflip .page.diario-pagina {
+#diario-paginas-estaticas .page.diario-pagina {
   border: 0 !important;
   padding: 0 !important;
   border-radius: 12px !important;
@@ -574,13 +566,6 @@ main.app button.tarjeta-acceso {
   background-size: 100% 100% !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
-}
-
-/* Las cuatro plantillas del formulario pueden sobresalir de la página */
-#diario-pageflip .stf__item[data-diario-formulario="true"],
-#diario-pageflip [data-diario-formulario="true"] {
-  clip-path: none !important;
-  -webkit-clip-path: none !important;
 }
 
 
@@ -803,29 +788,11 @@ main.app button.tarjeta-acceso {
   z-index: 3 !important;
 }
 
-/* PRESENTACION: Fd.jpg debe cubrir toda la superficie de PageFlip */
-#diario-pageflip .page.diario-presentacion {
+/* PRESENTACION: Fd.jpg debe cubrir toda la superficie */
+#diario-paginas-estaticas .page.diario-presentacion {
   background: transparent !important;
   border-radius: 0 !important;
   overflow: visible !important;
-}
-
-/* DIARIO: eliminar el marco exterior dorado del visor */
-#diario-pageflip,
-#diario-pageflip .stf__parent,
-#diario-pageflip .stf__wrapper,
-#diario-pageflip .stf__block,
-#diario-pageflip .stf__item {
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-}
-
-#diario-pageflip,
-#diario-pageflip .stf__parent,
-#diario-pageflip .stf__wrapper,
-#diario-pageflip .stf__block {
-  background-color: transparent !important;
 }
 
 
@@ -845,32 +812,32 @@ main.app button.tarjeta-acceso {
 
 
 /* FONDOS PERMANENTES DE LAS PAGINAS GUARDADAS DEL DIARIO */
-#diario-pageflip .page.plantilla-libro-reh {
+#diario-paginas-estaticas .page.plantilla-libro-reh {
   background-image: url("/assets/diario/Reh.png?v=20261124-9") !important;
 }
-#diario-pageflip .page.plantilla-libro-rev {
+#diario-paginas-estaticas .page.plantilla-libro-rev {
   background-image: url("/assets/diario/Rev.png?v=20261219-1") !important;
 }
-#diario-pageflip .page.plantilla-libro-feh {
+#diario-paginas-estaticas .page.plantilla-libro-feh {
   background-image: url("/assets/diario/Feh.png?v=20261124-9") !important;
 }
-#diario-pageflip .page.plantilla-libro-fev {
+#diario-paginas-estaticas .page.plantilla-libro-fev {
   background-image: url("/assets/diario/Fev.png?v=20261124-11") !important;
 }
-#diario-pageflip .page.plantilla-libro-mensaje {
+#diario-paginas-estaticas .page.plantilla-libro-mensaje {
   background-image: url("/assets/diario/Mensaje-libro.png?v=20261124-9") !important;
 }
-#diario-pageflip .page.plantilla-libro-dedi {
+#diario-paginas-estaticas .page.plantilla-libro-dedi {
   background-image: url("/assets/diario/Dedi.png?v=20261124-9") !important;
 }
-#diario-pageflip .page[class*="plantilla-libro-"] {
+#diario-paginas-estaticas .page[class*="plantilla-libro-"] {
   background-size: 100% 100% !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
 }
 
 /* Reacciones en una capa independiente sobre las páginas del Diario */
-#diario-pageflip .diario-reacciones-pie {
+#diario-paginas-estaticas .diario-reacciones-pie {
   position: absolute;
   left: 30.5%;
   top: 91.61%;
@@ -884,7 +851,7 @@ main.app button.tarjeta-acceso {
   pointer-events: none;
 }
 
-#diario-pageflip .diario-reaccion-icono {
+#diario-paginas-estaticas .diario-reaccion-icono {
   position: relative;
   display: block;
   width: 40px;
@@ -895,14 +862,14 @@ main.app button.tarjeta-acceso {
   flex: 0 0 40px;
 }
 
-#diario-pageflip .diario-reaccion-propia {
+#diario-paginas-estaticas .diario-reaccion-propia {
   filter:
     drop-shadow(0 0 4px #00bfff)
     drop-shadow(0 0 9px #00bfff)
     drop-shadow(0 0 14px #008cff) !important;
 }
 
-#diario-pageflip .diario-reaccion-pareja {
+#diario-paginas-estaticas .diario-reaccion-pareja {
   filter:
     drop-shadow(0 0 4px #ff35b8)
     drop-shadow(0 0 9px #ff1493)
@@ -910,7 +877,7 @@ main.app button.tarjeta-acceso {
 }
 
 /* OCHO ELEMENTOS EDITABLES DEL DIARIO: únicos controles visibles */
-#diario-pageflip .diario-pagina [data-editor-mensajes] {
+#diario-paginas-estaticas .diario-pagina [data-editor-mensajes] {
   display: flex !important;
   visibility: visible !important;
   opacity: 1 !important;
@@ -934,74 +901,118 @@ main.app button.tarjeta-acceso {
   font-size: clamp(20px, 3.2vw, 33px) !important;
 }
 
-/* PAGEFLIP: fondo exterior oscuro, hojas independientes */
-#diario-pageflip,
-#diario-pageflip .stf__parent,
-#diario-pageflip .stf__wrapper,
-#diario-pageflip .stf__block {
-  background: transparent !important;
-  background-color: transparent !important;
-}
-
 
 
 
 
 /* AJUSTE REV: 5 PX ARRIBA Y 3 PX ABAJO */
-#diario-pageflip .page.plantilla-libro-rev {
+#diario-paginas-estaticas .page.plantilla-libro-rev {
   background-size: 100% calc(100% + 8px) !important;
   background-position: center -5px !important;
 }
 
 
 /* PRUEBA: RECORTE ESTRICTO DEL VISOR COMPLETO DEL DIARIO */
-#diario-pageflip {
+#diario-paginas-estaticas {
   overflow: hidden !important;
 }
 
 
-/* PRUEBA: MISMA ESTRUCTURA 3D QUE LA GALERÍA EN EL DIARIO */
-#diario-pageflip.diario-galeria-con-reverso .stf__item {
-  transform-style: preserve-3d !important;
+
+
+
+/* VISOR ESTÁTICO PROVISIONAL DEL DIARIO */
+#diario-paginas-estaticas {
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: visible;
+}
+#diario-pagina-actual {
+  width: 100%;
+  aspect-ratio: 848 / 1264;
+  flex: 0 0 auto;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+}
+#diario-pagina-actual > .page {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  background: #f4e8ca;
+}
+#diario-pagina-actual > .page.diario-pagina {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  border-radius: 0;
+  box-sizing: border-box;
 }
 
-#diario-pageflip.diario-galeria-con-reverso .stf__item .diario-galeria-reverso {
+
+/* CORRECCION: CONTROLES DE NAVEGACION VISIBLES */
+#diario-paginas-estaticas {
+  aspect-ratio: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* ELIMINAR FONDO SOLIDO DETRAS DE LAS IMAGENES */
+#diario-paginas-estaticas .page,
+#diario-paginas-estaticas .page.diario-pagina {
+  background-color: transparent !important;
+}
+
+
+/* PAGEFLIP DEL LIBRO: conserva la proporción original de las páginas */
+#diario-pagina-actual {
+  width: 100%;
+  aspect-ratio: 848 / 1264;
+  position: relative;
+  overflow: hidden;
+}
+
+#diario-pagina-actual .stf__parent {
+  margin: 0 auto;
+}
+
+#diario-paginas-estaticas .page {
+  box-sizing: border-box;
+}
+
+/* APERTURA: PAGEFLIP PREPARADO DETRAS DEL VIDEO */
+#diario {
+  position: relative;
+}
+
+#diario-libro-contenido {
+  position: relative;
+  z-index: 1;
+  margin-top: 0 !important;
+}
+
+#diario-animacion {
   position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  box-sizing: border-box !important;
-  background: var(--diario-galeria-reverso) !important;
-  transform: rotateY(180deg) translateZ(1px) !important;
-  transform-origin: center center !important;
-  backface-visibility: hidden !important;
-  -webkit-backface-visibility: hidden !important;
-  pointer-events: none !important;
-  z-index: 2147483647 !important;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 848 / 1264;
 }
 
-#diario-pageflip .diario-galeria-con-reverso .diario-galeria-reverso {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  box-sizing: border-box !important;
-  background: var(--diario-galeria-reverso) !important;
-  transform: rotateY(180deg) translateZ(1px) !important;
-  transform-origin: center center !important;
-  backface-visibility: hidden !important;
-  -webkit-backface-visibility: hidden !important;
-  pointer-events: none !important;
-  z-index: 1 !important;
-}
-
-
-/* PRUEBA: REACCIONES DESACTIVADAS EN EL DIARIO */
-#diario-pageflip .diario-boton-nuevo[data-editor-element="no-me-gusta"],
-#diario-pageflip .diario-boton-nuevo[data-editor-element="me-encanta"],
-#diario-pageflip .diario-boton-nuevo[data-editor-element="me-emociona"],
-#diario-pageflip .diario-boton-nuevo[data-editor-element="me-hace-reir"],
-#diario-pageflip .diario-boton-nuevo[data-editor-element="me-calienta"],
-#diario-pageflip .diario-reacciones-pie {
-  display: none !important;
+/* AMPLIACIÓN DEL VÍDEO DE APERTURA */
+#diario-animacion video {
+  position:absolute;
+  top:-10px;
+  left:-5px;
+  width:calc(100% + 10px);
+  height:calc(100% + 15px);
 }

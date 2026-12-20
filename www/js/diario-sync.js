@@ -555,6 +555,32 @@ onAuthStateChanged(auth, usuario => {
   cancelarEscucha = onSnapshot(
     coleccionDiario(),
     snapshot => {
+      const anterioresPorId = new Map(
+        entradasRemotas.map(entrada => [entrada.id, entrada])
+      );
+      const cambios = snapshot.docChanges();
+
+      const soloReacciones = cambios.length > 0 && cambios.every(cambio => {
+        if (cambio.type !== "modified") return false;
+
+        const anterior = anterioresPorId.get(cambio.doc.id);
+        if (!anterior) return false;
+
+        const nuevo = cambio.doc.data();
+        const claves = new Set([
+          ...Object.keys(anterior),
+          ...Object.keys(nuevo)
+        ]);
+
+        for (const clave of claves) {
+          if (["reacciones", "actualizado", "id", "cloudId"].includes(clave)) continue;
+          if (JSON.stringify(anterior[clave]) !== JSON.stringify(nuevo[clave])) {
+            return false;
+          }
+        }
+        return true;
+      });
+
       const idsAnteriores = new Set(entradasRemotas.map(entrada => entrada.id));
 
       entradasRemotas = snapshot.docs.map(documento => ({
@@ -573,7 +599,9 @@ onAuthStateChanged(auth, usuario => {
         }
       }
 
-      window.dispatchEvent(new CustomEvent("diario-sincronizado"));
+      window.dispatchEvent(new CustomEvent("diario-sincronizado", {
+        detail: { soloReacciones }
+      }));
     },
     error => {
       console.error("Error al sincronizar el diario:", error);

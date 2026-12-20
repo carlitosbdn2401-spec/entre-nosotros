@@ -791,7 +791,15 @@ async function mostrarGaleria(plantilla, recuperarEntradas) {
       cerrar.style.setProperty("opacity", "0", "important");
       cerrar.style.setProperty("background", "transparent", "important");
       cerrar.style.setProperty("border", "none", "important");
-      cerrar.addEventListener("click", terminar);
+      cerrar.addEventListener("click", async evento => {
+        evento.preventDefault();
+        evento.stopPropagation();
+
+        terminar();
+
+        const diario = await import("./diario-libro.js");
+        await diario.volverIndice();
+      });
 
       marco.append(imagenFondo, capaFotos, cerrar);
       if (!esTexto) {
@@ -950,15 +958,6 @@ export function crearBotonesPlantilla(pagina, plantilla, entrada, acciones, indi
     boton.dataset.editorElemento = definicion.id;
     boton.dataset.plantilla = plantilla;
 
-    if ([
-      "no-me-gusta",
-      "me-encanta",
-      "me-emociona",
-      "me-hace-reir",
-      "me-calienta"
-    ].includes(definicion.id)) {
-      boton.style.setProperty("display", "none", "important");
-    }
     const nombreBoton = definicion.id === "galeria"
       ? (plantilla === "mensaje" ? "Mensaje" :
          plantilla === "dedicatoria" ? "Dedicatoria" : definicion.texto)

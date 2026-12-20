@@ -1,3 +1,4 @@
+import { PageFlip } from "page-flip";
 import { combinarEntradas, eliminarEntradaCompartida, compartirEntradaLocal, guardarReaccionDiario } from "./diario-sync.js";
 import { ponerTextoConIconos } from "./iconos-texto.js";
 import { auth } from "./firebase.js";
@@ -7,7 +8,6 @@ import {
 } from "./diario-editor-presentacion.js";
 
 import { crearEditorTextoNuevo } from "./diario-editor-texto-nuevo.js";
-import { PageFlip } from "page-flip";
 import {
   aplicarPosicionContenidoPlantilla,
   crearBotonesPlantilla,
@@ -36,7 +36,9 @@ const MIEMBROS = [
   "j1mbdehEbCansXpAl3Awwc5azcB3"
 ];
 
-let pageFlip = null;
+let paginaActualDiario = 0;
+let pageFlipDiario = null;
+let preparacionIndiceDiario = null;
 let timer = null;
 let abierto = false;
 let generacion = 0;
@@ -243,7 +245,10 @@ async function guardarFormularioDesdeBoton() {
   }
 }
 
-async function volverIndice() {
+export async function volverIndice() {
+  indicePagina = 0;
+  navegacion = { tipo: "indice", numero: 0 };
+
   if (formularioActivo) {
     if (guardandoFormulario) return;
     guardandoFormulario = true;
@@ -274,12 +279,16 @@ async function volverIndice() {
 
   const animacion = document.getElementById("diario-animacion");
   const contenido = document.getElementById("diario-libro-contenido");
-  const video = document.querySelector("#diario-animacion video");
 
-  if (video) video.pause();
-  if (contenido) contenido.hidden = true;
-  if (animacion) animacion.hidden = false;
+  if (animacion) animacion.hidden = true;
+  if (contenido) contenido.hidden = false;
+
+  if (pageFlipDiario && paginas.length) {
+    await reconstruirLibro({ tipo: "indice", numero: 0 });
+  }
 }
+
+
 
 function crearPortada() {
   const p = crearPagina("diario-portada");
@@ -568,9 +577,6 @@ async function ejecutarReaccionBoton(entrada, emoji, pagina) {
 }
 
 function mostrarReaccionesPie(p, entrada) {
-  // PRUEBA: REACCIONES DESACTIVADAS
-  return;
-
   const opciones = {
     "❤️": ["Cora.png", "Me encanta"],
     "💔": ["Corp.png", "No me gusta"],
@@ -664,14 +670,11 @@ function colocarReaccionesEnCapa(p) {
 function colocarReaccionesPaginasVisibles(indice) {
   requestAnimationFrame(() => {
     colocarReaccionesEnCapa(paginas[indice]);
-    colocarReaccionesEnCapa(paginas[indice + 1]);
   });
 }
 
 window.addEventListener("resize", () => {
-  colocarReaccionesPaginasVisibles(
-    pageFlip?.getCurrentPageIndex?.() ?? 0
-  );
+  colocarReaccionesPaginasVisibles(paginaActualDiario);
 });
 
 function crearContenidoEntrada(p, entrada, tipo, plantilla) {
@@ -821,6 +824,9 @@ function crearContenidoEntrada(p, entrada, tipo, plantilla) {
         try {
           await borrarEntrada(entrada);
           await reconstruirLibro({ tipo: navegacion.tipo, numero: 0 });
+          if (pageFlipDiario) {
+            pageFlipDiario.turnToPage(0);
+          }
         } catch (error) {
           console.error("Error al eliminar la entrada:", error);
           alert("No se ha podido eliminar la entrada.");
@@ -840,6 +846,9 @@ function crearContenidoEntrada(p, entrada, tipo, plantilla) {
     try {
       await borrarEntrada(entrada);
       await reconstruirLibro({ tipo: navegacion.tipo, numero: 0 });
+          if (pageFlipDiario) {
+            pageFlipDiario.turnToPage(0);
+          }
     } catch (error) {
       console.error("Error al eliminar la entrada:", error);
       alert("No se ha podido eliminar la entrada.");
@@ -891,39 +900,6 @@ async function crearPaginaEntrada(entrada, tipo) {
   aplicarAjustePlantilla(p, tipo);
   crearContenidoEntrada(p, entrada, tipo, clavePlantilla);
 
-  // MISMA ESTRUCTURA DE CARAS QUE LA GALERÍA.
-  const frontal = document.createElement("div");
-  frontal.className = "diario-galeria-frontal";
-  frontal.style.cssText =
-    "position:relative;display:block;width:100%;height:100%;" +
-    "box-sizing:border-box;backface-visibility:hidden;" +
-    "-webkit-backface-visibility:hidden;";
-
-  while (p.firstChild) {
-    frontal.appendChild(p.firstChild);
-  }
-
-  const tieneReverso = tipo === "foto" || tipo === "recuerdo";
-
-  if (tieneReverso) {
-    p.classList.add("diario-galeria-con-reverso");
-
-    const reverso = document.createElement("div");
-    reverso.className = "diario-galeria-reverso";
-    reverso.setAttribute("aria-hidden", "true");
-    reverso.style.cssText =
-      "position:absolute!important;inset:0!important;" +
-      "width:100%!important;height:100%!important;" +
-      "background:var(--diario-galeria-reverso)!important;" +
-      "transform:rotateY(180deg) translateZ(1px)!important;" +
-      "backface-visibility:hidden!important;" +
-      "-webkit-backface-visibility:hidden!important;" +
-      "pointer-events:none!important;";
-
-    p.append(reverso);
-  }
-
-  p.append(frontal);
   return p;
 }
 
@@ -1322,64 +1298,85 @@ async function precargarImagenesDiario(paginasPreparadas) {
   ]);
 
   console.info(
-    "Diario: imágenes preparadas antes de PageFlip:",
+    "Diario: imágenes preparadas para el visor:",
     { fotografias: imagenes.size, fondos: fondos.size }
   );
 }
 
+function sincronizarPaginaPageFlip(indice) {
+  if (!paginas.length) return;
+
+  paginaActualDiario = Math.max(0, Math.min(indice, paginas.length - 1));
+
+  seleccionarPaginaEditorPlantillas(paginaActualDiario);
+  colocarReaccionesPaginasVisibles(paginaActualDiario);
+
+  if (paginaActualDiario === indicePagina) {
+    navegacion = { tipo: "indice", numero: 0 };
+  } else if (paginaActualDiario === indicePagina + 1) {
+    navegacion = { tipo: "presentacion", numero: 0 };
+  } else if (paginaActualDiario >= paginasApartados.historia) {
+    navegacion = {
+      tipo: "historia",
+      numero: paginaActualDiario - paginasApartados.historia
+    };
+  }
+
+}
+
+function mostrarPaginaDiario(indice) {
+  if (!pageFlipDiario || !paginas.length) return;
+
+  const destino = Math.max(0, Math.min(indice, paginas.length - 1));
+  pageFlipDiario.turnToPage(destino);
+}
+
 async function reconstruirLibro(destino = navegacion) {
-  const elemento = document.getElementById("diario-pageflip");
-  if (!elemento) return;
+  const elemento = document.getElementById("diario-paginas-estaticas");
+  const contenedor = document.getElementById("diario-pagina-actual");
+  if (!elemento || !contenedor) return;
 
-  const padre = elemento.parentElement;
-  const siguiente = elemento.nextSibling;
+  iniciarEditorPlantillas(elemento.parentElement);
 
-  iniciarEditorPlantillas(padre);
-
-  const numeroAnterior = pageFlip?.getCurrentPageIndex?.() ?? 0;
   const urlsAnteriores = urlsFotos;
   urlsFotos = [];
 
   await construirPaginas();
   await precargarImagenesDiario(paginas);
 
-  // La Galería activa el efecto 3D desde el contenedor
-  // que envuelve los elementos internos de PageFlip.
-  const tieneCarasTraseras = paginas.some(pagina =>
-    pagina.querySelector(".diario-galeria-reverso")
-  );
+  const padreContenedor = contenedor.parentElement;
+  const siguienteContenedor = contenedor.nextSibling;
 
-  elemento.classList.toggle(
-    "diario-galeria-con-reverso",
-    tieneCarasTraseras
-  );
-
-  elemento.style.setProperty(
-    "--diario-galeria-reverso",
-    "rgb(157, 127, 101)"
-  );
-
-  // Destruir completamente el motor anterior.
-  // PageFlip también elimina el contenedor raíz, por eso
-  // lo volvemos a insertar antes de crear la nueva instancia.
-  if (pageFlip) {
-    const instanciaAnterior = pageFlip;
-    pageFlip = null;
+  if (pageFlipDiario) {
+    const instanciaAnterior = pageFlipDiario;
+    pageFlipDiario = null;
     instanciaAnterior.destroy();
 
-    if (!elemento.isConnected) {
-      padre.insertBefore(
-        elemento,
-        siguiente && siguiente.parentNode === padre ? siguiente : null
+    if (!contenedor.isConnected && padreContenedor) {
+      padreContenedor.insertBefore(
+        contenedor,
+        siguienteContenedor && siguienteContenedor.parentNode === padreContenedor
+          ? siguienteContenedor
+          : null
       );
     }
   }
 
-  // Cargar las páginas nuevas desde cero.
-  elemento.replaceChildren();
-  paginas.forEach(pagina => elemento.append(pagina));
+  const destinoPagina =
+    destino?.tipo === "indice" ? indicePagina :
+    destino?.tipo === "presentacion" ? indicePagina + 1 :
+    destino?.tipo === "historia"
+      ? paginasApartados.historia + (destino.numero || 0)
+      : indicePagina;
 
-  pageFlip = new PageFlip(elemento, {
+  const paginaObjetivo = Math.min(
+    Math.max(0, destinoPagina),
+    Math.max(0, paginas.length - 1)
+  );
+
+  contenedor.replaceChildren(...paginas);
+
+  pageFlipDiario = new PageFlip(contenedor, {
     width: 848,
     height: 1264,
     size: "stretch",
@@ -1387,74 +1384,30 @@ async function reconstruirLibro(destino = navegacion) {
     maxWidth: 848,
     minHeight: 358,
     maxHeight: 1264,
-    showCover: false,
+    startPage: paginaObjetivo,
+    flippingTime: 2000,
     usePortrait: true,
-    drawShadow: false,
-    maxShadowOpacity: 0.5,
-    flippingTime: 2200,
-    mobileScrollSupport: false,
-    useMouseEvents: true,
+    showCover: false,
     showPageCorners: false,
     disableFlipByClick: true,
-    clickEventForward: true,
+    mobileScrollSupport: false,
+    useMouseEvents: true,
     swipeDistance: 20,
-    startPage: 0
+    maxShadowOpacity: 0.5
   });
 
-  pageFlip.loadFromHTML(elemento.querySelectorAll(".page"));
+  pageFlipDiario.loadFromHTML(contenedor.querySelectorAll(".page"));
 
-
-
-  colocarReaccionesPaginasVisibles(0);
-
-  pageFlip.on("flip", evento => {
-    const actual = evento.data;
-
-    seleccionarPaginaEditorPlantillas(actual);
-    colocarReaccionesPaginasVisibles(actual);
-
-    if (actual === indicePagina) {
-      navegacion = { tipo: "indice", numero: 0 };
-    } else if (actual === indicePagina + 1) {
-      navegacion = { tipo: "presentacion", numero: 0 };
-    } else if (actual >= paginasApartados.historia) {
-      navegacion = {
-        tipo: "historia",
-        numero: actual - paginasApartados.historia
-      };
-    }
+  pageFlipDiario.on("flip", evento => {
+    sincronizarPaginaPageFlip(evento.data);
   });
 
-  // Las fotografías anteriores solo se liberan cuando
-  // la nueva instancia ya está creada correctamente.
+  paginaActualDiario = paginaObjetivo;
+  sincronizarPaginaPageFlip(paginaObjetivo);
+
   urlsAnteriores.forEach(url => URL.revokeObjectURL(url));
-
-  const destinoPagina = destino?.tipo === "indice" ? indicePagina :
-    destino?.tipo === "presentacion" ? indicePagina + 1 :
-    destino?.tipo === "historia" ? paginasApartados.historia + (destino.numero || 0) :
-    paginasApartados.historia;
-
-  requestAnimationFrame(() => {
-    const instancia = pageFlip;
-    if (!instancia) return;
-
-    const maximo = Math.max(0, paginas.length - 1);
-
-    instancia.turnToPage(
-      Math.min(destinoPagina ?? numeroAnterior, maximo)
-    );
-
-    seleccionarPaginaEditorPlantillas(
-      instancia.getCurrentPageIndex()
-    );
-
-    if (destino?.pasarPagina) {
-      setTimeout(() => {
-        if (pageFlip === instancia) instancia.flipNext();
-      }, 80);
-    }
-  });
 }
+
 function abrirApartado(tipo) {
   if (!TIPOS.includes(tipo) || !abierto) return;
   const formulario = document.getElementById("diario-formulario-contenido");
@@ -1499,10 +1452,16 @@ function prepararPortadaDiario() {
 
   caja.style.display = "block";
   abierto = true;
-  contenido.hidden = true;
+  contenido.hidden = false;
   if (formulario) { formulario.hidden = true; formulario.replaceChildren(); }
   formularioActivo = false;
   animacion.hidden = false;
+
+  preparacionIndiceDiario = reconstruirLibro({ tipo: "indice", numero: 0 })
+    .catch(error => {
+      console.error("No se pudo preparar el índice del Diario:", error);
+      throw error;
+    });
 
   video.pause();
   video.currentTime = 0;
@@ -1522,58 +1481,25 @@ function prepararPortadaDiario() {
     });
   }
 
-  if (animacion && !animacion.dataset.indiceConectado) {
-    animacion.dataset.indiceConectado = "1";
-    let gesto = null;
-
-    animacion.addEventListener("pointerdown", evento => {
-      if (!evento.isPrimary || evento.button !== 0) return;
-      gesto = { id: evento.pointerId, x: evento.clientX, y: evento.clientY };
-    });
-
-    animacion.addEventListener("pointerup", evento => {
-      if (!gesto || evento.pointerId !== gesto.id) return;
-
-      const dx = evento.clientX - gesto.x;
-      const dy = evento.clientY - gesto.y;
-      gesto = null;
-
-      if (!video.ended || animacion.hidden) return;
-
-      if (dx < -50 && Math.abs(dy) < 80) {
-        evento.preventDefault();
-        evento.stopPropagation();
-        entrarAlLibro({ tipo: "indice", numero: 0, pasarPagina: true });
-        return;
-      }
-
-      if (Math.abs(dx) > 15 || Math.abs(dy) > 15) return;
-
-      const rect = animacion.getBoundingClientRect();
-      const x = (evento.clientX - rect.left) / rect.width;
-      const y = (evento.clientY - rect.top) / rect.height;
-
-      const zonas = [
-        { tipo: "recuerdo", x1: 0.15, x2: 0.55, y1: 0.43, y2: 0.57 },
-        { tipo: "foto", x1: 0.57, x2: 0.83, y1: 0.43, y2: 0.57 },
-        { tipo: "mensaje", x1: 0.15, x2: 0.55, y1: 0.59, y2: 0.73 },
-        { tipo: "dedicatoria", x1: 0.57, x2: 0.83, y1: 0.59, y2: 0.73 }
-      ];
-
-      const zona = zonas.find(z =>
-        x >= z.x1 && x <= z.x2 && y >= z.y1 && y <= z.y2
-      );
-
-      if (zona) abrirApartado(zona.tipo);
-    });
-
-    animacion.addEventListener("pointercancel", () => { gesto = null; });
-  }
-
-  video.onended = () => {
+  video.onended = async () => {
     if (!abierto) return;
     video.pause();
-    animacion.hidden = false;
+
+    try {
+      await preparacionIndiceDiario;
+      if (!abierto) return;
+
+      indicePagina = 0;
+      navegacion = { tipo: "indice", numero: 0 };
+      animacion.hidden = true;
+      contenido.hidden = false;
+
+      if (pageFlipDiario && paginas.length) {
+        mostrarPaginaDiario(0);
+      }
+    } catch (error) {
+      console.error("No se pudo mostrar el índice del Diario:", error);
+    }
   };
 }
 
@@ -1597,12 +1523,12 @@ function cerrarDiario() {
   datosFormulario = null;
   guardandoFormulario = false;
 
-  // Se conserva PageFlip y sus fotografías para reutilizarlos al volver.
   if (caja) caja.style.display = "none";
 }
-window.addEventListener("diario-sincronizado", () => {
+window.addEventListener("diario-sincronizado", evento => {
   const contenido = document.getElementById("diario-libro-contenido");
-  if (!abierto || formularioActivo || contenido?.hidden || !pageFlip) return;
+  if (!abierto || formularioActivo || contenido?.hidden) return;
+  if (evento.detail?.soloReacciones) return;
 
   reconstruirLibro(navegacion).catch(error => {
     console.error("No se pudo actualizar el Diario tras sincronizar:", error);
