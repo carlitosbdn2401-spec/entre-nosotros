@@ -819,6 +819,12 @@ main.app button.tarjeta-acceso {
   border: 0 !important;
   outline: 0 !important;
   box-shadow: none !important;
+}
+
+#diario-pageflip,
+#diario-pageflip .stf__parent,
+#diario-pageflip .stf__wrapper,
+#diario-pageflip .stf__block {
   background-color: transparent !important;
 }
 
