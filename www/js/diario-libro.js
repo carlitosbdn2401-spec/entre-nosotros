@@ -1376,14 +1376,17 @@ async function reconstruirLibro(destino = navegacion) {
 
   contenedor.replaceChildren(...paginas);
 
+  const anchoVista = Math.max(1, Math.round(contenedor.clientWidth));
+  const altoVista = Math.max(1, Math.round(contenedor.clientHeight));
+
   pageFlipDiario = new PageFlip(contenedor, {
-    width: 848,
-    height: 1264,
+    width: anchoVista,
+    height: altoVista,
     size: "stretch",
-    minWidth: 240,
-    maxWidth: 848,
-    minHeight: 358,
-    maxHeight: 1264,
+    minWidth: Math.floor(anchoVista / 2) + 1,
+    maxWidth: anchoVista,
+    minHeight: 1,
+    maxHeight: altoVista,
     startPage: paginaObjetivo,
     flippingTime: 2000,
     usePortrait: true,

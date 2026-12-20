@@ -1016,3 +1016,27 @@ main.app button.tarjeta-acceso {
   width:calc(100% + 10px);
   height:calc(100% + 15px);
 }
+
+
+/* CONTENEDOR PAGEFLIP DEL DIARIO: DIMENSIONES Y RECORTE */
+#diario-paginas-estaticas {
+  width: 100% !important;
+  height: auto !important;
+  overflow: hidden !important;
+  align-items: center !important;
+}
+
+#diario-pagina-actual {
+  width: 100% !important;
+  aspect-ratio: 848 / 1264 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  position: relative !important;
+  overflow: hidden !important;
+  flex: 0 0 auto !important;
+}
+
+#diario-pagina-actual .stf__parent {
+  margin: 0 auto !important;
+  max-width: 100% !important;
+}
