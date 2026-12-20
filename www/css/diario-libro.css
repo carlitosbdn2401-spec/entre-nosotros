@@ -874,7 +874,7 @@ main.app button.tarjeta-acceso {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  z-index: 2147483647;
+  z-index: 5;
   pointer-events: none;
 }
 
@@ -949,4 +949,31 @@ main.app button.tarjeta-acceso {
 #diario-pageflip .page.plantilla-libro-rev {
   background-size: 100% calc(100% + 8px) !important;
   background-position: center -5px !important;
+}
+
+
+/* PRUEBA: RECORTE ESTRICTO DEL VISOR COMPLETO DEL DIARIO */
+#diario-pageflip {
+  overflow: hidden !important;
+}
+
+
+/* REVERSO 3D CONTROLADO: MISMA ESTRUCTURA QUE LA GALERÍA */
+#diario-pageflip .diario-galeria-con-reverso {
+  transform-style: preserve-3d !important;
+}
+
+#diario-pageflip .diario-galeria-con-reverso .diario-galeria-reverso {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  background: var(--diario-galeria-reverso) !important;
+  transform: rotateY(180deg) translateZ(1px) !important;
+  transform-origin: center center !important;
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
 }
