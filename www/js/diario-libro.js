@@ -1376,8 +1376,8 @@ async function reconstruirLibro(destino = navegacion) {
       minWidth: 240, maxWidth: 848,
       minHeight: 358, maxHeight: 1264,
       showCover: false, usePortrait: true,
-      drawShadow: false, maxShadowOpacity: 0.5,
-      flippingTime: 2200, mobileScrollSupport: false,
+      drawShadow: true, maxShadowOpacity: 0.5,
+      flippingTime: 3000, mobileScrollSupport: true,
       useMouseEvents: true, showPageCorners: false,
       disableFlipByClick: true, swipeDistance: 20, startPage: 0
     });
@@ -1398,27 +1398,17 @@ async function reconstruirLibro(destino = navegacion) {
       }
 
       controlador.stopMove = function () {
-        if (null === this.calc) return;
+        const calculo = this.getCalculation();
+        if (!calculo) return;
 
-        const posicion = this.calc.getPosition();
-        const rect = this.getBoundsRect();
-        const progreso = this.calc.getFlippingProgress();
-        const completar = progreso >= 10;
-        const y = "bottom" === this.calc.getCorner() ? rect.height : 0;
+        const rect = this.render.getRect();
+        const y = calculo.getCorner() === "bottom" ? rect.height : 0;
 
-        if (posicion.x <= 0) {
-          this.animateFlippingTo(
-            posicion,
-            completar ? { x: -rect.pageWidth, y } : { x: 0, y },
-            true
-          );
-        } else {
-          this.animateFlippingTo(
-            posicion,
-            completar ? { x: rect.pageWidth, y } : { x: 0, y },
-            false
-          );
-        }
+        this.animateFlippingTo(
+          calculo.getPosition(),
+          { x: -rect.pageWidth, y },
+          true
+        );
       };
     }
     colocarReaccionesPaginasVisibles(0);
