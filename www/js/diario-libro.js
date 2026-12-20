@@ -1328,7 +1328,10 @@ async function reconstruirLibro(destino = navegacion) {
   const elemento = document.getElementById("diario-pageflip");
   if (!elemento) return;
 
-  iniciarEditorPlantillas(elemento.parentElement);
+  const padre = elemento.parentElement;
+  const siguiente = elemento.nextSibling;
+
+  iniciarEditorPlantillas(padre);
 
   const numeroAnterior = pageFlip?.getCurrentPageIndex?.() ?? 0;
   const urlsAnteriores = urlsFotos;
@@ -1353,79 +1356,170 @@ async function reconstruirLibro(destino = navegacion) {
     "rgb(157, 127, 101)"
   );
 
+  // Destruir completamente el motor anterior.
+  // PageFlip también elimina el contenedor raíz, por eso
+  // lo volvemos a insertar antes de crear la nueva instancia.
   if (pageFlip) {
-    if (typeof pageFlip.updateFromHtml !== "function") {
-      urlsFotos.forEach(url => URL.revokeObjectURL(url));
-      urlsFotos = urlsAnteriores;
-      throw new Error("Esta versión de PageFlip no permite actualizar las páginas.");
+    const instanciaAnterior = pageFlip;
+    pageFlip = null;
+    instanciaAnterior.destroy();
+
+    if (!elemento.isConnected) {
+      padre.insertBefore(
+        elemento,
+        siguiente && siguiente.parentNode === padre ? siguiente : null
+      );
     }
-    pageFlip.updateFromHtml(paginas);
-    seleccionarPaginaEditorPlantillas(
-      pageFlip.getCurrentPageIndex?.() ?? 0
+  }
+
+  // Cargar las páginas nuevas desde cero.
+  elemento.replaceChildren();
+  paginas.forEach(pagina => elemento.append(pagina));
+
+  pageFlip = new PageFlip(elemento, {
+    width: 848,
+    height: 1264,
+    size: "stretch",
+    minWidth: 240,
+    maxWidth: 848,
+    minHeight: 358,
+    maxHeight: 1264,
+    showCover: false,
+    usePortrait: true,
+    drawShadow: true,
+    maxShadowOpacity: 0.5,
+    flippingTime: 3000,
+    mobileScrollSupport: true,
+    useMouseEvents: true,
+    showPageCorners: false,
+    disableFlipByClick: true,
+    clickEventForward: true,
+    swipeDistance: 20,
+    startPage: 0
+  });
+
+  pageFlip.loadFromHTML(elemento.querySelectorAll(".page"));
+
+  // Gestos táctiles propios: PageFlip no recibe los toques.
+  // Solo un deslizamiento horizontal cambia de página.
+  const gestosAnteriores = elemento.__diarioGestosTactiles;
+  if (gestosAnteriores) {
+    elemento.removeEventListener("touchstart", gestosAnteriores.inicio, true);
+    elemento.removeEventListener("touchmove", gestosAnteriores.movimiento, true);
+    elemento.removeEventListener("touchend", gestosAnteriores.fin, true);
+    elemento.removeEventListener("touchcancel", gestosAnteriores.cancelar, true);
+  }
+
+  let gestoDiario = null;
+
+  const esControlInteractivo = objetivo =>
+    objetivo instanceof Element &&
+    !!objetivo.closest(
+      'button, a, input, textarea, select, [contenteditable="true"]'
     );
-    colocarReaccionesPaginasVisibles(
-      pageFlip.getCurrentPageIndex?.() ?? 0
-    );
-    urlsAnteriores.forEach(url => URL.revokeObjectURL(url));
-  } else {
-    elemento.replaceChildren();
-    paginas.forEach(pagina => elemento.append(pagina));
 
-    pageFlip = new PageFlip(elemento, {
-      width: 848, height: 1264, size: "stretch",
-      minWidth: 240, maxWidth: 848,
-      minHeight: 358, maxHeight: 1264,
-      showCover: false, usePortrait: true,
-      drawShadow: true, maxShadowOpacity: 0.5,
-      flippingTime: 3000, mobileScrollSupport: true,
-      useMouseEvents: true, showPageCorners: false,
-      disableFlipByClick: true, swipeDistance: 20, startPage: 0
-    });
+  const detenerEventoPageFlip = evento => {
+    evento.stopPropagation();
+  };
 
-    pageFlip.loadFromHTML(elemento.querySelectorAll(".page"));
+  const inicioGestoDiario = evento => {
+    detenerEventoPageFlip(evento);
 
-    // PAGEFLIP: completar el giro al soltar, en ambas direcciones.
-    {
-      const controlador = pageFlip.flipController;
+    if (evento.touches.length !== 1 || esControlInteractivo(evento.target)) {
+      gestoDiario = null;
+      return;
+    }
 
-      if (
-        !controlador ||
-        typeof controlador.getCalculation !== "function" ||
-        typeof controlador.animateFlippingTo !== "function" ||
-        !controlador.render
-      ) {
-        throw new Error("No se ha podido acceder al controlador interno de PageFlip del diario.");
-      }
+    const toque = evento.touches[0];
+    gestoDiario = {
+      x: toque.clientX,
+      y: toque.clientY,
+      tiempo: Date.now(),
+      horizontal: false
+    };
+  };
 
-      controlador.stopMove = function () {
-        const calculo = this.getCalculation();
-        if (!calculo) return;
+  const movimientoGestoDiario = evento => {
+    detenerEventoPageFlip(evento);
+    if (!gestoDiario || evento.touches.length !== 1) return;
 
-        const rect = this.render.getRect();
-        const y = calculo.getCorner() === "bottom" ? rect.height : 0;
+    const toque = evento.touches[0];
+    const dx = toque.clientX - gestoDiario.x;
+    const dy = toque.clientY - gestoDiario.y;
 
-        this.animateFlippingTo(
-          calculo.getPosition(),
-          { x: -rect.pageWidth, y },
-          true
-        );
+    if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      gestoDiario.horizontal = true;
+      if (evento.cancelable) evento.preventDefault();
+    }
+  };
+
+  const finGestoDiario = evento => {
+    detenerEventoPageFlip(evento);
+    if (!gestoDiario) return;
+
+    const toque = evento.changedTouches[0];
+    const dx = toque ? toque.clientX - gestoDiario.x : 0;
+    const dy = toque ? toque.clientY - gestoDiario.y : 0;
+    const duracion = Date.now() - gestoDiario.tiempo;
+    const instancia = pageFlip;
+
+    if (
+      instancia &&
+      Math.abs(dx) >= 50 &&
+      Math.abs(dx) > Math.abs(dy) * 1.2 &&
+      duracion < 1200
+    ) {
+      if (dx < 0) instancia.flipNext();
+      else instancia.flipPrev();
+    }
+
+    gestoDiario = null;
+  };
+
+  const cancelarGestoDiario = evento => {
+    detenerEventoPageFlip(evento);
+    gestoDiario = null;
+  };
+
+  elemento.__diarioGestosTactiles = {
+    inicio: inicioGestoDiario,
+    movimiento: movimientoGestoDiario,
+    fin: finGestoDiario,
+    cancelar: cancelarGestoDiario
+  };
+
+  elemento.addEventListener("touchstart", inicioGestoDiario, true);
+  elemento.addEventListener("touchmove", movimientoGestoDiario, {
+    capture: true,
+    passive: false
+  });
+  elemento.addEventListener("touchend", finGestoDiario, true);
+  elemento.addEventListener("touchcancel", cancelarGestoDiario, true);
+
+
+  colocarReaccionesPaginasVisibles(0);
+
+  pageFlip.on("flip", evento => {
+    const actual = evento.data;
+
+    seleccionarPaginaEditorPlantillas(actual);
+    colocarReaccionesPaginasVisibles(actual);
+
+    if (actual === indicePagina) {
+      navegacion = { tipo: "indice", numero: 0 };
+    } else if (actual === indicePagina + 1) {
+      navegacion = { tipo: "presentacion", numero: 0 };
+    } else if (actual >= paginasApartados.historia) {
+      navegacion = {
+        tipo: "historia",
+        numero: actual - paginasApartados.historia
       };
     }
-    colocarReaccionesPaginasVisibles(0);
+  });
 
-    pageFlip.on("flip", evento => {
-      const actual = evento.data;
-      seleccionarPaginaEditorPlantillas(actual);
-      colocarReaccionesPaginasVisibles(actual);
-      if (actual === indicePagina) {
-        navegacion = { tipo: "indice", numero: 0 };
-      } else if (actual === indicePagina + 1) {
-        navegacion = { tipo: "presentacion", numero: 0 };
-      } else if (actual >= paginasApartados.historia) {
-        navegacion = { tipo: "historia", numero: actual - paginasApartados.historia };
-      }
-    });
-  }
+  // Las fotografías anteriores solo se liberan cuando
+  // la nueva instancia ya está creada correctamente.
+  urlsAnteriores.forEach(url => URL.revokeObjectURL(url));
 
   const destinoPagina = destino?.tipo === "indice" ? indicePagina :
     destino?.tipo === "presentacion" ? indicePagina + 1 :
@@ -1435,11 +1529,17 @@ async function reconstruirLibro(destino = navegacion) {
   requestAnimationFrame(() => {
     const instancia = pageFlip;
     if (!instancia) return;
+
     const maximo = Math.max(0, paginas.length - 1);
-    instancia.turnToPage(Math.min(destinoPagina ?? numeroAnterior, maximo));
-    seleccionarPaginaEditorPlantillas(
-      instancia.getCurrentPageIndex?.() ?? 0
+
+    instancia.turnToPage(
+      Math.min(destinoPagina ?? numeroAnterior, maximo)
     );
+
+    seleccionarPaginaEditorPlantillas(
+      instancia.getCurrentPageIndex()
+    );
+
     if (destino?.pasarPagina) {
       setTimeout(() => {
         if (pageFlip === instancia) instancia.flipNext();
