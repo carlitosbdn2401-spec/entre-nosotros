@@ -8,5 +8,9 @@
       "autoUpdate": "atBackground",
       "appReadyTimeout": 30000
     }
+  },
+  "server": {
+    "url": "http://localhost:8081",
+    "cleartext": true
   }
 }
