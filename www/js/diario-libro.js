@@ -1376,6 +1376,10 @@ async function reconstruirLibro(destino = navegacion) {
 
   contenedor.replaceChildren(...paginas);
 
+  await new Promise(resolve =>
+    requestAnimationFrame(() => requestAnimationFrame(resolve))
+  );
+
   const anchoVista = Math.max(1, Math.round(contenedor.clientWidth));
   const altoVista = Math.max(1, Math.round(contenedor.clientHeight));
 
