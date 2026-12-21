@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#180810">
+<title>Sobre nuevo — prueba visual</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+  --oro:#d7b04b;
+  --oro-luz:#fff0b0;
+  --oro-sombra:#806020;
+  --rosa:#e9a9bd;
+  --burdeos:#180810;
+}
+
+body{
+  margin:0;
+  min-height:100svh;
+  padding:32px 15px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:30px;
+  color:#f8df9a;
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(ellipse at 50% 48%,#321321 0%,#1c0b15 53%,#090509 100%);
+}
+
+.escena{
+  position:relative;
+  width:min(100%,480px);
+  padding-top:12%;
+  isolation:isolate;
+}
+
+.sobre{
+  position:relative;
+  width:100%;
+  aspect-ratio:1.38;
+  isolation:isolate;
+  filter:drop-shadow(0 18px 22px #0009);
+}
+
+/* Papel rosa: textura, relieve y variaciones naturales */
+.cuerpo{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  border:1px solid #d8ad61;
+  background:
+    repeating-linear-gradient(
+      7deg,
+      #ffffff05 0px,
+      #ffffff05 1px,
+      #8c405008 2px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      93deg,
+      #ffffff08 0px,
+      transparent 1px,
+      #70273a08 3px,
+      transparent 5px
+    ),
+    radial-gradient(ellipse at 27% 20%,#f8d3dd 0%,transparent 47%),
+    linear-gradient(135deg,#f1c3d0 0%,#e8a6bb 46%,#d985a1 100%);
+  box-shadow:
+    inset 0 0 0 2px #fff2,
+    inset 0 0 22px #fff2,
+    inset 0 -12px 24px #8e35501c;
+}
+
+/* Dorado fino, como el ribete metálico de la fotografía */
+.borde-dorado{
+  position:absolute;
+  z-index:3;
+  height:3px;
+  background:linear-gradient(
+    to bottom,
+    #fff3b4 0%,
+    #d4a63b 35%,
+    #8b6320 72%,
+    #f7df8a 100%
+  );
+  box-shadow:0 1px 2px #4c2a1377;
+  transform-origin:left center;
+}
+
+/* Solapa posterior: aparece al abrir el sobre */
+.solapa-trasera{
+  position:absolute;
+  z-index:-1;
+  left:0;
+  top:0;
+  width:100%;
+  height:76%;
+  opacity:0;
+  transform:translateY(12%) scale(.96);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  background:
+    repeating-linear-gradient(12deg,#ffffff09 0 1px,transparent 2px 4px),
+    linear-gradient(135deg,#f5cbd6,#e6a0b7 54%,#c96f8d);
+  border:1px solid #d6ad58;
+  transition:opacity .55s ease,transform .65s ease;
+}
+
+/* Triángulo interior de la solapa cuando está cerrado */
+.solapa-cerrada{
+  position:absolute;
+  z-index:2;
+  inset:0 0 auto;
+  height:56%;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  background:
+    repeating-linear-gradient(8deg,#ffffff09 0 1px,transparent 2px 4px),
+    linear-gradient(145deg,#f7d3dd 0%,#eab0c2 48%,#d98ba6 100%);
+  filter:drop-shadow(0 2px 2px #6f334455);
+  transition:opacity .35s ease;
+}
+
+/* Dos ribetes dorados que convergen en el sello */
+.linea{
+  position:absolute;
+  z-index:5;
+  top:0;
+  width:56.5%;
+  height:3px;
+  background:linear-gradient(
+    to bottom,
+    #fff5c6,
+    #d4ac43 40%,
+    #987027 75%,
+    #fbe6a0
+  );
+  box-shadow:0 1px 3px #4d2a1677;
+  transition:opacity .25s ease;
+}
+
+.linea.izquierda{
+  left:0;
+  transform:rotate(34deg);
+  transform-origin:left center;
+}
+
+.linea.derecha{
+  right:0;
+  transform:rotate(146deg);
+  transform-origin:right center;
+}
+
+/* Bolsillo frontal: borde superior en V */
+.bolsillo{
+  position:absolute;
+  z-index:4;
+  inset:0;
+  overflow:hidden;
+  clip-path:polygon(0 0,50% 43%,100% 0,100% 100%,0 100%);
+  background:
+    repeating-linear-gradient(
+      11deg,
+      #ffffff08 0px,
+      transparent 2px,
+      #8b355009 4px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      94deg,
+      #ffffff09 0px,
+      transparent 1px,
+      #7c2b3e08 3px,
+      transparent 5px
+    ),
+    radial-gradient(ellipse at 24% 15%,#f8d2dc 0%,transparent 43%),
+    linear-gradient(135deg,#f2bfd0 0%,#e7a2b8 48%,#d77f9b 100%);
+  box-shadow:inset 0 0 0 1px #ffffff22;
+}
+
+/* Filete metálico siguiendo exactamente la V del bolsillo */
+.borde-v{
+  position:absolute;
+  z-index:6;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(
+    180deg,
+    #fff1ae 0%,
+    #c79a36 35%,
+    #fff0a7 56%,
+    #967027 80%,
+    #e8c96e 100%
+  );
+  clip-path:polygon(
+    0 0,
+    0 1.2%,
+    49.7% 44%,
+    50.3% 44%,
+    100% 1.2%,
+    100% 0,
+    50% 42.7%
+  );
+}
+
+/* Purpurina distribuida sobre el papel frontal */
+.purpurina{
+  position:absolute;
+  z-index:7;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+.particula{
+  position:absolute;
+  width:var(--tam);
+  height:var(--tam);
+  border-radius:var(--forma);
+  background:var(--color);
+  opacity:var(--opacidad);
+  transform:rotate(var(--giro));
+  box-shadow:0 0 3px #ffe9a044;
+}
+
+.particula.brillo{
+  width:var(--tam);
+  height:var(--tam);
+  border-radius:50%;
+  box-shadow:0 0 5px 2px #ffe9a055;
+  animation:destello var(--tiempo) ease-in-out infinite alternate;
+  animation-delay:var(--retraso);
+}
+
+@keyframes destello{
+  from{opacity:.25;filter:brightness(.9)}
+  to{opacity:1;filter:brightness(1.8)}
+}
+
+/* Sello central: corazón metálico con relieve */
+.sello{
+  position:absolute;
+  z-index:9;
+  left:50%;
+  top:43%;
+  width:clamp(52px,13vw,68px);
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  transform:translate(-50%,-50%);
+  border:2px solid #fce7a0;
+  border-radius:50%;
+  color:#fff3bd;
+  font-family:Georgia,serif;
+  font-size:36px;
+  line-height:1;
+  text-shadow:0 1px 2px #654516;
+  background:
+    radial-gradient(circle at 30% 23%,#fff8cf 0%,#f0d37a 25%,#c69a30 65%,#8e6521 100%);
+  box-shadow:
+    0 3px 7px #0008,
+    inset 0 0 0 2px #a27a2c,
+    inset 0 2px 4px #fff7,
+    0 0 9px #f8d77733;
+  transition:top .35s ease,opacity .3s ease;
+}
+
+.sobre.abierto .solapa-cerrada,
+.sobre.abierto .linea{
+  opacity:0;
+}
+
+.sobre.abierto .solapa-trasera{
+  z-index:1;
+  opacity:1;
+  transform:translateY(-34%) scale(1);
+}
+
+.sobre.abierto .sello{
+  top:58%;
+}
+
+.sobre.abierto .bolsillo{
+  clip-path:polygon(0 0,50% 43%,100% 0,100% 100%,0 100%);
+}
+
+/* Botón de demostración */
+button{
+  border:1px solid #f5dc8c;
+  border-radius:35px;
+  padding:14px 36px;
+  color:#4c2530;
+  font:normal 17px Georgia,serif;
+  background:linear-gradient(145deg,#fff0b0,#d4ad48 70%,#b98c2b);
+  box-shadow:0 4px 14px #0007,inset 0 1px 2px #fff9;
+  cursor:pointer;
+}
+
+button:active{transform:scale(.98)}
+
+.nota{
+  margin:0;
+  text-align:center;
+  color:#d9b9c3;
+  font:14px/1.6 Georgia,serif;
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="escena">
+  <div class="sobre" id="sobre">
+
+    <div class="cuerpo"></div>
+
+    <div class="solapa-trasera"></div>
+
+    <div class="solapa-cerrada"></div>
+
+    <div class="linea izquierda"></div>
+    <div class="linea derecha"></div>
+
+    <div class="bolsillo"></div>
+
+    <div class="borde-v"></div>
+
+    <div class="purpurina" id="purpurina"></div>
+
+    <div class="sello" aria-label="Sello de corazón">♥</div>
+
+  </div>
+</div>
+
+<button id="boton" type="button">Abrir sobre</button>
+
+<p class="nota">Prueba independiente del sobre, inspirado en las dos fotografías.</p>
+
+<script>
+(() => {
+  const sobre = document.getElementById("sobre");
+  const boton = document.getElementById("boton");
+  const purpurina = document.getElementById("purpurina");
+
+  boton.addEventListener("click", () => {
+    const abierto = sobre.classList.toggle("abierto");
+    boton.textContent = abierto ? "Cerrar sobre" : "Abrir sobre";
+  });
+
+  let semilla = 49271;
+
+  function azar(){
+    semilla = (semilla * 16807) % 2147483647;
+    return (semilla - 1) / 2147483646;
+  }
+
+  const colores = [
+    "#fff0a8",
+    "#d5ae43",
+    "#b88a2c",
+    "#f8d878",
+    "#f6e9cb",
+    "#d6b7c7"
+  ];
+
+  for(let i=0;i<190;i++){
+    const p = document.createElement("span");
+    const brillo = i % 13 === 0;
+
+    p.className = "particula" + (brillo ? " brillo" : "");
+
+    p.style.left = (azar()*100) + "%";
+    p.style.top = (azar()*100) + "%";
+    p.style.setProperty("--tam", (brillo ? 3+azar()*3 : 1.5+azar()*4)+"px");
+    p.style.setProperty("--forma", brillo ? "50%" : (azar()>.5 ? "50%" : "1px"));
+    p.style.setProperty("--color", colores[Math.floor(azar()*colores.length)]);
+    p.style.setProperty("--opacidad", (.35+azar()*.65).toFixed(2));
+    p.style.setProperty("--giro", (azar()*150)+"deg");
+    p.style.setProperty("--tiempo", (1.5+azar()*3)+"s");
+    p.style.setProperty("--retraso", (-azar()*4)+"s");
+
+    purpurina.appendChild(p);
+  }
+})();
+</script>
+
+</body>
+</html>

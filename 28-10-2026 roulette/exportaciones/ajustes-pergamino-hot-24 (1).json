@@ -1,0 +1,667 @@
+{
+  "0": {
+    "numeroVista": {
+      "text": "",
+      "x": 85.09261237250436,
+      "y": 17.19724429924944,
+      "size": 30,
+      "color": "#d7a83e",
+      "outline": false,
+      "outlineColor": "#000000"
+    },
+    "tituloVista": {
+      "x": 50,
+      "y": 42,
+      "size": 34,
+      "color": "#d7a83e",
+      "outline": false,
+      "outlineColor": "#000000"
+    },
+    "fraseVista": {
+      "x": 50,
+      "y": 65,
+      "size": 22,
+      "color": "#ffffff",
+      "outline": false,
+      "outlineColor": "#000000"
+    }
+  },
+  "1": {
+    "numeroVista": {
+      "text": "1",
+      "x": 13.388885921902126,
+      "y": 20.89564250643755,
+      "size": 44,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "Susurrar deseos",
+      "x": 50.71606953938802,
+      "y": 17.153501830930868,
+      "size": 33,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#000000"
+    },
+    "fraseVista": {
+      "text": "Acércate y dime al oído lo que deseas.",
+      "x": 48.876546223958336,
+      "y": 51.26412165418389,
+      "size": 28,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#d7a83e"
+    }
+  },
+  "2": {
+    "numeroVista": {
+      "text": "2",
+      "x": 13.1296263800727,
+      "y": 17.845826447792625,
+      "size": 37,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "Masaje de manos",
+      "x": 60.92590755886502,
+      "y": 27.175456036187047,
+      "size": 34,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#000000"
+    },
+    "fraseVista": {
+      "text": "Regálame un momento de calma y caricias.",
+      "x": 45.228390163845475,
+      "y": 55.50301691390993,
+      "size": 27,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#d7a83e"
+    }
+  },
+  "5": {
+    "numeroVista": {
+      "text": "5",
+      "x": 12.012343936496311,
+      "y": 18.239570692169806,
+      "size": 36,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "Cita a ciegas (Labios)",
+      "x": 58.17902035183376,
+      "y": 29.15978536729156,
+      "size": 32,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#d7a83e"
+    },
+    "fraseVista": {
+      "text": "Con los ojos cerrados, descubre mis labios.",
+      "x": 44.58640628390842,
+      "y": 57.39467309652905,
+      "size": 26,
+      "color": "#ffffff",
+      "outline": false,
+      "outlineColor": "#000000"
+    }
+  },
+  "6": {
+    "numeroVista": {
+      "text": "6",
+      "x": 13.648145463731554,
+      "y": 18.21641300838353,
+      "size": 30,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "El cumplido prohibido",
+      "x": 60.96912807888455,
+      "y": 32.441263090479836,
+      "size": 32,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "fraseVista": {
+      "text": "Dime aquello que siempre has querido confesarme.",
+      "x": 41.746910942925346,
+      "y": 66.69093504980121,
+      "size": 25,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    }
+  },
+  "7": {
+    "numeroVista": {
+      "text": "7",
+      "x": 13.129630618625217,
+      "y": 18.378559208227763,
+      "size": 35,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "Baile cercano",
+      "x": 65.13580322265626,
+      "y": 31.151812719654696,
+      "size": 34,
+      "color": "#d7a83e",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "fraseVista": {
+      "text": "Baila conmigo como si el mundo desapareciera.",
+      "x": 40.52469465467666,
+      "y": 63.17779566206959,
+      "size": 27,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#d7a83e"
+    }
+  },
+  "8": {
+    "numeroVista": {
+      "text": "8",
+      "x": 12.746913697984482,
+      "y": 16.726283918080753,
+      "size": 34,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "Intercambio de masajes",
+      "x": 61.074074639214416,
+      "y": 26.488296303836428,
+      "size": 27,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#d7a83e"
+    },
+    "fraseVista": {
+      "text": "Hoy nos toca cuidarnos el uno al otro.",
+      "x": 42.33333375718858,
+      "y": 58.321234928021916,
+      "size": 26,
+      "color": "#ffffff",
+      "outline": false,
+      "outlineColor": "#000000"
+    }
+  },
+  "9": {
+    "numeroVista": {
+      "text": "9",
+      "x": 13.123457166883682,
+      "y": 18.046568787280666,
+      "size": 34,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "Recorrido con lengua",
+      "x": 62.22839779324002,
+      "y": 29.56129125293777,
+      "size": 34,
+      "color": "#d7a83e",
+      "outline": true,
+      "outlineColor": "#d7a83e"
+    },
+    "fraseVista": {
+      "text": "Recorre mi piel despacio y sin prisas.",
+      "x": 43.96296183268229,
+      "y": 59.672417915607,
+      "size": 22,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    }
+  },
+  "10": {
+    "numeroVista": {
+      "text": "10",
+      "x": 13.67283821105957,
+      "y": 18.023411103494382,
+      "size": 33,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "Inmovilización y besos",
+      "x": 57.52469380696614,
+      "y": 28.38767171438431,
+      "size": 27,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "fraseVista": {
+      "text": "Quédate cerca y déjame sorprenderte.",
+      "x": 45.77777438693577,
+      "y": 54.58417431034584,
+      "size": 22,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    }
+  },
+  "11": {
+    "numeroVista": {
+      "text": "11",
+      "x": 13.376540078057184,
+      "y": 18.278188038483744,
+      "size": 34,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "Ropa interior a una mano",
+      "x": 56.77778032090929,
+      "y": 25.12937288165245,
+      "size": 30,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "fraseVista": {
+      "text": "Despierta mi curiosidad con delicadeza.",
+      "x": 43.70988210042319,
+      "y": 55.27911689063561,
+      "size": 27,
+      "color": "#ffffff",
+      "outline": false,
+      "outlineColor": "#000000"
+    }
+  },
+  "12": {
+    "numeroVista": {
+      "text": "12",
+      "x": 13.753079308403862,
+      "y": 18.934492065789453,
+      "size": 30,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "Masaje lumbar",
+      "x": 55.37036895751953,
+      "y": 20.597083340623108,
+      "size": 31,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "fraseVista": {
+      "text": "Relájate y disfruta de cada caricia.",
+      "x": 43.75308142768012,
+      "y": 52.89330288055503,
+      "size": 25,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#000000"
+    }
+  },
+  "13": {
+    "numeroVista": {
+      "text": "13",
+      "x": 13.49382718404134,
+      "y": 17.984814963850578,
+      "size": 33,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "Exploración con cubitos",
+      "x": 61.283955044216576,
+      "y": 27.607860040218434,
+      "size": 31,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#000000"
+    },
+    "fraseVista": {
+      "text": "Un pequeño escalofrío puede encender una sonrisa.",
+      "x": 41.68518278333875,
+      "y": 55.93546333128159,
+      "size": 23,
+      "color": "#ffffff",
+      "outline": false,
+      "outlineColor": "#ffffff"
+    }
+  },
+  "14": {
+    "numeroVista": {
+      "text": "14",
+      "x": 13.26542748345269,
+      "y": 17.72227638759219,
+      "size": 34,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "Posición de sumisión",
+      "x": 63.753085666232636,
+      "y": 25.121664257058757,
+      "size": 31,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "fraseVista": {
+      "text": "Confía en mí y acordemos juntos cada paso.",
+      "x": 48.5185178120931,
+      "y": 56.80020771933396,
+      "size": 24,
+      "color": "#ffffff",
+      "outline": false,
+      "outlineColor": "#000000"
+    }
+  },
+  "15": {
+    "numeroVista": {
+      "text": "15",
+      "x": 14.296296437581379,
+      "y": 19.575336430567507,
+      "size": 34,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "El juego de las plumas",
+      "x": 59.27777608235677,
+      "y": 31.182689631369737,
+      "size": 29,
+      "color": "#ffffff",
+      "outline": false,
+      "outlineColor": "#000000"
+    },
+    "fraseVista": {
+      "text": "Deja que una caricia suave hable por nosotros.",
+      "x": 45.25926166110569,
+      "y": 59.11650626471544,
+      "size": 25,
+      "color": "#ffffff",
+      "outline": false,
+      "outlineColor": "#000000"
+    }
+  },
+  "16": {
+    "numeroVista": {
+      "text": "16",
+      "x": 13.345672819349502,
+      "y": 16.927005050898657,
+      "size": 33,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "Desnudez parcial",
+      "x": 63.246921963161896,
+      "y": 28.796896827959284,
+      "size": 34,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "fraseVista": {
+      "text": "Descubramos poco a poco hasta dónde queremos llegar.",
+      "x": 42.04938252766927,
+      "y": 55.974038264255256,
+      "size": 22,
+      "color": "#ffffff",
+      "outline": false,
+      "outlineColor": "#000000"
+    }
+  },
+  "17": {
+    "numeroVista": {
+      "text": "17",
+      "x": 14.234571456909178,
+      "y": 18.069726471066943,
+      "size": 32,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "Zona íntima (Manos)",
+      "x": 63.61111111111111,
+      "y": 30.348843361702542,
+      "size": 29,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "fraseVista": {
+      "text": "Explora únicamente aquello que ambos deseemos.",
+      "x": 43.12962426079644,
+      "y": 56.73067104796472,
+      "size": 22,
+      "color": "#ffffff",
+      "outline": false,
+      "outlineColor": "#d7a83e"
+    }
+  },
+  "18": {
+    "numeroVista": {
+      "text": "18",
+      "x": 13.253084818522135,
+      "y": 18.478951584641916,
+      "size": 34,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "Intercambio de posiciones",
+      "x": 61.85802035861545,
+      "y": 27.924390798637884,
+      "size": 32,
+      "color": "#ffffff",
+      "outline": false,
+      "outlineColor": "#ffffff"
+    },
+    "fraseVista": {
+      "text": "Cambiemos los papeles y sorprendámonos juntos.",
+      "x": 41.44443723890517,
+      "y": 57.88113290273189,
+      "size": 22,
+      "color": "#ffffff",
+      "outline": false,
+      "outlineColor": "#000000"
+    }
+  },
+  "19": {
+    "numeroVista": {
+      "text": "19",
+      "x": 13.679013782077362,
+      "y": 16.928901457375403,
+      "size": 33,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "Pareja decide el ritmo",
+      "x": 60.376557244194885,
+      "y": 29.599887392581575,
+      "size": 29,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#000000"
+    },
+    "fraseVista": {
+      "text": "Chupale sus partes a su ritmo.",
+      "x": 42.01852586534289,
+      "y": 59.10106780885792,
+      "size": 26,
+      "color": "#ffffff",
+      "outline": false,
+      "outlineColor": "#ffffff"
+    }
+  },
+  "20": {
+    "numeroVista": {
+      "text": "20",
+      "x": 13.574072519938152,
+      "y": 16.695364593025445,
+      "size": 33,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "Intercambio oral previo",
+      "x": 61.29011366102431,
+      "y": 27.80858117303634,
+      "size": 30,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#000000"
+    },
+    "fraseVista": {
+      "text": "Acércate y damelo todo ",
+      "x": 46.87037150065103,
+      "y": 53.88161853547796,
+      "size": 27,
+      "color": "#ffffff",
+      "outline": false,
+      "outlineColor": "#000000"
+    }
+  },
+  "21": {
+    "numeroVista": {
+      "text": "21",
+      "x": 14.203703138563368,
+      "y": 18.170097640810965,
+      "size": 30,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "Contra la pared",
+      "x": 63.95678202311199,
+      "y": 29.460877669853485,
+      "size": 34,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "fraseVista": {
+      "text": "Date la vuelta y no digas nada",
+      "x": 47.765432993570954,
+      "y": 59.417640980617634,
+      "size": 25,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#000000"
+    }
+  },
+  "22": {
+    "numeroVista": {
+      "text": "22",
+      "x": 13.685185114542644,
+      "y": 18.841840123974194,
+      "size": 32,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "Cuenta regresiva (Lento)",
+      "x": 60.469139946831596,
+      "y": 31.306260898240307,
+      "size": 26,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "fraseVista": {
+      "text": "Cuenta 30 despacio y disfruta de la espera.",
+      "x": 46.48765140109593,
+      "y": 60.14342866261725,
+      "size": 22,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    }
+  },
+  "23": {
+    "numeroVista": {
+      "text": "23",
+      "x": 15.043206744723841,
+      "y": 17.691314649196613,
+      "size": 33,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "Sin manos",
+      "x": 62.98765394422743,
+      "y": 24.094741859156947,
+      "size": 34,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "fraseVista": {
+      "text": "Quitame la ropa sin manos",
+      "x": 43.51851145426433,
+      "y": 52.22927962532056,
+      "size": 26,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    }
+  },
+  "24": {
+    "numeroVista": {
+      "text": "24",
+      "x": 15.11728604634603,
+      "y": 18.37853800155763,
+      "size": 30,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "tituloVista": {
+      "text": "Espejo simultáneo",
+      "x": 62.04938252766927,
+      "y": 29.098010337191344,
+      "size": 34,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    },
+    "fraseVista": {
+      "text": "Ahora el 69",
+      "x": 42.61728074815538,
+      "y": 54.283103214454044,
+      "size": 27,
+      "color": "#ffffff",
+      "outline": true,
+      "outlineColor": "#ffffff"
+    }
+  }
+}

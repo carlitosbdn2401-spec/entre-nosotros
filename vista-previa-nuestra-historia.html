@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestra Historia. — Entre Nosotros</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Qwigley&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 14px;
+  background:
+    radial-gradient(ellipse at center, #281019 0%, #10090d 72%);
+  color: #d9b779;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.aviso {
+  margin: 0 0 24px;
+  color: #cbbeb5;
+  font-size: 13px;
+  text-align: center;
+}
+
+.libro-cubierta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(78vw, 300px);
+  aspect-ratio: .72;
+  padding: 24px 18px;
+  border: 1px solid #d7b56d;
+  border-radius: 7px 15px 15px 7px;
+  background: linear-gradient(
+    90deg,
+    #4c071b 0%,
+    #6d0d2b 8%,
+    #590820 18%,
+    #760f31 58%,
+    #4c071b 100%
+  );
+  box-shadow:
+    inset 5px 0 0 #3b0616,
+    inset 8px 0 0 #9a6b35,
+    inset 0 0 0 5px rgba(224,185,105,.13),
+    inset 0 0 25px rgba(0,0,0,.45),
+    8px 12px 18px rgba(0,0,0,.3);
+}
+
+.libro-cubierta::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgba(220,180,100,.55);
+  border-radius: 3px 8px 8px 3px;
+  pointer-events: none;
+}
+
+.libro-lomo {
+  position: absolute;
+  left: 13px;
+  top: 8px;
+  bottom: 8px;
+  width: 5px;
+  border-left: 1px solid rgba(225,190,117,.6);
+  border-right: 1px solid rgba(20,0,0,.35);
+}
+
+.libro-titulo {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 1px;
+  color: #e2bd69;
+  font-family: "Qwigley", cursive;
+  font-size: clamp(48px, 13vw, 66px);
+  font-weight: 400;
+  line-height: .95;
+  letter-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow:
+    0 1px 0 #fff0bb,
+    0 2px 0 #8e5b1f,
+    0 4px 9px #18010a;
+}
+
+.libro-corazon {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #e2bd69;
+  font-family: Georgia, serif;
+  font-size: 62px;
+  line-height: 1;
+  text-shadow:
+    0 1px 0 #fff0bb,
+    0 3px 0 #8e5b1f,
+    0 5px 12px #18010a;
+}
+
+.libro-pie {
+  position: relative;
+  z-index: 1;
+  margin-top: 10px;
+  color: #d9b779;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: .06em;
+}
+
+.nota {
+  max-width: 310px;
+  margin: 24px 0 0;
+  color: #cbbeb5;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+<p class="aviso">Vista previa de la cubierta del diario</p>
+
+<main class="libro-cubierta">
+  <span class="libro-lomo" aria-hidden="true"></span>
+  <h1 class="libro-titulo">Nuestra Historia.</h1>
+  <div class="libro-corazon" aria-hidden="true">♥</div>
+  <div class="libro-pie">Entre Nosotros</div>
+</main>
+
+<p class="nota">
+  Título en Qwigley Regular, dorado #e2bd69,
+  colocado justo encima del corazón.
+  La tipografía necesita conexión a internet para cargarse.
+</p>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recuperar posición · Nuestra Historia</title>
+<style>
+body{margin:0;padding:25px;background:#10090d;color:#f8e9df;font-family:sans-serif;text-align:center}
+h2{color:#F7D9A5}
+pre{padding:18px;background:#211018;border:1px solid #F7D9A5;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+button{padding:13px 22px;border:1px solid #F7D9A5;border-radius:12px;background:#681b32;color:white;font-size:17px}
+</style>
+</head>
+<body>
+<h2>Posición guardada</h2>
+<p>Foto y marco principal</p>
+<pre id="resultado">Leyendo posición guardada…</pre>
+<button id="copiar">Copiar coordenadas</button>
+<script>
+const clave='nh-editor-foto-marco-v1';
+const valor=localStorage.getItem(clave);
+const salida=document.getElementById('resultado');
+salida.textContent=valor||'No se encontró una posición guardada en este navegador y dirección.';
+document.getElementById('copiar').onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText(valor||'');
+  document.getElementById('copiar').textContent='Copiado';
+ }catch(e){
+  salida.textContent+='\\nNo se pudo copiar automáticamente.';
+ }
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ajustar ruleta HOT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#12090e;color:#f7d9a5;font:14px Arial,sans-serif}
+header{padding:10px;text-align:center;border-bottom:1px solid #681b32}
+header h2{font-size:18px;margin:0 0 5px}
+header p{margin:0;color:#d6c3c9;font-size:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:10px;padding:10px;align-items:start}
+.stage{position:relative;width:100%;aspect-ratio:1/1;background:#21151c;overflow:hidden;border:1px solid #681b32}
+.layer{position:absolute;object-fit:fill;user-select:none;-webkit-user-drag:none}
+#board{inset:0;width:100%;height:100%;object-fit:contain}
+#numeros-hot{position:absolute;left:16.4557%;top:0;width:67.0886%;height:100%;z-index:1;pointer-events:none} 
+#disk{width:62%;left:19%;top:14%;transform:rotate(0deg);transform-origin:center;z-index:2;touch-action:none;cursor:grab}
+#frame{width:82%;left:9%;top:5%;z-index:3;touch-action:none;cursor:grab}
+.panel{display:flex;flex-direction:column;gap:8px;min-width:0}
+.group{border:1px solid #681b32;border-radius:8px;padding:8px;background:#1c1017}
+.group h3{font-size:14px;margin:0 0 7px;color:#f7d9a5}
+.row{display:flex;gap:5px;align-items:center;margin:5px 0}
+button{background:#681b32;color:#fff;border:1px solid #a85a70;border-radius:6px;padding:9px 5px;min-height:38px;font-size:14px;cursor:pointer}
+button:active{background:#963451}
+.row button{flex:1}
+.movegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.movegrid button{font-size:18px;padding:5px}
+.center{text-align:center;font-size:11px;color:#e4c9d2}
+label{display:block;font-size:12px;margin-top:7px}
+input[type=range]{width:100%;accent-color:#d5a34b}
+input[type=number]{width:66px;background:#12090e;color:#fff;border:1px solid #681b32;padding:5px}
+small{color:#d6c3c9}
+#status{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:600px){
+ .layout{grid-template-columns:minmax(0,1fr) minmax(125px,40%);gap:6px;padding:6px}
+ .group{padding:6px}
+ button{min-height:34px;font-size:12px}
+ .movegrid button{font-size:16px}
+ .group h3{font-size:12px}
+ header h2{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header>
+<h2>Ajuste de ruleta HOT</h2>
+<p>El disco gira; el tablero y el marco permanecen fijos.</p>
+</header>
+
+<div class="layout">
+<section>
+ <div class="stage" id="stage">
+  <img id="board" class="layer" src="assets/ruleta-hot-test/tabla-retos.jpg" alt="Tablero HOT">
+  <svg id="numeros-hot" viewBox="0 0 848 1264" preserveAspectRatio="none" aria-label="24 casillas numeradas"></svg>
+  <img id="disk" class="layer" src="assets/ruleta-hot-test/Discohot.png" alt="Disco giratorio">
+  <img id="frame" class="layer" src="assets/ruleta-hot-test/Marcohot.png" alt="Marco fijo">
+ </div>
+ <div class="row">
+  <button id="spin">▶ Girar</button>
+  <button id="stop">■ Parar</button>
+  <button id="reset">Reiniciar</button>
+ </div>
+ <div class="group">
+  <h3>Posición y medidas actuales</h3>
+  <div id="status"></div>
+ </div>
+</section>
+
+<aside class="panel">
+ <div class="group">
+  <h3>Qué elemento mover</h3>
+  <div class="row">
+   <button data-target="disk">Disco</button>
+   <button data-target="frame">Marco</button>
+  </div>
+  <div class="center" id="selected">Elemento seleccionado: disco</div>
+ </div>
+
+ <div class="group">
+  <h3>Mover poco a poco</h3>
+  <label>Pasos por pulsación</label>
+  <div class="row">
+   <button data-step="1">1 px</button>
+   <button data-step="5">5 px</button>
+   <button data-step="10">10 px</button>
+  </div>
+  <div class="movegrid">
+   <span></span><button data-move="0,-1">↑</button><span></span>
+   <button data-move="-1,0">←</button><button disabled>•</button><button data-move="1,0">→</button>
+   <span></span><button data-move="0,1">↓</button><span></span>
+  </div>
+  <p class="center">Las flechas desplazan el elemento seleccionado.</p>
+ </div>
+
+ <div class="group">
+  <h3>Tamaño del elemento</h3>
+  <div class="row">
+   <button id="smaller">− Reducir</button>
+   <button id="larger">+ Aumentar</button>
+  </div>
+  <label>Incremento de tamaño</label>
+  <div class="row">
+   <button data-size="0.2">0,2 %</button>
+   <button data-size="1">1 %</button>
+   <button data-size="3">3 %</button>
+  </div>
+ </div>
+
+ <div class="group">
+  <h3>Giro del disco</h3>
+  <label>Velocidad: <span id="speedLabel">1</span></label>
+  <input id="speed" type="range" min="0.2" max="8" step="0.2" value="1">
+  <div class="row">
+   <button id="turnLeft">↶ 5°</button>
+   <button id="turnRight">↷ 5°</button>
+  </div>
+ </div>
+
+ <div class="group">
+  <h3>Tablero</h3>
+  <button id="boardReset" style="width:100%">Centrar tablero</button>
+  <p class="center">El tablero no se mueve al ajustar el disco.</p>
+ </div>
+</aside>
+</div>
+
+<script>
+(()=>{
+const stage=document.getElementById('stage');
+const svg=document.getElementById('numeros-hot');
+const NS='http://www.w3.org/2000/svg';
+for(let i=1;i<=24;i++){
+ const x=452+((i-1)%6)*8;
+ const y=977-Math.floor((i-1)/6)*8;
+ const g=document.createElementNS(NS,'g');
+ const r=document.createElementNS(NS,'rect');
+ const t=document.createElementNS(NS,'text');
+ r.setAttribute('x',x);r.setAttribute('y',y);
+ r.setAttribute('width',133);r.setAttribute('height',135);
+ r.setAttribute('rx',2);
+ r.setAttribute('fill','#f7d9a5');
+ r.setAttribute('fill-opacity','.13');
+ r.setAttribute('stroke','#f7d9a5');
+ r.setAttribute('stroke-width','2');
+ t.setAttribute('x',x+66.5);t.setAttribute('y',y+67.5);
+ t.setAttribute('fill','#fff2b5');
+ t.setAttribute('font-size','20');
+ t.setAttribute('font-weight','bold');
+ t.setAttribute('text-anchor','middle');
+ t.setAttribute('dominant-baseline','central');
+ t.textContent=i;
+ g.append(r,t);svg.append(g);
+}
+const els={disk:document.getElementById('disk'),frame:document.getElementById('frame')};
+let selected='disk',step=1,sizeStep=1,angle=0,running=false,raf=0,last=0;
+const initial={
+ disk:{x:19,y:14,w:62},
+ frame:{x:9,y:5,w:82}
+};
+const state=JSON.parse(JSON.stringify(initial));
+function render(){
+ for(const name of ['disk','frame']){
+  const e=els[name],s=state[name];
+  e.style.left=s.x+'%';e.style.top=s.y+'%';e.style.width=s.w+'%';
+ }
+ els.disk.style.transform=`rotate(${angle}deg)`;
+ document.getElementById('selected').textContent='Elemento seleccionado: '+(selected==='disk'?'disco':'marco');
+ els.disk.style.pointerEvents=selected==='disk'?'auto':'none';
+ els.frame.style.pointerEvents=selected==='frame'?'auto':'none';
+ document.getElementById('speedLabel').textContent=document.getElementById('speed').value;
+ document.getElementById('status').textContent=
+  `Disco: X ${state.disk.x.toFixed(1)}% · Y ${state.disk.y.toFixed(1)}% · ancho ${state.disk.w.toFixed(1)}% · giro ${angle.toFixed(0)}°\n`+
+  `Marco: X ${state.frame.x.toFixed(1)}% · Y ${state.frame.y.toFixed(1)}% · ancho ${state.frame.w.toFixed(1)}%`;
+}
+function move(dx,dy){
+ const s=state[selected],r=stage.getBoundingClientRect();
+ s.x+=dx*step/r.width*100;
+ s.y+=dy*step/r.height*100;
+ render();
+}
+function resize(dir){
+ const s=state[selected];
+ s.w=Math.max(5,Math.min(150,s.w+dir*sizeStep));
+ render();
+}
+let drag=null;
+for(const name of ['disk','frame']){
+ const el=els[name];
+ el.addEventListener('pointerdown',e=>{
+  if(selected!==name||running)return;
+  e.preventDefault();
+  const r=stage.getBoundingClientRect();
+  drag={name,x:e.clientX,y:e.clientY,w:r.width,h:r.height};
+  el.setPointerCapture(e.pointerId);
+  el.style.cursor='grabbing';
+ });
+ el.addEventListener('pointermove',e=>{
+  if(!drag||drag.name!==name)return;
+  const s=state[name];
+  s.x+=(e.clientX-drag.x)/drag.w*100;
+  s.y+=(e.clientY-drag.y)/drag.h*100;
+  drag.x=e.clientX;drag.y=e.clientY;
+  render();
+  el.style.cursor='grabbing';
+ });
+ const endDrag=()=>{
+  if(drag&&drag.name===name)drag=null;
+  el.style.cursor='grab';
+ };
+ el.addEventListener('pointerup',endDrag);
+ el.addEventListener('pointercancel',endDrag);
+}
+document.querySelectorAll('[data-target]').forEach(b=>b.addEventListener('click',()=>{
+ selected=b.dataset.target;render();
+}));
+document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{
+ step=Number(b.dataset.step);
+ document.querySelectorAll('[data-step]').forEach(x=>x.style.outline=x===b?'2px solid #f7d9a5':'');
+}));
+document.querySelectorAll('[data-size]').forEach(b=>b.addEventListener('click',()=>{
+ sizeStep=Number(b.dataset.size);
+ document.querySelectorAll('[data-size]').forEach(x=>x.style.outline=x===b?'2px solid #f7d9a5':'');
+}));
+document.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click',()=>{
+ const [x,y]=b.dataset.move.split(',').map(Number);move(x,y);
+}));
+document.getElementById('smaller').addEventListener('click',()=>resize(-1));
+document.getElementById('larger').addEventListener('click',()=>resize(1));
+document.getElementById('turnLeft').addEventListener('click',()=>{angle-=5;render()});
+document.getElementById('turnRight').addEventListener('click',()=>{angle+=5;render()});
+document.getElementById('speed').addEventListener('input',render);
+function animate(t){
+ if(!running)return;
+ if(last)angle+=(t-last)*Number(document.getElementById('speed').value)*0.12;
+ last=t;els.disk.style.transform=`rotate(${angle}deg)`;
+ document.getElementById('status').textContent=
+  `Disco: X ${state.disk.x.toFixed(1)}% · Y ${state.disk.y.toFixed(1)}% · ancho ${state.disk.w.toFixed(1)}% · giro ${angle.toFixed(0)}°\n`+
+  `Marco: X ${state.frame.x.toFixed(1)}% · Y ${state.frame.y.toFixed(1)}% · ancho ${state.frame.w.toFixed(1)}%`;
+ raf=requestAnimationFrame(animate);
+}
+document.getElementById('spin').addEventListener('click',()=>{
+ if(running)return;running=true;last=0;raf=requestAnimationFrame(animate);
+});
+document.getElementById('stop').addEventListener('click',()=>{
+ running=false;cancelAnimationFrame(raf);last=0;
+});
+document.getElementById('reset').addEventListener('click',()=>{
+ running=false;cancelAnimationFrame(raf);last=0;
+ Object.assign(state,JSON.parse(JSON.stringify(initial)));angle=0;render();
+});
+document.getElementById('boardReset').addEventListener('click',()=>{
+ document.getElementById('board').style.transform='none';render();
+});
+render();
+})();
+</script>
+</body>
+</html>

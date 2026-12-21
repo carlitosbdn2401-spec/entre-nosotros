@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vale por muchos besos</title>
+<style>
+@font-face{font-family:GreatVibes;src:url('/assets/fuentes/GreatVibes-Regular.ttf') format('truetype')}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:12px;background:#171218}
+.tarjeta{position:relative;width:min(94vw,420px);aspect-ratio:704/1024;overflow:hidden;border:3px solid #d4af37;border-radius:13px;background:#000}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.decoracion{position:absolute;top:5px;left:5px;right:5px;text-align:center;z-index:2;pointer-events:none}
+h1{margin:0;color:#000;font-family:GreatVibes,cursive;font-weight:400;font-size:clamp(30px,8vw,43px);line-height:1.1;text-shadow:none}
+.corazones{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:2px}
+.corazon{width:23px;height:23px}
+.corazon.central{width:32px;height:32px}
+.corazon svg{display:block;width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){video{animation:none}}
+</style>
+</head>
+<body>
+<main class="tarjeta">
+<video src="/assets/vale-besos.mp4" autoplay muted loop playsinline controls></video>
+<div class="decoracion">
+<h1>Vale por muchos besos</h1>
+<div class="corazones" aria-label="Tres corazones rojos">
+<span class="corazon"><svg viewBox="0 0 40 40"><path d="M20 34C16 28 4 21 5 13 6 4 16 4 20 12 25 3 35 5 35 13 35 21 25 29 20 34Z" fill="#d60026" stroke="#ff4058" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+<span class="corazon central"><svg viewBox="0 0 40 40"><path d="M20 34C15 27 3 20 4 12 5 3 16 3 20 12 25 3 36 5 36 13 36 21 25 29 20 34Z" fill="#d60026" stroke="#ff4058" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+<span class="corazon"><svg viewBox="0 0 40 40"><path d="M20 34C16 28 4 21 5 13 6 4 16 4 20 12 25 3 35 5 35 13 35 21 25 29 20 34Z" fill="#d60026" stroke="#ff4058" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+</div>
+</div>
+</main>
+</body>
+</html>

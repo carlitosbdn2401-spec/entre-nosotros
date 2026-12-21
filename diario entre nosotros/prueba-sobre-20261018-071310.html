@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vale de besos</title>
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;min-height:100vh;padding:28px 18px;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:32px;
+  background:radial-gradient(ellipse at 50% 35%,#38212e,#160f18 75%);
+  font-family:system-ui,sans-serif;color:#fff;
+}
+
+h1{
+  margin:0;text-align:center;font-size:22px;
+  font-weight:500;letter-spacing:1px;color:#f8dca0;
+}
+
+.stage{width:min(100%,520px);perspective:1000px}
+
+.envelope{
+  position:relative;width:100%;aspect-ratio:1.65;
+  overflow:visible;
+  background:linear-gradient(145deg,#f5bdce 0%,#e88fab 58%,#c96583 100%);
+  border:2px solid #d4af37;
+  box-shadow:0 25px 55px #0009,inset 0 0 22px #fff2;
+  isolation:isolate;
+}
+
+/* CUERPO ROSA: NO CAMBIA AL ABRIR */
+.body-shine{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 25%,#fff2 48%,transparent 70%);
+}
+
+/* INTERIOR BURDEOS: TRIANGULO ENTRE LAS DOS ESQUINAS
+   SUPERIORES Y EL PUNTO CENTRAL DEL LACRADO */
+.inside{
+  position:absolute;inset:0;z-index:1;
+  opacity:0;pointer-events:none;
+  clip-path:polygon(0 0,100% 0,50% 43%);
+  background:linear-gradient(145deg,#a54a69 0%,#84314f 52%,#54172f 100%);
+  transition:opacity .25s ease;
+}
+
+/* LAS DOS DIAGONALES DORADAS DEL INTERIOR */
+.fold{
+  position:absolute;top:0;width:57.7%;height:2px;
+  background:linear-gradient(90deg,#9a7024,#fff0b0 45%,#d4af37 80%,#fff0b0);
+  box-shadow:0 1px 2px #3c1524;
+}
+.fold.left{
+  left:0;transform-origin:left center;transform:rotate(27.5deg);
+}
+.fold.right{
+  right:0;transform-origin:right center;transform:rotate(-27.5deg);
+}
+
+/* SOLAPA EXTERIOR ROSA, CON BORDE DORADO */
+.flap{
+  position:absolute;left:0;top:0;width:100%;height:43%;
+  z-index:3;
+  transform-origin:50% 0;
+  transform:translateY(0);
+  transition:transform .85s cubic-bezier(.2,.7,.2,1);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  background:linear-gradient(155deg,#f9d0dc 0%,#ed9bb4 58%,#d87596 100%);
+  filter:drop-shadow(0 3px 2px #53223866);
+}
+
+
+/* CARA INTERIOR BURDEOS DE LA SOLAPA */
+.flap::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  background:linear-gradient(155deg,#84314f 0%,#641d39 58%,#421126 100%);
+  transform:rotateX(180deg);
+  backface-visibility:hidden;
+  pointer-events:none;
+}
+
+/* El contorno dorado acompaña los dos pliegues de la solapa */
+.flap-edge{
+  position:absolute;top:0;width:57.7%;height:2px;
+  background:linear-gradient(90deg,#a87926,#fff0b0,#d4af37);
+}
+.flap-edge.left{
+  left:0;transform-origin:left center;transform:rotate(27.5deg);
+}
+.flap-edge.right{
+  right:0;transform-origin:right center;transform:rotate(-27.5deg);
+}
+
+/* LACRADO DORADO */
+.seal{
+  position:absolute;z-index:5;
+  top:43%;left:50%;transform:translate(-50%,-50%);
+  width:clamp(42px,11vw,58px);aspect-ratio:1;border-radius:50%;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 32% 25%,#fff1bb 0%,#e6c66c 32%,#b58a32 68%,#77521b 100%);
+  border:2px solid #f5e3a2;
+  box-shadow:0 3px 9px #0008,inset 0 0 0 2px #9c762e;
+  color:#fff4cb;font-size:clamp(23px,6vw,32px);
+  text-shadow:0 1px 2px #75501c;
+  transition:opacity .25s ease;
+}
+
+.envelope.open .inside{opacity:1}
+.envelope.open .flap{transform:rotateX(180deg);transform-origin:50% 0;}
+.envelope.open .seal{
+  opacity:1;
+  pointer-events:none;
+  clip-path:polygon(6% 27%,0% 38%,0% 70%,15% 90%,30% 98%,50% 100%,70% 98%,85% 90%,100% 70%,100% 38%,94% 27%,50% 50%);
+}
+
+
+button{
+  border:1px solid #f3d995;border-radius:30px;
+  padding:13px 28px;background:linear-gradient(135deg,#f5d99a,#c79a40);
+  color:#422535;font-size:16px;font-weight:650;
+  box-shadow:0 5px 18px #0005;cursor:pointer;
+}
+button:active{transform:scale(.97)}
+
+.note{margin:0;color:#d9b8c5;font-size:13px;text-align:center}
+
+/* TARJETA DEL VALE: se añade sin alterar el sobre original */
+.stage{position:relative}
+.vale-card{
+  position:absolute;z-index:2;
+  left:50%;top:30%;
+  width:86%;height:72%;
+  transform:translate(-50%,0);
+  opacity:0;pointer-events:none;
+  overflow:hidden;border:2px solid #d4af37;
+  border-radius:9px;
+  background:linear-gradient(145deg,#6b1839,#300d20);
+  box-shadow:0 8px 25px #0009, inset 0 0 12px #f8dca033;
+  display:flex;flex-direction:column;
+  transition:transform .95s cubic-bezier(.2,.7,.2,1),opacity .35s ease;
+}
+.vale-card video{
+  display:block;width:100%;height:72%;
+  min-height:0;object-fit:cover;
+  background:#250b19;
+}
+.vale-copy{
+  flex:1;min-height:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:5px 8px;text-align:center;
+  color:#ffe8b0;
+  background:linear-gradient(110deg,#54142e,#812746,#421126);
+}
+.vale-title{
+  margin:0;font-family:Georgia,serif;
+  font-size:clamp(15px,4vw,22px);
+  font-weight:600;letter-spacing:.5px;
+  text-shadow:0 1px 5px #0008;
+}
+.vale-hearts{
+  margin-top:3px;color:#f4c85d;
+  font-size:clamp(14px,3.5vw,19px);
+  animation:latidoVale 1.2s ease-in-out infinite;
+}
+@keyframes latidoVale{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.13)}
+}
+/* La tarjeta sube desde dentro; el lacrado original conserva su capa */
+.envelope.open .vale-card{
+  opacity:1;pointer-events:auto;
+  transform:translate(-50%,-15%);
+  transition-delay:.15s;
+}
+@media(prefers-reduced-motion:reduce){
+  .vale-hearts{animation:none}
+  .vale-card{transition-duration:.01ms}
+}
+
+
+/* PURPURINA DORADA ANIMADA ALREDEDOR DEL SOBRE */
+.stage::before{
+  content:"";
+  position:absolute;
+  z-index:4;
+  pointer-events:none;
+  inset:-24px;
+  background:
+    radial-gradient(circle at 8% 18%,#fff0ae 0 1px,transparent 2px),
+    radial-gradient(circle at 17% 82%,#d4af37 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 28% 5%,#fff0ae 0 1px,transparent 2px),
+    radial-gradient(circle at 43% 96%,#f5d777 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 61% 3%,#fff0ae 0 1px,transparent 2px),
+    radial-gradient(circle at 76% 92%,#d4af37 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 91% 20%,#fff0ae 0 1px,transparent 2px),
+    radial-gradient(circle at 97% 70%,#f5d777 0 1px,transparent 2px),
+    radial-gradient(circle at 3% 54%,#f5d777 0 1px,transparent 2px),
+    radial-gradient(circle at 84% 47%,#fff0ae 0 1px,transparent 2px);
+  background-size:100% 100%;
+  opacity:.35;
+  animation:brilloDorado 2.4s ease-in-out infinite alternate;
+  mask-image:radial-gradient(ellipse at center,transparent 48%,#000 66%,transparent 83%);
+}
+@keyframes brilloDorado{
+  0%{opacity:.2;filter:brightness(.8)}
+  100%{opacity:1;filter:brightness(1.7)}
+}
+@media(prefers-reduced-motion:reduce){
+  .stage::before{animation:none;opacity:.6}
+}
+
+
+/* CORRECCIÓN DE RECORRIDO DE LA TARJETA */
+.vale-card{
+  top:8% !important;
+  height:86% !important;
+  transform:translate(-50%,0) !important;
+  z-index:2;
+}
+.envelope.open .vale-card{
+  transform:translate(-50%,-55%) !important;
+  opacity:1;
+}
+
+/* DESACTIVAR LOS PUNTOS CSS ANTERIORES */
+.stage::before{content:none!important}
+
+/* PURPURINA METÁLICA: COBERTURA COMPLETA */
+.glitter-canvas{
+  position:absolute;
+  inset:-30px;
+  width:calc(100% + 60px);
+  height:calc(100% + 60px);
+  z-index:4;
+  pointer-events:none;
+  /* Sin hueco transparente en el centro. */
+  -webkit-mask-image:none;
+  mask-image:none;
+}
+
+
+/* AJUSTE COORDINADO DE CAPAS: TARJETA ENCAJADA */
+.envelope .vale-card{
+  top:8% !important;
+  height:86% !important;
+  transform:translate(-50%,0) !important;
+  z-index:2 !important;
+}
+.envelope:not(.open) .vale-card{
+  opacity:0;
+  pointer-events:none;
+}
+.envelope.open .vale-card{
+  opacity:1;
+  pointer-events:auto;
+  transform:translate(-50%,-42%) !important;
+  z-index:2 !important;
+}
+
+/* La solapa gira detrás de la tarjeta al abrirse. */
+.envelope .flap{z-index:3}
+.envelope.open .flap{z-index:1}
+
+/* Frente rosa que tapa la parte inferior de la tarjeta.
+   Su borde superior forma la V del bolsillo del sobre. */
+.pocket-front{
+  position:absolute;
+  inset:0;
+  z-index:4;
+  pointer-events:none;
+  opacity:0;
+  clip-path:polygon(0 0,50% 43%,100% 0,100% 100%,0 100%);
+  background:linear-gradient(
+    145deg,#f5bdce 0%,#e88fab 58%,#c96583 100%
+  );
+  filter:drop-shadow(0 -1px 1px #d4af37);
+  transition:opacity .25s ease;
+}
+.envelope.open .pocket-front{opacity:1}
+
+/* El lacrado original conserva su capa superior. */
+.envelope .seal{z-index:5}
+
+
+/* CORRECCION_FINAL_SOBRE_ENTRE_NOSOTROS */
+.envelope .vale-card{top:8% !important;height:86% !important;transform:translate(-50%,0) !important;z-index:2 !important;}
+.envelope:not(.open) .vale-card{opacity:0;pointer-events:none;}
+.envelope.open .vale-card{opacity:1;pointer-events:auto;transform:translate(-50%,-42%) !important;transition-delay:.15s;}
+.envelope .flap{z-index:3;transform-style:preserve-3d;}
+.envelope.open .flap{z-index:1;}
+.envelope .pocket-front{z-index:4;pointer-events:none;}
+.envelope .seal{z-index:5;}
+
+/* AJUSTE_VISUAL_REAL_SOBRE */
+.envelope{border:2px solid #e4c15b;box-shadow:0 25px 55px #0009,inset 0 0 22px #fff3,inset 0 0 0 1px #fff5;border-radius:3px;}
+.envelope .flap{height:43%;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.2,.7,.2,1);}
+.envelope.open .flap{transform:rotateX(180deg);}
+.envelope .flap-edge,.envelope .fold{height:2px;background:linear-gradient(90deg,#8c611b,#fff4bd 25%,#d4af37 55%,#fff4bd 78%,#9a7024);}
+.envelope .vale-card{top:8% !important;height:86% !important;border:2px solid #edcc70;box-shadow:0 12px 32px #000b,0 0 14px #e5bd5933,inset 0 0 12px #f8dca044;}
+.envelope.open .vale-card{transform:translate(-50%,-58%) !important;opacity:1;pointer-events:auto;}
+.envelope .pocket-front{background:linear-gradient(145deg,#f8c6d6 0%,#e88fab 52%,#c96583 100%);border-top:1px solid #e7c15d;}
+.envelope .seal{box-shadow:0 3px 9px #0008,inset 0 0 0 2px #9c762e,0 0 12px #f5d77744;}
+.envelope .vale-copy{background:linear-gradient(110deg,#54142e,#812746,#421126);}
+
+/* CORRECCION_DIAGONALES_DORADAS_V2 */
+.envelope .flap-edge {
+  position: absolute;
+  top: 0;
+  width: 56.5%;
+  height: 3px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #9a7024 0%,
+    #fff4bd 22%,
+    #d4af37 52%,
+    #fff0ae 78%,
+    #9a7024 100%
+  );
+  box-shadow: 0 0 2px #fff0ae, 0 1px 3px #6b3e16;
+}
+.envelope .flap-edge.left {
+  left: 0;
+  right: auto;
+  transform-origin: 0 50%;
+  transform: rotate(27.5deg);
+}
+.envelope .flap-edge.right {
+  right: 0;
+  left: auto;
+  transform-origin: 100% 50%;
+  transform: rotate(-27.5deg);
+}
+
+
+/* CORRECCION_DIAGONALES_FUERA_DEL_RECORTE */
+.envelope .flap-edge {
+  position: absolute !important;
+  top: 0 !important;
+  width: 57.7% !important;
+  height: 3px !important;
+  z-index: 4 !important;
+  pointer-events: none !important;
+  background: linear-gradient(
+    90deg, #9a7024, #fff4bd 25%,
+    #d4af37 55%, #fff0ae 78%, #9a7024
+  ) !important;
+  box-shadow: 0 0 3px #fff0ae, 0 1px 3px #6b3e16;
+}
+.envelope .flap-edge.left {
+  left: 0 !important;
+  right: auto !important;
+  transform-origin: left center !important;
+  transform: rotate(27.5deg) !important;
+}
+.envelope .flap-edge.right {
+  right: 0 !important;
+  left: auto !important;
+  transform-origin: right center !important;
+  transform: rotate(-27.5deg) !important;
+}
+.envelope.open .flap-edge {
+  opacity: 0;
+}
+
+
+/* SOBRE_LUJO_BOLSILLO_REALISTA_V1 */
+
+/* El bolsillo delantero también se ve con el sobre cerrado.
+   La solapa superior queda por delante y conserva su movimiento. */
+.envelope .pocket-front {
+  opacity: 1 !important;
+  z-index: 2 !important;
+  background: linear-gradient(
+    145deg,
+    #f8cbd8 0%,
+    #efabc0 32%,
+    #e88fab 65%,
+    #ce718f 100%
+  ) !important;
+  filter: drop-shadow(0 -1px 1px #d4af37)
+          drop-shadow(0 2px 2px #8c4560) !important;
+  transition: opacity .25s ease !important;
+}
+
+/* Al abrir, el bolsillo pasa al frente para sujetar visualmente la tarjeta. */
+.envelope.open .pocket-front {
+  opacity: 1 !important;
+  z-index: 4 !important;
+}
+
+/* La solapa conserva la prioridad cuando está cerrado. */
+.envelope:not(.open) .flap {
+  z-index: 3 !important;
+}
+
+/* El lacrado sigue siendo el elemento superior. */
+.envelope .seal {
+  z-index: 5 !important;
+}
+
+
+/* SOBRE_LUJO_BOLSILLO_REALISTA_V2 */
+
+/* Papel exterior satinado con profundidad */
+.envelope {
+  border: 2px solid #d9b64e !important;
+  border-radius: 3px !important;
+  background:
+    linear-gradient(118deg, #fbd8e2 0%, transparent 34%),
+    linear-gradient(145deg, #f5bdce 0%, #e88fab 55%, #c96583 100%) !important;
+  box-shadow:
+    0 25px 55px #0009,
+    inset 0 0 22px #fff3,
+    inset 0 0 0 1px #fff5,
+    inset 0 -8px 18px #8d34501c !important;
+}
+
+/* Solapa triangular: volumen sin desplazar su bisagra */
+.envelope .flap {
+  height: 43% !important;
+  transform-origin: 50% 0 !important;
+  transform-style: preserve-3d !important;
+  background:
+    linear-gradient(115deg, #fff3 0%, transparent 36%, #8d345018 100%),
+    linear-gradient(155deg, #f9d0dc 0%, #ed9bb4 58%, #d87596 100%) !important;
+  filter: drop-shadow(0 3px 3px #53223855) !important;
+}
+.envelope.open .flap {
+  transform: rotateX(180deg) !important;
+}
+
+/* Bolsillo delantero: borde en V y papel con relieve */
+.envelope .pocket-front {
+  clip-path: polygon(0 0, 50% 43%, 100% 0, 100% 100%, 0 100%) !important;
+  background:
+    linear-gradient(160deg, #ffffff24 0%, transparent 35%, #8b345018 100%),
+    linear-gradient(145deg, #f8cbd8 0%, #efabc0 32%, #e88fab 65%, #ce718f 100%) !important;
+  border-top: 1px solid #e7c15d !important;
+  filter:
+    drop-shadow(0 -1px 1px #d4af37)
+    drop-shadow(0 2px 2px #8c456044) !important;
+  opacity: 1 !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+.envelope.open .pocket-front {
+  opacity: 1 !important;
+  z-index: 4 !important;
+}
+
+/* Orden de las piezas: solapa, bolsillo y lacrado */
+.envelope:not(.open) .flap { z-index: 3 !important; }
+.envelope.open .flap { z-index: 1 !important; }
+.envelope .seal {
+  z-index: 5 !important;
+  border-color: #f5e3a2 !important;
+  box-shadow:
+    0 3px 9px #0008,
+    inset 0 0 0 2px #9c762e,
+    0 0 12px #f5d77744 !important;
+}
+
+
+/* SOBRE_LUJO_CORRECCION_DEFINITIVA_V3 */
+
+/* Exterior: papel satinado con volumen y bordes definidos */
+.envelope {
+  position: relative !important;
+  overflow: visible !important;
+  background:
+    linear-gradient(112deg, transparent 25%, #fff5 39%, transparent 53%),
+    linear-gradient(160deg, #fbd9e4 0%, #f2b4c9 24%, #e88fab 57%, #bd5c7c 100%) !important;
+  border: 2px solid #d4af37 !important;
+  box-shadow:
+    0 25px 45px #0009,
+    inset 0 2px 5px #fff9,
+    inset 0 -8px 15px #8b34502b,
+    inset 0 0 0 1px #fff7 !important;
+}
+
+/* Brillo sedoso sobre el papel */
+.envelope .body-shine {
+  z-index: 0 !important;
+  opacity: 1 !important;
+  background:
+    linear-gradient(115deg, transparent 12%, #fff4 30%, transparent 43%),
+    linear-gradient(165deg, transparent 55%, #7e28401c 100%) !important;
+}
+
+/* Bolsillo frontal con pliegues en V claramente visibles */
+.envelope .pocket-front {
+  position: absolute !important;
+  inset: 0 !important;
+  clip-path: polygon(0 0, 50% 43%, 100% 0, 100% 100%, 0 100%) !important;
+  background:
+    linear-gradient(155deg, transparent 48%, #fff2 49%, transparent 51%),
+    linear-gradient(25deg, #c96583 0%, #e88fab 37%, #f8cbd8 100%) !important;
+  border: 0 !important;
+  border-top: 1px solid #e7c15d !important;
+  filter:
+    drop-shadow(0 -1px 1px #d4af37)
+    drop-shadow(0 3px 3px #7d2c4655) !important;
+  opacity: 1 !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+.envelope.open .pocket-front {
+  opacity: 1 !important;
+  z-index: 4 !important;
+}
+
+/* Solapa superior con relieve, sin mover la bisagra */
+.envelope .flap {
+  height: 43% !important;
+  transform-origin: 50% 0 !important;
+  transform-style: preserve-3d !important;
+  background:
+    linear-gradient(120deg, #fff5 0%, transparent 28%, #8c345020 100%),
+    linear-gradient(155deg, #f9d0dc 0%, #ed9bb4 58%, #d87596 100%) !important;
+  filter: drop-shadow(0 3px 3px #53223866) !important;
+  z-index: 3 !important;
+}
+.envelope.open .flap {
+  transform: rotateX(180deg) !important;
+  z-index: 1 !important;
+}
+
+/* Mantener las diagonales doradas originales y el lacrado */
+.envelope .flap-edge {
+  background: linear-gradient(90deg, #9a7024, #fff4bd 25%, #d4af37 55%, #fff0ae 78%, #9a7024) !important;
+}
+.envelope .seal {
+  z-index: 5 !important;
+  background: radial-gradient(circle at 30% 24%, #fff5c8 0%, #e6c66c 30%, #b58a32 68%, #77521b 100%) !important;
+  border: 2px solid #f5e3a2 !important;
+  box-shadow: 0 3px 9px #0008, inset 0 0 0 2px #9c762e, 0 0 12px #f5d77755 !important;
+}
+
+
+/* CONTORNO_DORADO_UNIFICADO_V5 */
+
+/* Contorno exterior con acabado dorado metálico */
+.envelope {
+  border: 3px solid #d4af37 !important;
+  border-image: linear-gradient(
+    135deg,
+    #987020 0%,
+    #e0bd58 18%,
+    #fff1b0 35%,
+    #c69a32 52%,
+    #fff0a8 72%,
+    #987020 100%
+  ) 1 !important;
+}
+
+/* Las dos líneas de la solapa usan el mismo dorado y grosor */
+.envelope .flap-edge {
+  height: 3px !important;
+  background: linear-gradient(
+    135deg,
+    #987020 0%,
+    #e0bd58 18%,
+    #fff1b0 35%,
+    #c69a32 52%,
+    #fff0a8 72%,
+    #987020 100%
+  ) !important;
+  box-shadow:
+    0 0 2px #fff0ae88,
+    0 1px 2px #512b1844 !important;
+}
+
+/* Mantener las diagonales correctamente alineadas */
+.envelope .flap-edge.left {
+  left: 0 !important;
+  right: auto !important;
+  transform-origin: left center !important;
+  transform: rotate(27.5deg) !important;
+}
+.envelope .flap-edge.right {
+  right: 0 !important;
+  left: auto !important;
+  transform-origin: right center !important;
+  transform: rotate(-27.5deg) !important;
+}
+\n</style>
+</head>
+<body>
+
+<h1>Un vale de besos</h1>
+
+<div class="stage">
+  <canvas class="glitter-canvas" aria-hidden="true"></canvas>
+  <div class="envelope" id="sobre">
+    <div class="body-shine"></div>
+
+    <div class="inside" aria-hidden="true">
+      <div class="fold left"></div>
+      <div class="fold right"></div>
+    </div>
+
+    
+    <div class="vale-card" aria-label="Vale de besos">
+      <video
+        src="https://cdn.pixabay.com/video/2021/07/30/83281-584710664_large.mp4"
+        autoplay muted loop playsinline preload="metadata"
+        aria-label="Pareja compartiendo un beso romántico">
+      </video>
+      <div class="vale-copy">
+        <p class="vale-title">Vale por muchos besos</p>
+        <div class="vale-hearts" aria-hidden="true">♥ ♥ ♥</div>
+      </div>
+    </div>
+
+    <div class="flap" aria-hidden="true"></div>
+
+    <div class="flap-edge left" aria-hidden="true"></div>
+    <div class="flap-edge right" aria-hidden="true"></div>
+
+    <div class="pocket-front" aria-hidden="true"></div>
+
+    <div class="seal" aria-hidden="true">♥</div>
+  </div>
+</div>
+
+<button id="boton" type="button">Abrir sobre</button>
+<p class="note">Abre el sobre para descubrir tu vale de besos.</p>
+
+<script>
+const sobre = document.getElementById('sobre');
+const boton = document.getElementById('boton');
+
+boton.addEventListener('click', () => {
+  const abierto = sobre.classList.toggle('open');
+  boton.textContent = abierto ? 'Cerrar sobre' : 'Abrir sobre';
+});
+</script>
+
+
+<script>
+/* PURPURINA METÁLICA: destellos rápidos y explosión radial */
+(() => {
+  const canvas = document.querySelector('.glitter-canvas');
+  const sobre = document.getElementById('sobre');
+  const boton = document.getElementById('boton');
+  if (!canvas || !sobre || !boton) return;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let w = 0, h = 0, dpr = 1, raf = 0;
+  let particles = [];
+  let burst = [];
+  let start = performance.now();
+  let lastBurst = 0;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rand = (a,b) => a + Math.random() * (b-a);
+  const gold = ['#fffef2','#fff7d0','#fff0a0','#ffe06a','#e8bd49','#c99624'];
+  const white = ['#ffffff','#fffdf4','#f8f5e9'];
+
+  function resize() {
+    const r = canvas.getBoundingClientRect();
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = r.width;
+    h = r.height;
+    canvas.width = Math.round(w*dpr);
+    canvas.height = Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+
+    const count = Math.min(420, Math.max(180, Math.round(w*h/480)));
+    particles = [];
+    for (let i=0; i<count; i++) {
+      particles.push({
+        x:rand(0,w), y:rand(0,h),
+        size:rand(.45,1.8),
+        phase:rand(0,Math.PI*2),
+        speed:rand(2.8,8.5),
+        drift:rand(-.22,.22),
+        shape:Math.random(),
+        rot:rand(0,Math.PI*2),
+        gold:Math.random()<.68 ? gold[Math.floor(Math.random()*gold.length)] : white[Math.floor(Math.random()*white.length)]
+      });
+    }
+  }
+
+  function sparkle(p,t,alpha=1) {
+    const wave = Math.sin(t*p.speed+p.phase);
+    const flash = Math.pow(Math.max(0,wave),5);
+    const flicker = .12 + flash*.88;
+    const pulse = .75 + flash*1.25;
+    ctx.save();
+    ctx.globalAlpha = flicker*alpha;
+    ctx.fillStyle = p.gold;
+    ctx.shadowColor = p.gold;
+    ctx.shadowBlur = flash > .48 ? p.size*7 : p.size*1.5;
+
+    if (p.shape < .68) {
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot + Math.sin(t*3+p.phase)*.12);
+      ctx.beginPath();
+      ctx.moveTo(-p.size*1.15,-p.size*.22);
+      ctx.lineTo(-p.size*.18,-p.size*.68);
+      ctx.lineTo(p.size*.32,-p.size*.12);
+      ctx.lineTo(p.size*1.05,p.size*.3);
+      ctx.lineTo(p.size*.05,p.size*.72);
+      ctx.lineTo(-p.size*.5,p.size*.18);
+      ctx.closePath();
+      ctx.fill();
+    } else {
+      const z = p.size*pulse;
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot);
+      ctx.beginPath();
+      ctx.moveTo(-z*.45,0);
+      ctx.lineTo(0,-z*3.2);
+      ctx.lineTo(z*.45,0);
+      ctx.lineTo(0,z*3.2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-z*2.3,0);
+      ctx.lineTo(0,-z*.42);
+      ctx.lineTo(z*2.3,0);
+      ctx.lineTo(0,z*.42);
+      ctx.closePath();
+      ctx.fill();
+      if (flash > .45) {
+        ctx.globalAlpha = Math.min(1,flash*alpha);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(0,0,Math.max(.45,z*.42),0,Math.PI*2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function explode() {
+    if (reduceMotion) return;
+
+    const now = performance.now();
+    if (now - lastBurst < 350) return;
+    lastBurst = now;
+
+    const cr = canvas.getBoundingClientRect();
+    const er = sobre.getBoundingClientRect();
+
+    /* EXPLOSION_DORADA_SOLAPA_V2
+       Nacimiento junto a la solapa, lejos del lacrado. */
+    const cx = er.left + er.width / 2 - cr.left;
+    const cy = er.top + er.height * 0.23 - cr.top;
+    const count = 270;
+
+    for (let i = 0; i < count; i++) {
+      const angle = rand(-Math.PI * 0.94, -Math.PI * 0.06);
+      const speed = rand(100, 390);
+
+      burst.push({
+        x: cx + rand(-er.width * 0.23, er.width * 0.23),
+        y: cy + rand(-er.height * 0.035, er.height * 0.055),
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - rand(20, 75),
+        size: rand(0.9, 3.3),
+        rot: rand(0, Math.PI * 2),
+        spin: rand(-11, 11),
+        shape: Math.random(),
+        color: Math.random() < 0.76
+          ? gold[Math.floor(Math.random() * gold.length)]
+          : white[Math.floor(Math.random() * white.length)],
+        life: rand(0.9, 1.65),
+        age: 0
+      });
+    }
+  }
+
+  function draw(now) {
+    ctx.clearRect(0,0,w,h);
+    const t = (now-start)/1000;
+    const dt = Math.min(.035,Math.max(0,(now-(draw.last||now))/1000));
+    draw.last = now;
+
+    for (const p of particles) {
+      sparkle(p,t);
+      p.x += p.drift;
+      p.y += Math.sin(t*2.4+p.phase)*.12;
+      if (p.x < 0) p.x=w;
+      if (p.x > w) p.x=0;
+      if (p.y < 0) p.y=h;
+      if (p.y > h) p.y=0;
+    }
+
+    for (let i=burst.length-1; i>=0; i--) {
+      const p = burst[i];
+      p.age += dt;
+      if (p.age >= p.life) {
+        burst.splice(i,1);
+        continue;
+      }
+      const fade = Math.pow(1-p.age/p.life,1.45);
+      p.x += p.vx*dt;
+      p.y += p.vy*dt;
+      p.vx *= Math.pow(.25,dt);
+      p.vy = p.vy*Math.pow(.25,dt) + 85*dt;
+      p.rot += p.spin*dt;
+
+      ctx.save();
+      ctx.globalAlpha = fade;
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = p.size*5*fade;
+      if (p.shape < .65) {
+        ctx.beginPath();
+        ctx.moveTo(-p.size,-p.size*.3);
+        ctx.lineTo(p.size*.35,-p.size*.8);
+        ctx.lineTo(p.size,p.size*.2);
+        ctx.lineTo(-p.size*.25,p.size*.65);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        const z = p.size*(.5+fade);
+        ctx.beginPath();
+        ctx.moveTo(-z*.4,0);
+        ctx.lineTo(0,-z*3);
+        ctx.lineTo(z*.4,0);
+        ctx.lineTo(0,z*3);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+    if (!reduceMotion) raf = requestAnimationFrame(draw);
+  }
+
+  boton.addEventListener('click', () => {
+    if (sobre.classList.contains('open')) explode();
+  });
+
+  resize();
+  window.addEventListener('resize',resize);
+  draw(start);
+})();
+
+</script>
+
+</body>
+</html>
+
+/* SOBRE_LUJO_ACABADO_METALICO_V6 */
+.envelope{
+  border:3px solid transparent !important;
+  border-image:linear-gradient(135deg,
+    #987020 0%,#e0bd58 18%,#fff3bd 35%,
+    #c69a32 52%,#fff0a8 72%,#987020 100%) 1 !important;
+  box-shadow:
+    0 25px 55px #0009,
+    inset 0 0 12px #fff3,
+    inset 0 1px 2px #fff8 !important;
+}
+.envelope .flap-edge{
+  height:3px !important;
+  background:linear-gradient(135deg,
+    #987020 0%,#e0bd58 18%,#fff3bd 35%,
+    #c69a32 52%,#fff0a8 72%,#987020 100%) !important;
+  box-shadow:0 1px 1px #5c3b1766,0 -1px 1px #fff5 !important;
+}
+.envelope .body-shine{
+  background:linear-gradient(112deg,
+    transparent 15%,
+    #fff1 29%,
+    #fff5 36%,
+    #fff1 42%,
+    transparent 55%,
+    #ffffff0a 72%,
+    transparent 86%) !important;
+  pointer-events:none !important;
+}

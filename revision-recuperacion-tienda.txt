@@ -1,0 +1,908 @@
+========== ESTADO GIT ==========
+ M package-lock.json
+ M package.json
+ M www/css/diario-libro.css
+ M www/index.html
+ M www/js/diario-libro.js
+ M www/js/diario-sync.js
+ M www/js/nuestra-historia-editor.js
+ M www/js/tienda.js
+ D www/prueba-abrazo-para-dos.html
+ D www/prueba-ajuste-videos-dados.html
+ D www/prueba-caja-misteriosa.html
+ D www/prueba-cena-especial.html
+ D www/prueba-momento-relax.html
+ D www/prueba-noche-de-peli.html
+ D www/prueba-premio-exclusivo.html
+ D www/prueba-tablero-hot.html
+ M www/prueba-vale-besos.html
+ D www/prueba-vale-picante.html
+ D www/public/imagenes/premios/r1.jpg
+ D www/public/imagenes/premios/r2.jpg
+ D www/public/imagenes/premios/r3.jpg
+ D www/public/imagenes/premios/r4.jpg
+ D www/public/imagenes/premios/r5.jpg
+ D www/public/imagenes/premios/r6.jpg
+ D www/public/imagenes/premios/r7.jpg
+ D www/public/imagenes/premios/r8.jpg
+ D www/public/imagenes/vales/vale-r1.png
+ D www/public/imagenes/vales/vale-r2.png
+ D www/public/imagenes/vales/vale-r3.png
+ D www/public/imagenes/vales/vale-r4.png
+ D www/public/imagenes/vales/vale-r5.png
+ D www/public/imagenes/vales/vale-r6.png
+ D www/public/imagenes/vales/vale-r7.png
+ D www/public/imagenes/vales/vale-r8.png
+?? .diario-indice
+?? .diario-indice,
+?? .diario-pagina
+?? .diario-pagina-dedicatoria
+?? .diario-pagina-dedicatoria::before
+?? .diario-pagina-foto,
+?? .diario-pagina-foto::before,
+?? .diario-pagina-mensaje,
+?? .diario-pagina-mensaje::before,
+?? .diario-pagina-recuerdo,
+?? .diario-pagina-recuerdo::before,
+?? .diario-presentacion
+?? .diario-presentacion,
+?? .github/workflows/compilar-android.yml.antes-firebase
+?? .nh-contador-item
+?? .nh-tarjetas-nuevas,
+?? .vale-base{
+?? "28-10-2026 roulette/"
+?? Iconosrealistas-vista.jpg
+?? LEEME.txt
+?? analisis-sobre/
+?? android/Configure
+?? android/app/src/main/AndroidManifest.xml.antes-recordatorios-20261011-142121
+?? android/app/src/main/res/values/ic_launcher_background.xml.antes-logo-dorado
+?? animaciones.css
+?? backups/
+?? button.secundario,
+?? contador-original-recorte.png
+?? "copias-seguridad/Entre Nosotros - Dados Eroticos-20261101-014321/"
+?? "copias-seguridad/Entre Nosotros - Vales Definitivos-20261015-103024/"
+?? copias-seguridad/Fd-diario-20261122-175900.jpg
+?? copias-seguridad/Fd1-original-20261122-180238.png
+?? "copias-seguridad/Nuestra historia OK.html"
+?? copias-seguridad/activar-scroll-movil-20261128-225542/
+?? copias-seguridad/ajuste-escritura-20261128165640/
+?? copias-seguridad/ajuste-inferior-4px-20261128-224141/
+?? copias-seguridad/ajuste-inferior-8px-20261128-223925/
+?? copias-seguridad/ajuste-marco-textos-20261128-203040/
+?? copias-seguridad/ajuste-real-tres-lineas-20261128-221627/
+?? copias-seguridad/antes-ajuste-tarjetas-20261014-075200/
+?? copias-seguridad/antes-lineas-doradas-20261014-075608/
+?? copias-seguridad/antes-quitar-fondo-burdeos-20261014-080236/
+?? copias-seguridad/antes-restauracion-final-20261123-092857/
+?? copias-seguridad/antes-restaurar-dia22-20261123-085741/
+?? copias-seguridad/antes-subir-tarjetas-20261014-075913/
+?? copias-seguridad/boton-vale-invisible-20261129-013540/
+?? copias-seguridad/caja-magica-morph-continuo-h264-20261015.mp4
+?? copias-seguridad/caja-misteriosa-antes-titulo-20261015.html
+?? copias-seguridad/caja-misteriosa-prueba-20261015.html
+?? copias-seguridad/cena-especial-aprobado-20261014.html
+?? copias-seguridad/cena-especial-video-anterior.mp4
+?? copias-seguridad/cena-especial-video-aprobado-20261014.mp4
+?? copias-seguridad/centrar-cora-20261129-024529/
+?? copias-seguridad/color-tienda-20261129-003854/
+?? copias-seguridad/columnas-independientes-20261128-210240/
+?? copias-seguridad/coordenadas-mensajes-dedicatorias-20261128165354/
+?? copias-seguridad/cora-mas-grande-20261129-024824/
+?? copias-seguridad/corregir-frase-visible-20261014-080411/
+?? copias-seguridad/dedicatoria-10px-mas-20261128170843/
+?? copias-seguridad/dedicatoria-3px-mas-20261128171137/
+?? copias-seguridad/dedicatoria-3px-mas-20261128171313/
+?? copias-seguridad/dedicatoria-5px-mas-20261128171015/
+?? copias-seguridad/dedicatoria-bajar-15px-20261128170601/
+?? copias-seguridad/dedicatoria-otros-15px-20261128170700/
+?? copias-seguridad/derecha-10px-20261128170113/
+?? copias-seguridad/derecha-escritura-20261128165803/
+?? copias-seguridad/desplazamiento-real-10px-20261128170350/
+?? copias-seguridad/diario-editor-antes-algoritmo-incremental.js
+?? copias-seguridad/diario-editor-antes-autenticacion-galeria-20261126-154153.js
+?? copias-seguridad/diario-editor-antes-conectar-controles-20261126-160447.js
+?? copias-seguridad/diario-editor-antes-conectar-eventos-20261126-161500.js
+?? copias-seguridad/diario-editor-antes-corregir-json-20261126-162004.js
+?? copias-seguridad/diario-editor-antes-editor-galeria-20261126-152123.js
+?? copias-seguridad/diario-editor-antes-editor-galeria-20261126-152158.js
+?? copias-seguridad/diario-editor-antes-galeria-20261126-152541.js
+?? copias-seguridad/diario-editor-antes-implementacion-20261126-153156.js
+?? copias-seguridad/diario-editor-antes-persistencia.js
+?? copias-seguridad/diario-editor-antes-reversion.js
+?? copias-seguridad/diario-editor-css-antes-conectar-controles-20261126-160447.css
+?? copias-seguridad/diario-editor-css-antes-editor-galeria-20261126-152123.css
+?? copias-seguridad/diario-editor-css-antes-editor-galeria-20261126-152158.css
+?? copias-seguridad/diario-editor-css-antes-galeria-20261126-152541.css
+?? copias-seguridad/diario-editor-css-antes-implementacion-20261126-153156.css
+?? copias-seguridad/diario-editor-plantillas-20261126-110130.js
+?? copias-seguridad/diario-editor-plantillas-20261126-111531.js
+?? copias-seguridad/diario-libro-20261126-110130.js
+?? copias-seguridad/diario-sync-20261126-110130.js
+?? copias-seguridad/diario-sync-20261126-111531.js
+?? copias-seguridad/diario-sync-antes-posiciones.js
+?? copias-seguridad/editor-galeria-auth-20261126-154854.js
+?? copias-seguridad/editor-galeria-panel-20261126-154440.css
+?? copias-seguridad/editor-galeria-panel-20261126-154440.js
+?? copias-seguridad/editor-mensajes-20261128-164947/
+?? copias-seguridad/editor-original-mensajes-dedicatorias-20261128-172036/
+?? copias-seguridad/formulario-una-linea-menos-20261128-220258/
+?? copias-seguridad/foto-vertical-ajuste-5px-20261128-200658/
+?? copias-seguridad/foto-vertical-bajar-3px-20261128-200800/
+?? copias-seguridad/foto-vertical-coordenadas-20261128-200142/
+?? copias-seguridad/foto-vertical-diario-principal-20261128-195940/
+?? copias-seguridad/foto-vertical-mover-15px-20261128-200539/
+?? copias-seguridad/foto-vertical-posicion-actual-20261128-194128/
+?? copias-seguridad/foto-vertical-posicion-final-20261128-195105/
+?? copias-seguridad/foto-vertical-principal-final-20261128-195549/
+?? copias-seguridad/foto-vertical-principal-posicion-formulario-20261128-194427/
+?? copias-seguridad/foto-vertical-principal-posicion-formulario-20261128-194621/
+?? copias-seguridad/foto-vertical-texto-principal-20261128-200417/
+?? copias-seguridad/fotos-diario-55px-20261128-191921/
+?? copias-seguridad/fotos-diario-derecha3-abajo3-20261128-192336/
+?? copias-seguridad/fotos-diario-derecha5-abajo10-20261128-192051/
+?? copias-seguridad/fotos-formulario-10px-20261128-191617/
+?? copias-seguridad/fotos-formulario-3px-20261128-191743/
+?? copias-seguridad/fotos-formulario-texto-10-20261128-191409/
+?? copias-seguridad/fotos-formulario-texto-20261128-191301/
+?? copias-seguridad/galerias-mensajes-dedicatorias-20261128-201833/
+?? copias-seguridad/galerias-textos-dos-columnas-20261128-205648/
+?? copias-seguridad/great-vibes-cuatro-tipos-20261128-183208/
+?? copias-seguridad/index-antes-brillo-dorado-20261129-101621.html
+?? copias-seguridad/index-antes-brillo-metalizado-20261129-095113.html
+?? copias-seguridad/index-antes-corregir-dorado-20261129-102132.html
+?? copias-seguridad/index-antes-destello-intenso-20261129-101010.html
+?? copias-seguridad/index-antes-dorado-metalizado-20261129-094758.html
+?? copias-seguridad/index-antes-integrar-foto-20261117-165319.html
+?? copias-seguridad/index-antes-oro-original-20261129-100650.html
+?? copias-seguridad/index-antes-oro-uniforme-20261129-095422.html
+?? copias-seguridad/index-antes-quitar-estrellas-20261129-101431.html
+?? copias-seguridad/index-antes-reducir-halo-20261129-095233.html
+?? copias-seguridad/integrar-cora-20261129-024248/
+?? copias-seguridad/interfaz-y-botones-20261117-104442/
+?? copias-seguridad/interlineado-mensajes-dedicatorias-20261128171901/
+?? copias-seguridad/marco-dorado-texto-mas-bajo-20261014-081241/
+?? copias-seguridad/marco-dorado-visible-20261014-081440/
+?? copias-seguridad/marco-textos-sin-sombra-20261128-203351/
+?? copias-seguridad/marcos-textos-20261128-202548/
+?? copias-seguridad/mover-cora-51-20261129-025015/
+?? copias-seguridad/noche-de-peli-aprobado-20261014.html
+?? copias-seguridad/noche-de-peli-video-20261014.mp4
+?? copias-seguridad/pageflip-antes-de-integrar-20261127-113755/
+?? copias-seguridad/premio-exclusivo-final-20261015.mp4
+?? copias-seguridad/prueba-cena-especial-antes-ajuste-texto.html
+?? copias-seguridad/prueba-cena-especial-antes-encuadre.html
+?? copias-seguridad/prueba-cena-especial-antes-texto-arriba.html
+?? copias-seguridad/prueba-sobre-antes-contorno-20261023-101830.html
+?? copias-seguridad/pur-mas-lento-20261129-024620/
+?? copias-seguridad/purpurina-vales-20261129-021622/
+?? copias-seguridad/quitar-editor-mensajes-20261128-170951/
+?? copias-seguridad/quitar-editor-transparentar-20261128-174159/
+?? copias-seguridad/qwigley-frase-tienda-20261129-044443/
+?? copias-seguridad/qwigley-saldo-tienda-20261129-044812/
+?? copias-seguridad/qwigley-tienda-grande-20261129-044554/
+?? copias-seguridad/reacciones-ajustadas-20261125-124351/
+?? copias-seguridad/recorte-exacto-20261128-222453/
+?? copias-seguridad/recorte-scroll-20261128-221850/
+?? copias-seguridad/recuerdo-horizontal-ajuste-20261128-184822/
+?? copias-seguridad/recuerdo-horizontal-texto-20261128-184036/
+?? copias-seguridad/recuerdo-vertical-ajuste-20261128-193730/
+?? copias-seguridad/recuerdo-vertical-posicion-boton-20261128-192719/
+?? copias-seguridad/recuerdo-vertical-posicion-real-20261128-193559/
+?? copias-seguridad/recuerdo-vertical-tamano-posicion-20261128-193121/
+?? copias-seguridad/recuerdos-diario-ajuste-2-20261128-190932/
+?? copias-seguridad/recuerdos-diario-ajuste-3-20261128-191133/
+?? copias-seguridad/recuerdos-vertical-principal-20261128-201055/
+?? copias-seguridad/reparar-editor-original-2-20261128-172744/
+?? copias-seguridad/reparar-editor-original-20261128-172557/
+?? copias-seguridad/reproduccion-vales-20261129-013424/
+?? copias-seguridad/restaurar-pageflip-20261128-225911/
+?? copias-seguridad/retirar-dorado-incorrecto-20261129-002124/
+?? copias-seguridad/revertir-fotos-formulario-20261128-191527/
+?? copias-seguridad/scroll-200-todos-20261128-213213/
+?? copias-seguridad/scroll-225-todos-20261128-213103/
+?? copias-seguridad/scroll-captura-20261128-230142/
+?? copias-seguridad/scroll-mensajes-dedicatorias-20261128-212745/
+?? copias-seguridad/scroll-seguimiento-cursor-20261128-221132/
+?? copias-seguridad/scroll-tactil-diario-20261128-225204/
+?? copias-seguridad/scroll-tres-lineas-diario-20261128-224826/
+?? copias-seguridad/scroll-tres-lineas-final-20261128-220938/
+?? copias-seguridad/solo-tamano-texto-20261128-182740/
+?? copias-seguridad/sorpresa-romantica-final-20261015.html
+?? copias-seguridad/tamano-galeria-20261128-231958/
+?? copias-seguridad/tamano-recuerdo-vertical-20261128-201216/
+?? copias-seguridad/tamano-recuerdo-vertical-correccion-20261128-201242/
+?? copias-seguridad/tamano-texto-diario-20261128172338/
+?? copias-seguridad/tarjeta-antes-capas-20261023-091919.html
+?? copias-seguridad/tarjeta-antes-subir-100px-20261023-092157.html
+?? copias-seguridad/tarjeta-antes-subir-50px-20261023-094728.html
+?? copias-seguridad/tarjeta-antes-zindex-20261023-092014.html
+?? copias-seguridad/tarjeta-recorrido-corto-antes-20261023-093310.html
+?? copias-seguridad/tarjeta-sin-recorte-inferior-antes-20261023-094517.html
+?? copias-seguridad/tarjeta-trayectoria-antes-20261023-092551.html
+?? copias-seguridad/texto-recuerdo-horizontal-20261128-184534/
+?? copias-seguridad/texto-recuerdos-diario-20261128-190736/
+?? copias-seguridad/texto-sobre-video-20261014-080958/
+?? copias-seguridad/textos-horizontal-20261128-190028/
+?? copias-seguridad/textos-horizontal-corregido-20261128-190128/
+?? copias-seguridad/textos-mensajes-dedicatorias-20261128165025/
+?? copias-seguridad/tienda-animaciones-antes-interrogante-20261013-105419.js
+?? copias-seguridad/tienda-animaciones-antes-sobre-realista-20261013-124213.js
+?? copias-seguridad/tienda-animaciones-antes-sorpresa-20261013-105845.js
+?? copias-seguridad/tienda-animaciones-antes-sorpresa.js
+?? copias-seguridad/tienda-animaciones-antes-tarjeta-20261013-113009.js
+?? copias-seguridad/tienda-animaciones-provisional-20261013-112601.js
+?? copias-seguridad/tienda-color-F8E0F8-20261129-002940/
+?? copias-seguridad/tienda-color-blanco-20261129-002631/
+?? copias-seguridad/tienda-color-blanco-20261129-002706/
+?? copias-seguridad/tienda-color-textos-20261129-002319/
+?? copias-seguridad/tienda-dorado-20261129-001922/
+?? copias-seguridad/tienda-dorado-20261129-004539/
+?? copias-seguridad/tienda-dorado-20261129-010325/
+?? copias-seguridad/tienda-dorado-20261129-010545/
+?? copias-seguridad/tienda-dorado-20261129-010744/
+?? copias-seguridad/tienda-dorado-20261129-010928/
+?? copias-seguridad/tienda-tres-textos-20261129-011231/
+?? copias-seguridad/tres-lineas-20261128-223616/
+?? copias-seguridad/tres-lineas-formulario-20261128-220546/
+?? copias-seguridad/vale-picante-final-20261015.html
+?? copias-seguridad/vale-picante-inicial-20261015.html
+?? copias-seguridad/vales-aprobados-20261014-050436/
+?? copias-seguridad/vales-finales-20261014-081614/
+?? copias-seguridad/video-pantalla-completa-20261129-025221/
+?? copias-seguridad/videos-vales-20261129-012511/
+?? copias-seguridad/videos-vales-final-20261129-012825/
+?? copias-seguridad/videos-vales-final-20261129-012846/
+?? copias-seguridad/visibilidad-ocho-botones-20261128-173037/
+?? copias_seguridad/
+?? crear_marco.py
+?? "dados final/"
+?? diagnostico-foto-marco.html
+?? diagnostico-nuestros-puntos.txt
+?? diagnostico-visual-oro.txt
+?? "diario entre nosotros/"
+?? div,
+?? entre-nosotros@1.0.0
+?? functions/index-nuevo.js
+?? functions/index.js.antes-ruleta-20261011-220655
+?? functions/index.js.seguridad-20261011-221418
+?? herramientas/
+?? imagenOriginal.naturalWidth
+?? index.html
+?? innerHeight?horizontal:vertical
+?? instalar_ruleta.py
+?? instalar_tienda.py
+?? interfaces-buenas/
+?? poner-purpurina.py
+?? preparar_gajos.py
+?? preparar_marcadores.py
+?? previsualizacion-portada/
+?? prueba-cuadrado-115.html
+?? pruebas-sobre/
+?? purpurina.css
+?? recortar-iconos.sh
+?? respaldo-antes-animaciones-20261011-211525/
+?? respaldo-iconos-antes-logo-20261011-134145/
+?? respaldo-iconos-recortados-20261011-135615/
+?? respaldo-index-antes-marcos-metalicos-20261111-084228.html
+?? respaldo-marcos-nuestra-historia-20261113-011257/
+?? respaldo-marcos-nuevos-cinco-tarjetas-20261113-012259/
+?? respaldo-quitar-marcos-cinco-tarjetas-20261113-012443/
+?? respaldo-quitar-titulo-seccion1-20261117-144019/
+?? respaldo-retirar-marcos-actuales-20261113-012137/
+?? respaldo-ruleta-tienda-20261011-210635/
+?? respaldo-titulo-imagen-cu-20261117-144903/
+?? respaldos/
+?? resultado-final-nuestros-puntos.txt
+?? resultado-oro-nuestros-puntos.txt
+?? revision-recuperacion-tienda.txt
+?? ruleta-comprobar.mjs
+?? sin_marca/
+?? span
+?? span,
+?? span{font-size:28px
+?? style.css
+?? tarjeta_dorada.png
+?? temporal-frames-sobre/
+?? tmp-pregunta-diaria/
+?? trabajo-premio-exclusivo/
+?? vale-nuevo-desde-cero/
+?? vista-previa-nuestra-historia.html
+?? vite
+?? www/assets/01_tienda_regalo-DW__Px8K.png
+?? www/assets/02_mensajes_sobre-BAKYbC-5.png
+?? www/assets/03_retos_rosa-DF9KkHZt.png
+?? www/assets/04_diario_libro-C2o0F5-H.png
+?? www/assets/05_nosotros_anillos-CZJWm7mW.png
+?? www/assets/06_ruleta_amor-BsBDysB7.png
+?? www/assets/19886273-hd_1920_1080_24fps.mp4
+?? www/assets/7.jpg
+?? www/assets/8.jpg
+?? www/assets/Abr.png
+?? www/assets/Aterciopeladocereza-final-FWAtgj_5.jpg
+?? "www/assets/A\303\261adir-B9rTSuju.png"
+?? www/assets/Boton-N47wuyr9.png
+?? www/assets/Boton2-burdeos-final.png
+?? www/assets/Boton2-burdeos.jpg
+?? www/assets/Boton2.jpg
+?? www/assets/BotonPre-BsApN5Pk.png
+?? www/assets/Boton_preg.png
+?? www/assets/Boton_preg_blanco_brillante.png
+?? www/assets/Boton_preg_vista.png
+?? www/assets/Botonhistoria-DVf8g46n.png
+?? www/assets/Botonhot-prueba.jpg
+?? www/assets/Botonhot.jpg
+?? www/assets/C1-Dcxga-iW.png
+?? www/assets/Co-BkNlpBaH.png
+?? www/assets/De.png
+?? www/assets/Di-DsWFaLJ8.png
+?? www/assets/Eliminar-p7z9uqpC.png
+?? www/assets/Ent-BkyVYour.png
+?? www/assets/Fondo-DrirjR2Y.jpg
+?? www/assets/Fontix-By6KVw6D.ttf
+?? www/assets/GreatVibes-Regular-n0yYu52p.ttf
+?? www/assets/Guardar-B0Zg_44v.png
+?? www/assets/Hotboton1-completa-ampliada.png
+?? www/assets/Hotboton1-inclinacion-15-derecha.png
+?? www/assets/Hotboton1-inclinacion-25-derecha.png
+?? www/assets/Hotboton1-inclinacion.png
+?? www/assets/Hotboton1-perspectiva-frontal.png
+?? www/assets/Hotboton1-perspectiva-izquierda.png
+?? www/assets/Hotboton1-perspectiva-nivelada-2.png
+?? www/assets/Hotboton1-perspectiva-nivelada.png
+?? www/assets/Hotboton1-prueba.png
+?? www/assets/Hotboton1.png
+?? www/assets/Hotboton2-base-animacion.png
+?? www/assets/Hotboton2.png
+?? www/assets/Hotboton3-muestra.jpg
+?? www/assets/Hotboton3-sin-fondo.webm
+?? www/assets/Hotboton3.mp4
+?? www/assets/Hotboton4-circular.webm
+?? www/assets/Hotboton4-sin-fondo-o21a4PBz.webm
+?? www/assets/Hotboton4.mp4
+?? www/assets/I1-caVWtg7q.png
+?? www/assets/I2-B8iJixE7.png
+?? www/assets/I3-D1ZoR8MU.png
+?? www/assets/I4-CcWaTdxh.png
+?? www/assets/I5-C64WnZPk.png
+?? www/assets/Icono1-Cywy1nzY.png
+?? www/assets/Icono9-D7Jah9DS.png
+?? www/assets/Ini-DiUrYiOb.png
+?? www/assets/Interfazhistoria-hueco-BQFd1Qto.png
+?? www/assets/Kama-BfnMywNt.png
+?? www/assets/Lora-Variable-C1B0tkav.ttf
+?? www/assets/Me.png
+?? www/assets/Mmarco-I75M5Toe.png
+?? www/assets/Mua.mp4
+?? www/assets/Nu-BRf5D9E1.png
+?? www/assets/Nu-CgXJv7nD.png
+?? www/assets/Nunito-Variable-63TK8RbS.ttf
+?? www/assets/Perga-9JJ8psIr.png
+?? www/assets/Qwigley-Regular-Db-xKOip.ttf
+?? www/assets/Reglas-D-Ybqw0j.png
+?? www/assets/Rul-transparente-D-LmeEVW.png
+?? www/assets/So-YtGk0QUt.png
+?? www/assets/Sobre_sin_marca.mp4
+?? www/assets/Tarjeta-BjInhDs_.jpg
+?? www/assets/Ti-l5oBpNEl.png
+?? www/assets/Titulo-CQoflJna.png
+?? www/assets/Vidd-recortado.webm
+?? www/assets/Vidd-transparente-con-audio-recortado.webm
+?? www/assets/Vidd-transparente-con-audio.webm
+?? www/assets/Vii-Mua-prueba.webm
+?? www/assets/Vii-prueba-lluvia.webm
+?? www/assets/Vii.mp4
+?? www/assets/abrazo-eterno.mp4
+?? www/assets/besoos2.mp4
+?? www/assets/borde-izquierdo-prueba.png
+?? www/assets/cena-para-dos-corazones.mp4
+?? www/assets/cena-para-dos-decorado.mp4
+?? www/assets/cena-para-dos-final.mp4
+?? www/assets/cena-para-dos-original.mp4
+?? www/assets/cena-para-dos-trabajo.mp4
+?? www/assets/cena-para-dos.mp4
+?? www/assets/dados-eroticos/Dorado.mp4
+?? www/assets/dados-eroticos/Interfazdados-cuadricula.jpg
+?? www/assets/dados-eroticos/prueba-localizar-puntos.jpg
+?? www/assets/dados-eroticos/prueba-puntos-candidatos.jpg
+?? www/assets/dados-eroticos/prueba-puntos-margen3.jpg
+?? www/assets/dados-eroticos/prueba-puntos-margen6.jpg
+?? www/assets/dados-eroticos/prueba-puntos-negros.jpg
+?? www/assets/dados-eroticos/resultado-puntos-prueba-10.jpg
+?? www/assets/dados-eroticos/resultado-puntos-prueba-3.jpg
+?? www/assets/dados-eroticos/resultado-puntos-prueba-4.jpg
+?? www/assets/dados-eroticos/resultado-puntos-prueba-5.jpg
+?? www/assets/dados-eroticos/resultado-puntos-prueba-6.jpg
+?? www/assets/dados-eroticos/resultado-puntos-prueba-7.jpg
+?? www/assets/dados-eroticos/resultado-puntos-prueba-8.jpg
+?? www/assets/dados-eroticos/resultado-puntos-prueba-9.jpg
+?? www/assets/dados-eroticos/resultado-puntos-prueba.jpg
+?? www/assets/decoracion-vale-besos-prueba-v3.png
+?? www/assets/decoracion-vale-besos-prueba.png
+?? www/assets/diario-EVVV0duX.png
+?? www/assets/diario/
+?? www/assets/disco_definitivo.png
+?? www/assets/disco_recortado-6vED2i5z.png
+?? www/assets/fotograma-112-instante.png
+?? www/assets/fotograma-112-original.png
+?? www/assets/frames-sobre/
+?? www/assets/frase-Cdlk_k-B.png
+?? www/assets/gifapp-Cj1LBh6Q.gif
+?? www/assets/globo-lugares-recortado-BVAgu6h6.png
+?? www/assets/globo-lugares.png
+?? www/assets/iconos-43-muestra-grande/
+?? www/assets/iconos-43-muestra/
+?? www/assets/iconos-43/
+?? www/assets/iconos-realistas/01_tienda_regalo_prueba.png
+?? www/assets/iconos-realistas/01_tienda_regalo_prueba2.png
+?? www/assets/iconos-realistas/Icono10.png
+?? www/assets/iconos-realistas/Icono2.png
+?? www/assets/iconos-realistas/Icono3.png
+?? www/assets/iconos-realistas/Icono4.png
+?? www/assets/iconos-realistas/Icono5.png
+?? www/assets/iconos-realistas/Icono6.png
+?? www/assets/iconos-realistas/Icono7.png
+?? www/assets/iconos-realistas/Icono9.png
+?? www/assets/iconos-realistas/Masiconos.png
+?? www/assets/iconos-realistas/Masiconos2.jpg
+?? www/assets/iconos-realistas/Masiconos3.jpg
+?? www/assets/iconos-realistas/Restoiconos.png
+?? www/assets/indice-diario.jpg
+?? www/assets/inicio-BpY1rM6W.png
+?? www/assets/linea-dorada-prueba.png
+?? www/assets/marco-metalico-prueba.png
+?? www/assets/marco_cuadrado_recortado.png
+?? www/assets/marco_definitivo.png
+?? www/assets/marco_recortado-BTHnmwCS.png
+?? www/assets/mensajes-Bu4N_r1h.png
+?? www/assets/muacks-destellos.gif
+?? www/assets/noche-de-pelicula-original.mp4
+?? www/assets/nosotros-CDcvSMgx.png
+?? www/assets/nuestra-historia/11.jpg
+?? www/assets/nuestra-historia/Compra.png
+?? www/assets/nuestra-historia/Doradobotones.jpg
+?? www/assets/nuestra-historia/Doradotitulosysu.jpg
+?? www/assets/nuestra-historia/Fo.jpg
+?? www/assets/nuestra-historia/Historia-O.png
+?? www/assets/nuestra-historia/Interfazhistoria-contador-antes-marcos.png
+?? www/assets/nuestra-historia/Interfazhistoria-contador-antes-sustitucion.png
+?? www/assets/nuestra-historia/Interfazhistoria-textura-corregida.png
+?? www/assets/nuestra-historia/Interfazhistoria-textura-margenes.png
+?? www/assets/nuestra-historia/Interfazhistoria-textura-prueba-muy-oscura.png
+?? www/assets/nuestra-historia/Interfazhistoria-textura-prueba-oscura.png
+?? www/assets/nuestra-historia/Interfazhistoria-textura-prueba.png
+?? www/assets/nuestra-historia/Interfazhistoria.png
+?? www/assets/nuestra-historia/Marco-tarjetas-ajustado.png
+?? www/assets/nuestra-historia/Marco-tarjetas.png
+?? www/assets/nuestra-historia/Marcoh.png
+?? www/assets/nuestra-historia/Marcoh3-final.png
+?? www/assets/nuestra-historia/Marcoh3-limpio.png
+?? www/assets/nuestra-historia/Marcoh3.png
+?? www/assets/nuestra-historia/Marcoh4-limpio.png
+?? www/assets/nuestra-historia/Marcoh4.png
+?? www/assets/nuestra-historia/Marcoh5-recortado.png
+?? www/assets/nuestra-historia/Marcoh5.png
+?? www/assets/nuestra-historia/Marcoh6.png
+?? www/assets/nuestra-historia/Marcoo.png
+?? www/assets/nuestra-historia/Marcov.png
+?? www/assets/nuestra-historia/Marcov3-final.png
+?? www/assets/nuestra-historia/Marcov3-limpio.png
+?? www/assets/nuestra-historia/Marcov3.png
+?? www/assets/nuestra-historia/Marcov4-limpio.png
+?? www/assets/nuestra-historia/Marcov4.png
+?? www/assets/nuestra-historia/Marcov5-recortado.png
+?? www/assets/nuestra-historia/Marcov5.png
+?? www/assets/nuestra-historia/Mmarcori-prueba-90.png
+?? www/assets/nuestra-historia/Mmarcori-prueba-96.png
+?? www/assets/nuestra-historia/Mmarcori-respaldo-antes-definitivo-20261117-164051.png
+?? www/assets/nuestra-historia/Mmarcori-respaldo-antes-estirar-20261117-163630.png
+?? www/assets/nuestra-historia/Mmarcori-respaldo-dimensiones-20261117-162350.png
+?? www/assets/nuestra-historia/Mmarcori.png
+?? www/assets/nuestra-historia/O.png
+?? www/assets/nuestra-historia/Titulo.jpg
+?? www/assets/nuestra-historia/casillas-individuales/
+?? www/assets/nuestra-historia/final/
+?? www/assets/nuestra-historia/mascara-zona-negra.png
+?? www/assets/nuestra-historia/prueba-Fo-llenar-izquierda.jpg
+?? www/assets/nuestra-historia/prueba-Mmarcori-Fo-izquierda.jpg
+?? www/assets/nuestra-historia/prueba-Mmarcori-Fo.jpg
+?? www/assets/nuestra-historia/referencia-zonas.png
+?? www/assets/nuestra-historia/tarjetas-prueba/I1.jpg
+?? www/assets/nuestra-historia/tarjetas-prueba/I2.jpg
+?? www/assets/nuestra-historia/tarjetas-prueba/I3.jpg
+?? www/assets/nuestra-historia/tarjetas-prueba/I4.jpg
+?? www/assets/nuestra-historia/tarjetas-prueba/I5.jpg
+?? www/assets/portada-historia-definitiva.jpg
+?? www/assets/resultado_sin_purpurina.mp4
+?? www/assets/resultado_vertical_final.mp4
+?? www/assets/retos-IylhKqyb.png
+?? www/assets/revision-gif.jpg
+?? www/assets/ruleta-D7-OP5jd.png
+?? www/assets/ruleta-buena.png
+?? www/assets/ruleta-centro-detalle.jpg
+?? www/assets/ruleta-coordenadas.jpg
+?? www/assets/ruleta-disco-giratorio.png
+?? www/assets/ruleta-disco-punta-prueba.png
+?? www/assets/ruleta-disco-recortado-antes-corte.png
+?? www/assets/ruleta-disco-recortado-prueba.png
+?? www/assets/ruleta-hot-test/Discohot.png
+?? www/assets/ruleta-hot-test/Discohot3-recortado.png
+?? www/assets/ruleta-hot-test/Discohot3.png
+?? www/assets/ruleta-hot-test/Inter1-trabajo.jpg
+?? www/assets/ruleta-hot-test/Inter1.jpg
+?? www/assets/ruleta-hot-test/Interfazfinal-sin-pulsador.jpg
+?? www/assets/ruleta-hot-test/Interfazhot1.jpg
+?? www/assets/ruleta-hot-test/Interfazhot2.jpg
+?? www/assets/ruleta-hot-test/Interhot-referencia.jpg
+?? www/assets/ruleta-hot-test/Marcohot.png
+?? www/assets/ruleta-hot-test/Marcoprueba.png
+?? www/assets/ruleta-hot-test/Pulsador.png
+?? www/assets/ruleta-hot-test/Pulsador1.png
+?? www/assets/ruleta-hot-test/Ruletahot.png
+?? www/assets/ruleta-hot-test/Tabla.jpg
+?? www/assets/ruleta-hot-test/Tablero2.png
+?? www/assets/ruleta-hot-test/Tablero3-conexion.png
+?? www/assets/ruleta-hot-test/Tablerohot.jpg
+?? www/assets/ruleta-hot-test/Tableroo.jpg
+?? www/assets/ruleta-hot-test/Volver.png
+?? www/assets/ruleta-hot-test/tabla-retos.jpg
+?? www/assets/ruleta-mapa-coordenadas.jpg
+?? www/assets/ruleta-marco-fijo.png
+?? www/assets/ruleta-nueva.png
+?? www/assets/ruleta-original.jpg
+?? www/assets/ruleta-palo-ampliado.png
+?? www/assets/ruleta-punta-gajo-detalle.jpg
+?? www/assets/ruleta-recorte-prueba.jpg
+?? www/assets/ruleta-zona-palo-ajuste-fino.jpg
+?? www/assets/ruleta-zona-palo-derecha.jpg
+?? www/assets/ruleta-zona-palo.jpg
+?? www/assets/ruletabuena-disco.png
+?? www/assets/ruletabuena-recortada.png
+?? www/assets/ruletabuena.png
+?? www/assets/sobre-bolsillo-frente.png
+?? www/assets/sobre-burdeos-prueba.mp4
+?? www/assets/sobre-sin-fondo-prueba.mp4
+?? www/assets/sobre-sin-fondo-prueba.webm
+?? www/assets/sobre-sin-marca-cierre.mp4
+?? www/assets/sobre-sin-marca-prueba.mp4
+?? www/assets/sobre-transparente-prueba.webm
+?? www/assets/sobre-vale-prueba-linea.mp4
+?? www/assets/sobre-vale.mp4
+?? www/assets/sobre.mp4
+?? www/assets/tarjeta-romantica-prueba.mp4
+?? www/assets/test_solo_vale.mp4
+?? www/assets/test_vale.jpg
+?? www/assets/textura-cuero.jpg
+?? www/assets/tienda-B9aUbr00.png
+?? www/assets/vale-besos-10s.mp4
+?? www/assets/vale-besos-marco-ajustado-13s.mp4
+?? www/assets/vale-besos-sobre-nuevo-prueba-v2.mp4
+?? www/assets/vale-besos-sobre-nuevo-prueba-v3.mp4
+?? www/assets/vale-besos-sobre-nuevo-prueba-v4.mp4
+?? www/assets/vale-besos-sobre-nuevo-prueba-v5.mp4
+?? www/assets/vale-besos-sobre-nuevo-prueba-v6.mp4
+?? www/assets/vale-besos-sobre-nuevo-prueba-v8.mp4
+?? www/assets/vale-besos-sobre-nuevo-prueba-v9.mp4
+?? www/assets/vale-besos-sobre-nuevo-prueba.mp4
+?? www/assets/vale-besos-vertical-13s.mp4
+?? www/assets/vale-besos.mp4
+?? www/assets/videos-vales/
+?? www/consulta-ajustes.html
+?? www/css/diario-editor-plantillas.css
+?? www/css/diario-libro.css.antes-ocho-elementos-20261128-170244
+?? www/css/diario-libro.css.bak-20261122-192610
+?? www/css/nueva-historia.css.antes-bajar-marco-30px-20261117-153855
+?? www/css/nueva-historia.css.respaldo-marco-horizontal-15px-20261117-174142
+?? www/css/nueva-historia.css.respaldo-marco-horizontal-20px-20261117-174515
+?? www/imagenes/
+?? www/index.html.bak-20261129-045046
+?? www/index.html.bak-20261129-045257
+?? www/index.html.bak-20261129-045645
+?? www/index.html.bak-20261129-045740
+?? www/index.html.bak-20261129-045843
+?? www/index.html.bak-20261129-045941
+?? www/index.html.bak-20261129-050057
+?? www/index.html.bak-20261129-050241
+?? www/index.html.bak-20261129-050425
+?? www/index.html.bak-20261129-050557
+?? www/index.html.bak-20261129-050807
+?? www/index.html.bak-20261129-050934
+?? www/index.html.bak-20261129-051028
+?? www/index.html.bak-20261129-051210
+?? www/index.html.bak-20261129-051443
+?? www/index.html.bak-20261129-051555
+?? www/index.html.bak-20261129-051719
+?? www/index.html.bak-20261129-051845
+?? www/index.html.bak-20261129-052203
+?? www/index.html.bak-20261129-052219
+?? www/index.html.bak-20261129-052238
+?? www/index.html.bak-20261129-052453
+?? www/index.html.bak-20261129-052656
+?? www/index.html.bak-20261129-052828
+?? www/index.html.bak-20261129-052932
+?? www/index.html.bak-20261129-053057
+?? www/index.html.bak-20261129-053152
+?? www/index.html.bak-20261129-053311
+?? www/index.html.bak-20261129-072814
+?? www/index.html.bak-20261129-073042
+?? www/index.html.bak-20261129-073300
+?? www/index.html.bak-20261129-073555
+?? www/index.html.bak-20261129-073834
+?? www/index.html.bak-20261129-074108
+?? www/index.html.bak-20261129-074230
+?? www/index.html.bak-20261129-074825
+?? www/index.html.bak-20261129-075313
+?? www/index.html.bak-20261129-075441
+?? www/index.html.bak-20261129-075543
+?? www/index.html.bak-20261129-075655
+?? www/index.html.bak-20261129-075801
+?? www/index.html.bak-20261129-080122
+?? www/js/diario-editor-botones-foto.js
+?? www/js/diario-editor-plantillas.js
+?? www/js/diario-editor-presentacion.js
+?? www/js/diario-editor-texto-nuevo.js
+?? www/js/diario-galeria-algoritmo.js
+?? www/js/diario-libro.js.bak-20261122-192610
+?? www/js/nuestra-historia-acciones.js.bak-botones-35px
+?? www/js/nuestra-historia-acciones.js.bak-fondo-foto
+?? www/js/nuestra-historia-acciones.js.bak-marco-horizontal
+?? www/js/nuestra-historia-acciones.js.respaldo-antes-ajuste-ventanas-marcos
+?? www/js/nuestra-historia-acciones.js.respaldo-bajar-botones-35px-20261117-175018
+?? www/js/nuestra-historia-acciones.js.respaldo-botones-antes-subir-20px
+?? www/js/nuestra-historia-acciones.js.respaldo-marco-horizontal-20261117-174037
+?? www/js/nuestra-historia-acciones.js.respaldo-titulo-antes-ampliar
+?? www/js/nuestra-historia-editor-archivos.js
+?? www/js/tienda.js.bak-20261129-074618
+?? www/js/tienda.js.bak-20261129-075918
+?? www/prueba-alpha-diario.html
+?? www/prueba-diario-muestra.html
+?? www/prueba-giro-diario.html
+?? www/prueba-vale-besos-vidd.html
+?? www/prueba-verticales-3.html
+
+========== CAMBIOS EN INDEX.HTML ==========
+ www/index.html | 621 ++++++++++++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 567 insertions(+), 54 deletions(-)
+
+========== DIFERENCIAS DE JAVASCRIPT ==========
++
++
++<style>
++
++#pantalla-tienda .tienda-aviso h2,
++#pantalla-tienda .tienda-aviso h2 .oro-palabra {
++  display: inline-block !important;
++  background: linear-gradient(135deg,
++    #fff6c7 0%, #f5cf63 12%, #fff6c7 22%,
++    #c89228 36%, #ffe999 48%, #fff6c7 55%,
++    #b57c18 68%, #f5cf63 82%, #b57c18 90%,
+--
+         </header>
+ 
+         <section class="tienda-aviso marco aviso">
+-          <h2>Nuestros puntos</h2>
+-          <p>Cada persona tiene su propio saldo y elige cómo gastarlo.</p>
++          <h2 style="font-family:'Great Vibes',cursive!important;font-size:25px!important;font-weight:600!important;"><span class="oro-palabra">Nuestros puntos</span></h2>
++          <p style="font-family:'Great Vibes',cursive!important;font-size:25px!important;">Cada persona tiene su propio saldo y elige cómo gastarlo.</p>
+         </section>
+ 
+         <section class="tienda-selector marco selector">
+-          <label for="tienda-persona">¿Quién va a comprar?</label>
+--
++  caret-color: #D6A46A !important;
++}
++</style>
++
++
++<script>
++/* === DORADO AUTOMATICO PARA TODA LA TIENDA === */
++(function () {
++  function aplicarDoradoIndividual(raiz) {
++    if (!raiz) return;
++
++    const walker = document.createTreeWalker(
+--
++      const padre = nodo.parentElement;
++
++      if (
++        padre &&
++        !padre.closest(
++          '.oro-palabra, .oro-letra, script, style, option'
++        ) &&
++        nodo.nodeValue.trim()
++      ) {
++        nodos.push(nodo);
++      }
+--
++            granularity: 'grapheme'
++          }).segment(texto), parte => parte.segment)
++        : Array.from(texto);
++
++      let palabra = document.createElement('span');
++      palabra.className = 'oro-palabra';
++
++      function cerrarPalabra() {
++        if (palabra.textContent.length) {
++          fragmento.appendChild(palabra);
++          palabra = document.createElement('span');
++          palabra.className = 'oro-palabra';
++        }
++      }
++
++      caracteres.forEach(caracter => {
++        if (/^\s+$/.test(caracter)) {
+--
++    const tienda = document.querySelector('#pantalla-tienda');
++    if (!tienda) return;
++
++    aplicarDoradoIndividual(tienda);
++
++    const observador = new MutationObserver(() => {
++      aplicarDoradoIndividual(tienda);
++    });
++
++    observador.observe(tienda, {
++      childList: true,
+--
++    document.addEventListener('DOMContentLoaded', iniciar);
++  } else {
++    iniciar();
++  }
++})();
++</script>
++
++
++<script>
++
++document.addEventListener('DOMContentLoaded', function () {
++  const titulo = document.querySelector(
++    '#pantalla-tienda .tienda-aviso h2'
++  );
++  if (!titulo) return;
++
++  const texto = titulo.textContent.trim();
++  const palabra = document.createElement('span');
++  palabra.className = 'oro-palabra';
++  palabra.textContent = texto;
++
++  titulo.replaceChildren(palabra);
++});
++</script>
++
++
++<script>
++
++(function () {
++  function aplicar() {
++    const titulo = document.querySelector(
++      '#pantalla-tienda .tienda-aviso h2'
++    );
++    if (!titulo) return;
++
++    const texto = titulo.textContent.trim();
++    const span = document.createElement('span');
++    span.className = 'oro-palabra';
++    span.textContent = texto;
++
++    const estilo = {
++      display: 'inline-block',
++      'white-space': 'nowrap',
+--
++    document.addEventListener('DOMContentLoaded', aplicar, {once:true});
++  } else {
++    aplicar();
++  }
++})();
++</script>
++
++
++<script>
++/* DIAGNOSTICO VISUAL NUESTROS PUNTOS */
++(function () {
++  function revisar() {
++    const h = document.querySelector('#pantalla-tienda .tienda-aviso h2');
++    if (!h) return setTimeout(revisar, 500);
++
+--
++Fondo: ${c.backgroundImage}
++Clip: ${c.webkitBackgroundClip}
++Contorno: ${c.webkitTextStroke}`;
++    }).join('\n\n');
++
++    const informe = 'DIAGNOSTICO NUESTROS PUNTOS\nHTML: ' +
++      h.innerHTML + '\n\n' + datos;
++
++    navigator.clipboard.writeText(informe).then(
++      () => alert('Diagnóstico copiado. Vuelve aquí y pégamelo.'),
++      () => prompt('Copia este diagnóstico y pégamelo:', informe)
+--
++
++
++
++
++/* === ORO-PALABRA PARA TODOS LOS TEXTOS DE LA TIENDA === */
++#pantalla-tienda .oro-palabra {
++  background: linear-gradient(
++    135deg,
++    #fff6c7 0%,
++    #f5cf63 12%,
++    #fff6c7 22%,
+--
++  -webkit-text-fill-color: transparent !important;
++  -webkit-text-stroke: 0.45px rgba(245, 207, 99, 0.95) !important;
++}
++
++/* === DORADO INDIVIDUAL POR CARACTER === */
++#pantalla-tienda .oro-palabra {
++  display: inline-block !important;
++  white-space: nowrap !important;
++  background: linear-gradient(
++    135deg,
++    #fff6c7 0%,
+--
++  color: transparent !important;
++  -webkit-text-fill-color: transparent !important;
++  -webkit-text-stroke: 0.45px rgba(245, 207, 99, 0.95);
++}
++
++#pantalla-tienda .oro-letra {
++  display: inline-block !important;
++  font: inherit !important;
++  line-height: inherit !important;
++  letter-spacing: inherit !important;
++  background: linear-gradient(
+
+========== SCRIPTS ACTUALES ==========
+3210:#pantalla-tienda .tienda-aviso h2 .oro-palabra {
+3357:          <h2 style="font-family:'Great Vibes',cursive!important;font-size:25px!important;font-weight:600!important;"><span class="oro-palabra">Nuestros puntos</span></h2>
+3829:    <script>
+3852:    </script>
+3857:  <script>
+4036:  </script>
+4037:  <script type="module" src="/js/firebase.js"></script>
+4038:  <script type="module" src="/js/auth-ui.js"></script>
+4039:  <script type="module" src="/js/sync-perfiles.js"></script>
+4040:  <script type="module" src="/js/notificaciones.js"></script>
+4041:  <script type="module" src="/js/mensajes.js"></script>
+4042:  <script type="module" src="/js/ruleta.js"></script>
+4043:  <script type="module" src="/js/tienda.js"></script>
+4044:    <script type="module" src="/js/recordatorios.js"></script>
+4045:    <script type="module" src="/js/retos.js"></script>
+4046:<script type="module" src="/js/diario-libro.js"></script>
+4206:<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+4207:<script type="module" src="/js/lugares-especiales.js"></script>
+4208:<script type="module" src="/js/pregunta-diaria.js"></script>
+4210:<script>
+4322:</script>
+4325:<script>
+4422:</script>
+4426:<script>
+4476: new MutationObserver(ajustar).observe(seccion,{attributes:true,attributeFilter:["style","class"]});
+4477: new MutationObserver(ajustar).observe(document.body,{attributes:true,attributeFilter:["data-vista-actual"]});
+4621:</script>
+4627:  <script src="/js/nuestra-historia-foto.js"></script>
+4628:  <script src="/js/nuestra-historia.js"></script>
+4629:  <script src="/js/nuestra-historia-posiciones.js"></script>
+4630:  <script type="module" src="/js/nuestra-historia-recuerdos.js"></script>
+4631:  <script src="/js/nuestra-historia-acciones.js"></script>
+4632:  <script src="/js/nuestra-historia-editor-botones.js"></script>
+4633:  <script src="/js/nuestra-historia-editor-conjunto.js"></script>
+5176:<script id="sumar-20px-dados">
+5191:</script>
+5334:<script>
+5335:/* === DORADO AUTOMATICO PARA TODA LA TIENDA === */
+5354:          '.oro-palabra, .oro-letra, script, style, option'
+5375:      palabra.className = 'oro-palabra';
+5381:          palabra.className = 'oro-palabra';
+5405:    const observador = new MutationObserver(() => {
+5421:</script>
+5424:<script>
+5434:  palabra.className = 'oro-palabra';
+5439:</script>
+5442:<script>
+5453:    span.className = 'oro-palabra';
+5483:</script>
+5486:<script>
+5926:#pantalla-tienda .oro-palabra {
+5950:#pantalla-tienda .oro-palabra {

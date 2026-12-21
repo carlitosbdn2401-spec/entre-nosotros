@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colocar 24 casillas · Hot Roulette</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:#12090e;color:#f7d9a5;font:15px Arial}
+h2{font-size:21px}
+p{line-height:1.4;color:#eee}
+#zona{position:relative;width:100%}
+#tablero{display:block;width:100%;height:auto}
+svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.casilla{fill:#f7d9a5;fill-opacity:.13;stroke:#f7d9a5;stroke-width:2;vector-effect:non-scaling-stroke}
+.casilla.activa{fill:#ffdf70;fill-opacity:.28;stroke:#fff2b5;stroke-width:3}
+.numero{fill:#fff2b5;font-size:20px;font-weight:bold;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+button,select{background:#681b32;color:#fff;border:1px solid #f7d9a5;border-radius:7px;padding:10px;font-size:15px}
+button:active{background:#8d2949}
+#selector{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:12px 0}
+#selector button{padding:9px 0}
+#selector .sel{background:#f7d9a5;color:#12090e}
+.panel{background:#24131b;border-radius:10px;padding:12px;margin:10px 0}
+.flechas{display:grid;grid-template-columns:repeat(3,52px);gap:6px;justify-content:center;margin:12px}
+.flechas button{height:46px;font-size:22px;padding:0}
+.ajustes{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.ajustes button{flex:1;min-width:90px}
+#datos{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+small{color:#ddd}
+</style>
+</head>
+<body>
+<h2>Colocar las 24 casillas</h2>
+<p>Selecciona un número y mueve su rectángulo hasta hacerlo coincidir con una casilla real del tablero. Puedes arrastrarlo con el dedo o usar las flechas para afinar la posición.</p>
+
+<div id="selector"></div>
+
+<div id="zona">
+<img id="tablero" src="assets/ruleta-hot-test/tabla-retos.jpg" alt="Tablero original de Hot Roulette">
+<svg id="capa" viewBox="0 0 848 1264" preserveAspectRatio="none"></svg>
+</div>
+
+<div class="panel">
+<b id="seleccionado">Casilla 1 seleccionada</b>
+<p>Movimiento: <select id="paso">
+<option value="1">1 píxel</option>
+<option value="5" selected>5 píxeles</option>
+<option value="10">10 píxeles</option>
+</select></p>
+<div class="flechas">
+<span></span><button data-move="0,-1">↑</button><span></span>
+<button data-move="-1,0">←</button><button data-move="0,1">↓</button><button data-move="1,0">→</button>
+</div>
+<b>Ajustar tamaño</b>
+<div class="ajustes">
+<button data-size="w,-1">− Ancho</button>
+<button data-size="w,1">+ Ancho</button>
+<button data-size="h,-1">− Alto</button>
+<button data-size="h,1">+ Alto</button>
+</div>
+<p><small>Los tamaños y posiciones se expresan en píxeles de la imagen original.</small></p>
+<div id="datos"></div>
+<button id="copiar">Copiar coordenadas de las 24</button>
+<button id="reiniciar">Restablecer rectángulos</button>
+</div>
+
+<script>
+const W=848,H=1264,NS='http://www.w3.org/2000/svg';
+const svg=document.querySelector('#capa');
+const selector=document.querySelector('#selector');
+const datos=document.querySelector('#datos');
+const paso=document.querySelector('#paso');
+const celdas=[];
+let activa=1,arrastre=null;
+
+function limitar(n,min,max){return Math.max(min,Math.min(max,n))}
+function elemento(tag,attrs){
+ const e=document.createElementNS(NS,tag);
+ for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);
+ return e;
+}
+for(let i=1;i<=24;i++){
+ const b=document.createElement('button');
+ b.textContent=i;
+ b.onclick=()=>seleccionar(i);
+ selector.append(b);
+ const r={id:i,x:Math.min(848-133,452+(i-1)%6*8),y:Math.min(1264-135,977-Math.floor((i-1)/6)*8),w:133,h:135};
+ const g=elemento('g',{});
+ const rect=elemento('rect',{class:'casilla',rx:2});
+ const text=elemento('text',{class:'numero'});
+ text.textContent=i;
+ g.append(rect,text);
+ svg.append(g);
+ celdas.push({...r,g,rect,text,boton:b});
+}
+function pintar(){
+ for(const c of celdas){
+  c.rect.setAttribute('x',c.x);c.rect.setAttribute('y',c.y);
+  c.rect.setAttribute('width',c.w);c.rect.setAttribute('height',c.h);
+  c.text.setAttribute('x',c.x+c.w/2);
+  c.text.setAttribute('y',c.y+c.h/2);
+  c.rect.setAttribute('class','casilla'+(c.id===activa?' activa':''));
+  c.g.style.display=''; 
+  c.g.style.pointerEvents=c.id===activa?'auto':'none';
+  c.boton.classList.toggle('sel',c.id===activa);
+ }
+ const c=celdas[activa-1];
+ document.querySelector('#seleccionado').textContent=
+ `Casilla ${activa} seleccionada · ${c.w} × ${c.h} px`;
+ datos.textContent=`X: ${Math.round(c.x)} px · Y: ${Math.round(c.y)} px\nAncho: ${Math.round(c.w)} px · Alto: ${Math.round(c.h)} px\n\nArrastra el rectángulo o utiliza las flechas.`;
+}
+function seleccionar(n){activa=n;pintar()}
+function punto(e){
+ const b=svg.getBoundingClientRect();
+ return {x:(e.clientX-b.left)/b.width*W,y:(e.clientY-b.top)/b.height*H};
+}
+svg.addEventListener('pointerdown',e=>{
+ const c=celdas[activa-1],p=punto(e);
+ if(p.x<c.x||p.x>c.x+c.w||p.y<c.y||p.y>c.y+c.h)return;
+ e.preventDefault();svg.setPointerCapture(e.pointerId);
+ arrastre={x:p.x,y:p.y,cx:c.x,cy:c.y};
+});
+svg.addEventListener('pointermove',e=>{
+ if(!arrastre)return;
+ const p=punto(e),c=celdas[activa-1];
+ c.x=limitar(arrastre.cx+p.x-arrastre.x,0,W-c.w);
+ c.y=limitar(arrastre.cy+p.y-arrastre.y,0,H-c.h);
+ pintar();
+});
+function parar(){arrastre=null}
+svg.addEventListener('pointerup',parar);
+svg.addEventListener('pointercancel',parar);
+
+document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{
+ const [dx,dy]=b.dataset.move.split(',').map(Number);
+ const c=celdas[activa-1],n=Number(paso.value);
+ c.x=limitar(c.x+dx*n,0,W-c.w);
+ c.y=limitar(c.y+dy*n,0,H-c.h);
+ pintar();
+});
+document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{
+ const [tipo,d]=b.dataset.size.split(',');
+ const c=celdas[activa-1];
+ if(tipo==='w'){
+  const nw=limitar(c.w+Number(d),1,W);
+  c.x=limitar(c.x,0,W-nw);c.w=nw;
+ }else{
+  const nh=limitar(c.h+Number(d),1,H);
+  c.y=limitar(c.y,0,H-nh);c.h=nh;
+ }
+ pintar();
+});
+document.querySelector('#reiniciar').onclick=()=>{
+ for(const c of celdas){
+  c.x=Math.min(W-133,452+(c.id-1)%6*8);
+  c.y=Math.min(H-135,977-Math.floor((c.id-1)/6)*8);
+  c.w=133;c.h=135;
+ }
+ seleccionar(1);
+};
+document.querySelector('#copiar').onclick=async()=>{
+ const salida=celdas.map(c=>
+ `${c.id}: x=${c.x.toFixed(2)}, y=${c.y.toFixed(2)}, ancho=${c.w.toFixed(2)}, alto=${c.h.toFixed(2)}`
+ ).join('\n');
+ try{
+  await navigator.clipboard.writeText(salida);
+  datos.textContent='¡Coordenadas de las 24 casillas copiadas!\n\n'+salida;
+ }catch(e){
+  datos.textContent='No se pudo copiar automáticamente. Mantén pulsado para seleccionar el texto:\n\n'+salida;
+ }
+};
+document.querySelector('#tablero').onerror=()=>{
+ datos.textContent='No se encuentra la imagen del tablero. Comprueba la ruta del archivo.';
+};
+pintar();
+</script>
+</body>
+</html>

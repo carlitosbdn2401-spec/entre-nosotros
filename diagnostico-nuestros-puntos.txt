@@ -1,0 +1,467 @@
+
+========== Nuestros puntos ==========
+tain;object-position:center;">
+          <div class="tienda-sello sello">Detalles Solo Nuestros</div>
+          <div class="tienda-adornos adornos">✦ ❧ ♥ ❧ ✦</div>
+          <p style="font-family:Qwigley,cursive!important;font-size:30px!important;">Pequeñas recompensas para seguir creando recuerdos juntos.</p>
+        </header>
+
+        <section class="tienda-aviso marco aviso">
+          <h2 style="font-family:'Great Vibes',cursive!important;font-size:25px!important;font-weight:600!important;">Nuestros puntos</h2>
+          <p style="font-family:'Great Vibes',cursive!important;font-size:25px!important;">Cada persona tiene su propio saldo y elige cómo gastarlo.</p>
+        </section>
+
+        <section class="tienda-selector marco selector">
+          <label for="tienda-persona" style="font-family:'Great Vibes',cursive!important;;font-size:25px!important;">¿Quién va a comprar?</label>
+          <select id="tienda-persona">
+            <option value="yo" style="font-family:'Great Vibes',cursive!important;font-size:20px!important;">Yo</option>
+            <option value="pareja">Mi pareja</option>
+          </select>
+          <div class="tienda-saldo saldo">
+            <span style="font-family:'Great Vibes',cursive!important;font-size:25px!important;">Tu saldo disponible</span>
+            <strong><span id="tienda-puntos">0</span> <img src="/assets/nuestra-historia/Di.png" alt=""
+
+---
+
+========== FORZAR ORO METALICO ==========
+ortant;
+}
+#contenidoApp .portada-marco .portada-cabecera h1.portada-titulo-imagen img {
+  display:block !important;
+  width:100% !important;
+  max-width:100% !important;
+  height:auto !important;
+  max-height:none !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  margin:0 auto !important;
+}
+</style>
+
+<style>@font-face{font-family:"Great Vibes";src:url("/assets/GreatVibes-Regular-n0yYu52p.ttf") format("truetype");font-weight:normal;font-style:normal;}</style>
+/* FORZAR ORO METALICO EN NUESTROS PUNTOS */
+
+<style>
+/* FORZAR ORO METALICO EN NUESTROS PUNTOS */
+#pantalla-tienda .tienda-aviso h2,
+#pantalla-tienda .tienda-aviso h2 .oro-palabra {
+  display: inline-block !important;
+  background: linear-gradient(135deg,
+    #fff6c7 0%, #f5cf63 12%, #fff6c7 22%,
+    #c89228 36%, #ffe999 48%, #fff6c7 55%,
+    #b57c18 68%, #f5cf63 82%, #b57c18 90%,
+    #f7d774 100%) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245, 207, 99, 0.95) !important;
+}
+</style>
+
+</head>
+<body>
+  <main class="app">
+    <section id="accesoFirebase" style="padding:24px;margin:20px 0;background:#21131b;border:1px solid #8b2945;border-radius:18px
+
+---
+ra h1.portada-titulo-imagen img {
+  display:block !important;
+  width:100% !important;
+  max-width:100% !important;
+  height:auto !important;
+  max-height:none !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  margin:0 auto !important;
+}
+</style>
+
+<style>@font-face{font-family:"Great Vibes";src:url("/assets/GreatVibes-Regular-n0yYu52p.ttf") format("truetype");font-weight:normal;font-style:normal;}</style>
+/* FORZAR ORO METALICO EN NUESTROS PUNTOS */
+
+<style>
+/* FORZAR ORO METALICO EN NUESTROS PUNTOS */
+#pantalla-tienda .tienda-aviso h2,
+#pantalla-tienda .tienda-aviso h2 .oro-palabra {
+  display: inline-block !important;
+  background: linear-gradient(135deg,
+    #fff6c7 0%, #f5cf63 12%, #fff6c7 22%,
+    #c89228 36%, #ffe999 48%, #fff6c7 55%,
+    #b57c18 68%, #f5cf63 82%, #b57c18 90%,
+    #f7d774 100%) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245, 207, 99, 0.95) !important;
+}
+</style>
+
+</head>
+<body>
+  <main class="app">
+    <section id="accesoFirebase" style="padding:24px;margin:20px 0;background:#21131b;border:1px solid #8b2945;border-radius:18px;">
+      <div style="font-size:30px;text-align:center
+
+---
+
+========== .tienda-aviso h2 ==========
+t;
+  width:100% !important;
+  max-width:100% !important;
+  height:auto !important;
+  max-height:none !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  margin:0 auto !important;
+}
+</style>
+
+<style>@font-face{font-family:"Great Vibes";src:url("/assets/GreatVibes-Regular-n0yYu52p.ttf") format("truetype");font-weight:normal;font-style:normal;}</style>
+/* FORZAR ORO METALICO EN NUESTROS PUNTOS */
+
+<style>
+/* FORZAR ORO METALICO EN NUESTROS PUNTOS */
+#pantalla-tienda .tienda-aviso h2,
+#pantalla-tienda .tienda-aviso h2 .oro-palabra {
+  display: inline-block !important;
+  background: linear-gradient(135deg,
+    #fff6c7 0%, #f5cf63 12%, #fff6c7 22%,
+    #c89228 36%, #ffe999 48%, #fff6c7 55%,
+    #b57c18 68%, #f5cf63 82%, #b57c18 90%,
+    #f7d774 100%) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245, 207, 99, 0.95) !important;
+}
+</style>
+
+</head>
+<body>
+  <main class="app">
+    <section id="accesoFirebase" style="padding:24px;margin:20px 0;background:#21131b;border:1px solid #8b2945;border-radius:18px;">
+      <div style="font-size:30px;text-align:center;color:#d4af70;">♡ ✦ ♡</div>
+      <h2 style="display:flex;
+
+---
+idth:100% !important;
+  height:auto !important;
+  max-height:none !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  margin:0 auto !important;
+}
+</style>
+
+<style>@font-face{font-family:"Great Vibes";src:url("/assets/GreatVibes-Regular-n0yYu52p.ttf") format("truetype");font-weight:normal;font-style:normal;}</style>
+/* FORZAR ORO METALICO EN NUESTROS PUNTOS */
+
+<style>
+/* FORZAR ORO METALICO EN NUESTROS PUNTOS */
+#pantalla-tienda .tienda-aviso h2,
+#pantalla-tienda .tienda-aviso h2 .oro-palabra {
+  display: inline-block !important;
+  background: linear-gradient(135deg,
+    #fff6c7 0%, #f5cf63 12%, #fff6c7 22%,
+    #c89228 36%, #ffe999 48%, #fff6c7 55%,
+    #b57c18 68%, #f5cf63 82%, #b57c18 90%,
+    #f7d774 100%) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245, 207, 99, 0.95) !important;
+}
+</style>
+
+</head>
+<body>
+  <main class="app">
+    <section id="accesoFirebase" style="padding:24px;margin:20px 0;background:#21131b;border:1px solid #8b2945;border-radius:18px;">
+      <div style="font-size:30px;text-align:center;color:#d4af70;">♡ ✦ ♡</div>
+      <h2 style="display:flex;align-items:center;justify-content:
+
+---
+a {
+  color: #F8E0F8 !important;
+  -webkit-text-fill-color: #F8E0F8 !important;
+}
+
+#pantalla-tienda #tienda-tipo-nuevo option {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 20px !important;
+  color: #D6A46A !important;
+  -webkit-text-fill-color: #D6A46A !important;
+}
+/* Fin del color de textos de la tienda */
+
+
+/* === TIENDA: textos en dorado champán === */
+#pantalla-tienda .tienda-sello,
+#pantalla-tienda .tienda-adornos,
+#pantalla-tienda .tienda-cabecera > p,
+#pantalla-tienda .tienda-aviso h2,
+#pantalla-tienda .tienda-aviso p,
+#pantalla-tienda .tienda-selector label,
+#pantalla-tienda .tienda-saldo > span,
+#pantalla-tienda .tienda-saldo strong,
+#pantalla-tienda .tienda-saldo strong #tienda-puntos,
+#pantalla-tienda .tienda-prueba h3,
+#pantalla-tienda .tienda-prueba p,
+#pantalla-tienda .tienda-subtitulo,
+#pantalla-tienda .tienda-formulario label,
+#pantalla-tienda .tienda-canje strong,
+#pantalla-tienda .tienda-estado,
+#pantalla-tienda #tienda-canjes .descripcion {
+  color: #D6A46A !important;
+  -webkit-text-fill-color: #D6A46A !important;
+}
+#pantalla-tienda #tienda-persona,
+#pantalla-tienda #tienda-persona option {
+  color: #D6A46A !important;
+  -webkit-text-fill-color: #D6A46A !important;
+}
+
+#pantalla-tienda .tienda-formulario input,
+#pantalla-tienda .tienda-formulario select,
+#pantalla-tienda .tienda-formulario button,
+#pantalla-tienda .tienda-formulario button
+
+---
+
+========== .oro-palabra ==========
+ant;
+  height:auto !important;
+  max-height:none !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  margin:0 auto !important;
+}
+</style>
+
+<style>@font-face{font-family:"Great Vibes";src:url("/assets/GreatVibes-Regular-n0yYu52p.ttf") format("truetype");font-weight:normal;font-style:normal;}</style>
+/* FORZAR ORO METALICO EN NUESTROS PUNTOS */
+
+<style>
+/* FORZAR ORO METALICO EN NUESTROS PUNTOS */
+#pantalla-tienda .tienda-aviso h2,
+#pantalla-tienda .tienda-aviso h2 .oro-palabra {
+  display: inline-block !important;
+  background: linear-gradient(135deg,
+    #fff6c7 0%, #f5cf63 12%, #fff6c7 22%,
+    #c89228 36%, #ffe999 48%, #fff6c7 55%,
+    #b57c18 68%, #f5cf63 82%, #b57c18 90%,
+    #f7d774 100%) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245, 207, 99, 0.95) !important;
+}
+</style>
+
+</head>
+<body>
+  <main class="app">
+    <section id="accesoFirebase" style="padding:24px;margin:20px 0;background:#21131b;border:1px solid #8b2945;border-radius:18px;">
+      <div style="font-size:30px;text-align:center;color:#d4af70;">♡ ✦ ♡</div>
+      <h2 style="display:flex;align-items:center;justify-content:center;text-align
+
+---
+6A46A !important;
+  caret-color: #D6A46A !important;
+}
+</style>
+
+
+<script>
+/* === DORADO AUTOMATICO PARA TODA LA TIENDA === */
+(function () {
+  function aplicarDoradoIndividual(raiz) {
+    if (!raiz) return;
+
+    const walker = document.createTreeWalker(
+      raiz,
+      NodeFilter.SHOW_TEXT
+    );
+
+    const nodos = [];
+
+    while (walker.nextNode()) {
+      const nodo = walker.currentNode;
+      const padre = nodo.parentElement;
+
+      if (
+        padre &&
+        !padre.closest(
+          '.oro-palabra, .oro-letra, script, style, option'
+        ) &&
+        nodo.nodeValue.trim()
+      ) {
+        nodos.push(nodo);
+      }
+    }
+
+    nodos.forEach(nodo => {
+      if (!nodo.parentNode) return;
+
+      const texto = nodo.nodeValue;
+      const fragmento = document.createDocumentFragment();
+
+      const caracteres = typeof Intl.Segmenter === 'function'
+        ? Array.from(new Intl.Segmenter('es', {
+            granularity: 'grapheme'
+          }).segment(texto), parte => parte.segment)
+        : Array.from(texto);
+
+      let palabra = document.createElement('span');
+      palabra.className = 'oro-palabra';
+
+      function cerrarPalabra() {
+        if (palabra.textContent.length) {
+          fragmento.appendChild(palabra);
+          palabra = document.createElement('span');
+          palabra.className = 'oro-palabra';
+        }
+      }
+
+      caracteres.forEach(caracter => {
+ 
+
+---
+nt 70%);
+  transform: rotate(45deg) scaleX(0.22);
+  box-shadow: 0 0 14px 4px rgba(255, 235, 150, 0.8);
+  border-radius: 50%;
+}
+/* === FIN ORO METALIZADO ORIGINAL === */
+
+
+
+
+
+
+
+
+/* === DORADO REPETIDO Y SIN AUREOLA EXCESIVA === */
+#pantalla-tienda .tienda-sello,
+#pantalla-tienda .tienda-cabecera > p {
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+}
+/* === FIN DORADO REPETIDO === */
+
+
+
+
+/* === ORO-PALABRA PARA TODOS LOS TEXTOS DE LA TIENDA === */
+#pantalla-tienda .oro-palabra {
+  background: linear-gradient(
+    135deg,
+    #fff6c7 0%,
+    #f5cf63 12%,
+    #fff6c7 22%,
+    #c89228 36%,
+    #ffe999 48%,
+    #fff6c7 55%,
+    #b57c18 68%,
+    #f5cf63 82%,
+    #b57c18 90%,
+    #f7d774 100%
+  ) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245, 207, 99, 0.95) !important;
+}
+
+/* === DORADO INDIVIDUAL POR CARACTER === */
+#pantalla-tienda .oro-palabra {
+  display: inline-block !important;
+  white-space: nowrap !important;
+  background: linear-gradient(
+    135deg,
+    #fff6c7 0%,
+    #f5cf63 12%,
+    #fff6c7 22%,
+    #c89228 36%,
+    #ffe999 48%,
+    #fff6c7 55%,
+    #b57c18 68%,
+    #f5cf63 82%,
+    #b57c18 90%,
+ 
+
+---
+ 36%,
+    #ffe999 48%,
+    #fff6c7 55%,
+    #b57c18 68%,
+    #f5cf63 82%,
+    #b57c18 90%,
+    #f7d774 100%
+  ) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245, 207, 99, 0.95) !important;
+}
+
+/* === DORADO INDIVIDUAL POR CARACTER === */
+#pantalla-tienda .oro-palabra {
+  display: inline-block !important;
+  white-space: nowrap !important;
+  background: linear-gradient(
+    135deg,
+    #fff6c7 0%,
+    #f5cf63 12%,
+    #fff6c7 22%,
+    #c89228 36%,
+    #ffe999 48%,
+    #fff6c7 55%,
+    #b57c18 68%,
+    #f5cf63 82%,
+    #b57c18 90%,
+    #f7d774 100%
+  ) !important;
+  background-size: 1em 100% !important;
+  background-repeat: repeat !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0.45px rgba(245, 207, 99, 0.95);
+}
+
+#pantalla-tienda .oro-letra {
+  display: inline-block !important;
+  font: inherit !important;
+  line-height: inherit !important;
+  letter-spacing: inherit !important;
+  background: linear-gradient(
+      135deg,
+      #fff6c7 0%,
+      #f5cf63 12%,
+      #fff6c7 22%,
+      #c89228 36
+
+---

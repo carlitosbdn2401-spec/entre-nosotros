@@ -1,0 +1,5 @@
+OK: Diagnóstico temporal eliminado.
+OK: Comentarios sobrantes eliminados.
+OK: Nuestros puntos usa directamente oro-palabra.
+OK: Se conserva el degradado metálico y el contorno.
+OK: Sin cambios de tamaño ni tipografía.

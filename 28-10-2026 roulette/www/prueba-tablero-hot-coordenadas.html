@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Hot Roulette · Tablero de retos</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#12090e;color:#f7d9a5;font-family:Arial,sans-serif}
+header{padding:14px;text-align:center;background:#1b1017;border-bottom:1px solid #681b32}
+h1{font-size:21px;margin:0 0 6px}
+p{font-size:12px;margin:0;color:#e8c9d2}
+#estado{padding:10px;text-align:center;font-size:13px}
+.marco{width:100%;overflow:hidden;position:relative;background:#12090e}
+#tablero{position:relative;width:100%;line-height:0}
+#fondo{display:block;width:100%;height:auto}
+.casilla{position:absolute;border:1px solid #f7d9a5;background:#681b3280;
+color:#fff4d7;font-weight:bold;font-size:clamp(10px,2.5vw,18px);
+display:flex;align-items:center;justify-content:center;line-height:1;
+padding:2px;text-align:center;overflow:hidden;border-radius:4px;
+text-shadow:0 1px 3px #000;cursor:pointer}
+.casilla:active{background:#b43c60d9}
+#modal{display:none;position:fixed;inset:0;background:#000d;z-index:10;
+align-items:center;justify-content:center;padding:18px}
+#contenido{width:min(100%,480px);max-height:85vh;overflow:auto;
+background:#1b1017;border:1px solid #f7d9a5;border-radius:15px;padding:20px;
+line-height:1.5;color:#fff0df}
+#contenido h2{color:#f7d9a5;margin:0 0 12px}
+#contenido button{background:#681b32;color:white;border:1px solid #f7d9a5;
+padding:11px 18px;border-radius:8px;font-size:15px}
+#cerrar{margin-top:18px}
+</style>
+</head>
+<body>
+<header>
+<h1>HOT ROULETTE</h1>
+<p>Tablero de 24 retos · Pulsa una casilla para ver su reto</p>
+</header>
+<div id="estado">Cargando los 24 retos…</div>
+<div class="marco">
+<div id="tablero">
+<img id="fondo" src="assets/ruleta-hot-test/tabla-retos.jpg" alt="Tablero Hot Roulette">
+</div>
+</div>
+<div id="modal"><div id="contenido"><div id="reto"></div>
+<button id="cerrar">Cerrar</button></div></div>
+<script>
+const posiciones=[
+[624.16,965.33],[445.34,976.25],[267.36,979.72],[94.40,970.51],
+[99.84,793.27],[273.04,788.61],[444.46,795.16],[608.30,793.59],
+[116.13,622.68],[277.14,620.43],[441.23,623.10],[602.14,627.18],
+[123.58,485.70],[273.49,485.91],[439.16,484.34],[596.34,491.51],
+[136.11,347.29],[284.24,349.07],[440.22,351.39],[590.55,348.93],
+[138.38,229.16],[278.87,223.30],[439.24,216.81],[594.81,218.11]
+];
+const tablero=document.getElementById('tablero');
+const fondo=document.getElementById('fondo');
+const estado=document.getElementById('estado');
+const modal=document.getElementById('modal');
+const retoBox=document.getElementById('reto');
+let retos=[];
+function colocar(){
+ tablero.querySelectorAll('.casilla').forEach(e=>e.remove());
+ const sx=fondo.clientWidth/848;
+ const sy=fondo.clientHeight/1264;
+ posiciones.forEach((p,i)=>{
+  const b=document.createElement('button');
+  b.className='casilla';
+  b.textContent=String(i+1);
+  b.style.left=(p[0]*sx)+'px';
+  b.style.top=(p[1]*sy)+'px';
+  b.style.width=(133*sx)+'px';
+  b.style.height=(135*sy)+'px';
+  b.addEventListener('click',()=>{
+   const r=retos[i];
+   retoBox.innerHTML='';
+   const titulo=document.createElement('h2');
+   titulo.textContent=(i+1)+'. '+(r?.querySelector('h2,h3,.titulo')?.textContent
+     ||r?.getAttribute('data-titulo')||'Reto '+(i+1));
+   retoBox.appendChild(titulo);
+   if(r){
+    const copia=r.cloneNode(true);
+    copia.querySelectorAll('h2,h3,.titulo').forEach(e=>e.remove());
+    copia.querySelectorAll('button,script,style').forEach(e=>e.remove());
+    retoBox.appendChild(copia);
+   }else{
+    const aviso=document.createElement('p');
+    aviso.textContent='No se ha encontrado el contenido de este reto.';
+    retoBox.appendChild(aviso);
+   }
+   modal.style.display='flex';
+  });
+  tablero.appendChild(b);
+ });
+}
+fondo.addEventListener('load',colocar);
+window.addEventListener('resize',colocar);
+document.getElementById('cerrar').onclick=()=>modal.style.display='none';
+modal.addEventListener('click',e=>{if(e.target===modal)modal.style.display='none'});
+fetch('prueba-tablero-hot.html')
+.then(r=>{if(!r.ok)throw Error('No se pudo abrir la lista de retos');return r.text()})
+.then(html=>{
+ const doc=new DOMParser().parseFromString(html,'text/html');
+ retos=[...doc.querySelectorAll('article.reto')];
+ if(retos.length!==24)throw Error('Se encontraron '+retos.length+' retos en vez de 24');
+ estado.textContent='24 retos cargados · Toca cualquier casilla para abrirla';
+})
+.catch(e=>{estado.textContent='Error al cargar los retos: '+e.message});
+</script>
+</body>
+</html>

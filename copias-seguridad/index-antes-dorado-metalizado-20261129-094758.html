@@ -1,0 +1,5611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#10090d">
+  <title>Entre Nosotros</title>
+  <style>
+    @font-face {
+      font-family: Qwigley;
+      src: url("assets/Qwigley-Regular.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+    }
+    :root {
+      --fondo: #10090d;
+      --panel: #211018;
+      --burdeos: #681b32;
+      --rojo: #c52c4b;
+      --oro: #F7D9A5;
+      --texto: #f8edf0;
+      --suave: #bda9b0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      margin: auto;
+      padding: 28px 20px 40px;
+    }
+
+    header { text-align: center; padding: 20px 0 28px; }
+
+    .simbolo {
+      color: var(--oro);
+      font-size: 29px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Qwigley, cursive;
+      color: var(--oro);
+      font-size: 40px;
+      line-height: 1.15;
+      font-weight: normal;
+      letter-spacing: 0;
+    }
+
+    .subtitulo {
+      color: var(--suave);
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 12px;
+    }
+
+    .fecha {
+      text-align: center;
+      color: var(--oro);
+      font-size: 14px;
+      margin: 0 0 25px;
+    }
+
+    .sobre {
+      background: linear-gradient(145deg, #351522, #1c1017);
+      border: 1px solid #754052;
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 35px #0005;
+    }
+
+    .hora {
+      color: var(--oro);
+      font: 12px Arial, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h2 { font-size: 24px; font-weight: normal; margin: 12px 0; }
+
+    .descripcion {
+      color: var(--suave);
+      font: 14px/1.6 Arial, sans-serif;
+    }
+
+    button {
+      width: 100%;
+      border: 1px solid var(--oro);
+      border-radius: 30px;
+      padding: 14px 18px;
+      margin-top: 18px;
+      color: var(--texto);
+      background: #5c1a30;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button:active { transform: scale(.98); }
+
+    .secundario {
+      background: transparent;
+      border-color: #70404f;
+    }
+
+    .estado {
+      color: var(--oro);
+      font: 12px Arial, sans-serif;
+      margin-top: 12px;
+    }
+
+    .pie {
+      text-align: center;
+      color: #927c85;
+      font-size: 13px;
+      line-height: 1.8;
+      margin-top: 30px;
+    }
+
+    #reto {
+      display: none;
+      margin-top: 18px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #754052;
+      background: #130b10;
+      color: var(--texto);
+      font: 15px/1.5 Arial, sans-serif;
+      resize: vertical;
+    }
+  
+    .perfil {
+      background: linear-gradient(145deg, #211018, #130b10);
+      border: 1px solid #754052;
+      border-radius: 18px;
+      padding: 22px 18px;
+      margin-bottom: 20px;
+    }
+
+    .perfil label {
+      display: block;
+      color: var(--oro);
+      font: 12px Arial, sans-serif;
+      margin: 16px 0 7px;
+    }
+
+    .perfil input, .perfil select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #754052;
+      background: #130b10;
+      color: var(--texto);
+      font-size: 15px;
+    }
+
+    .pareja-resumen {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      margin: 18px 0 5px;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 7px;
+    }
+    .avatar img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .nombre-perfil {
+      color: var(--oro);
+      font-size: 14px;
+    }
+
+  
+/* Navegación romántica */
+.app { padding-bottom: 100px; }
+#panel-inicio { margin-top: 22px; }
+.bienvenida {
+  padding: 25px 21px;
+  border: 1px solid rgba(216,183,121,.35);
+  border-radius: 24px;
+  background: radial-gradient(circle at 90% 5%,rgba(197,44,75,.3),transparent 45%),linear-gradient(145deg,#351522,#211018);
+}
+.mini-titulo { color:var(--oro);font-size:12px;letter-spacing:2px;text-transform:uppercase; }
+.bienvenida h2 { font-size:26px;line-height:1.3;margin:14px 0 10px; }
+.bienvenida p { color:var(--suave);line-height:1.6; }
+.corazon-decorativo { text-align:right;font-size:32px; }
+.titulo-accesos { margin:27px 0 14px;font-size:19px; }
+.rejilla-accesos { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
+button.tarjeta-acceso {
+  width:100%;min-height:125px;padding:15px 13px;text-align:left;
+  color:var(--texto);background:linear-gradient(145deg,#2b1722,#1c1017);
+  border:1px solid rgba(216,183,121,.24);border-radius:19px;
+}
+.icono-acceso { display:block;font-size:27px;margin-bottom:10px; }
+.nombre-acceso { display:block;font-size:15px;font-weight:bold;margin-bottom:5px; }
+.detalle-acceso { display:block;color:var(--suave);font-size:12px;line-height:1.4; }
+#navegacion-inferior {
+  position:fixed;z-index:999;bottom:0;left:50%;transform:translateX(-50%);
+  width:min(100%,480px);box-sizing:border-box;display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;
+  padding:9px 6px calc(9px + env(safe-area-inset-bottom));
+  background:rgba(25,12,19,.97);border-top:1px solid rgba(216,183,121,.25);
+}
+#navegacion-inferior button {
+  min-width:0;padding:7px 1px;color:var(--suave);background:transparent;
+  border:1px solid transparent;border-radius:12px;box-shadow:none;
+  font-size:18px;line-height:1.4;
+}
+#navegacion-inferior .nav-icono { display:block;font-size:21px;margin-bottom:3px; }
+#navegacion-inferior .nav-imagen{display:block;width:33px;height:33px;object-fit:contain;margin:0 auto;}
+#navegacion-inferior button.activo {
+  color:#ffd7e1;background:rgba(197,44,75,.18);border-color:rgba(197,44,75,.28);
+}
+@media(max-width:350px) {
+  .rejilla-accesos { gap:8px; }
+  button.tarjeta-acceso { padding:12px 9px; }
+  #navegacion-inferior button { font-size:18px; }
+}
+
+
+/* Ruleta del amor */
+#navegacion-inferior{grid-template-columns:repeat(6,minmax(0,1fr))}
+.ruleta-cabecera{text-align:center;padding:24px 18px 12px}
+.ruleta-sello{font-size:10px;letter-spacing:3px;color:var(--oro)}
+.ruleta-cabecera h2{font-size:25px;margin:12px 0;color:#ffe1e8}
+.ruleta-cabecera p,.ruleta-aviso p{color:var(--suave);line-height:1.5}
+.ruleta-aviso{display:flex;gap:12px;align-items:center;padding:15px;margin:12px 0 22px;border:1px solid rgba(216,183,121,.3);border-radius:16px;background:linear-gradient(135deg,#2b1722,#160d12)}
+.ruleta-aviso>span{font-size:28px;color:#e88ca5}
+.ruleta-aviso strong{color:var(--oro)}
+.ruleta-aviso p{margin:5px 0 0;font-size:13px}
+/* Cambios exclusivos de las dos tarjetas de la Ruleta del Amor */
+#pantalla-ruleta .ruleta-logo-historia {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+#pantalla-ruleta .ruleta-cabecera h2 {
+  color: #F7D9A5 !important;
+}
+#pantalla-ruleta .ruleta-cabecera p {
+  color: #F7D9A5 !important;
+  font-family: 'Great Vibes', cursive !important;
+}
+#pantalla-ruleta .ruleta-icono-historia {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex: 0 0 34px;
+}
+#pantalla-ruleta .ruleta-aviso {
+  background-image: url("./assets/ruleta-amor/Fondo.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+#pantalla-ruleta .ruleta-aviso p {
+  color: #F7D9A5 !important;
+}
+.ruleta-contenedor{width:min(82vw,310px);aspect-ratio:1;margin:162px auto 24px;position:relative;
+
+  top: 0px;
+}
+.ruleta-flecha{position:absolute;z-index:3;top:-8px;left:50%;transform:translateX(-50%);color:#F7D9A5;font-size:30px;text-shadow:0 2px 8px #000}
+.ruleta-disco{width:100%;height:100%;box-sizing:border-box;border-radius:50%;position:relative;border:5px solid #F7D9A5;box-shadow:0 0 0 5px #351522,0 0 28px rgba(197,44,75,.35);background:conic-gradient(#6b1934 0deg 108deg,#291522 108deg 198deg,#78304b 198deg 270deg,#321321 270deg 338.4deg,#130b10 338.4deg 342deg,#49301d 342deg 360deg);transition:transform 5s cubic-bezier(.12,.72,.08,1);overflow:hidden}
+.ruleta-disco:before{content:"🪙";position:absolute;top:16%;left:42%;font-size:25px}
+.ruleta-disco:after{content:"💋";position:absolute;top:43%;right:12%;font-size:23px}
+.ruleta-centro{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,#4c1b30,#160b12);border:3px solid #F7D9A5;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 14px #160b12}
+.ruleta-centro span{font-size:29px;color:#ffd6e1;line-height:1}
+.ruleta-centro small{font-size:9px;letter-spacing:2px;color:var(--oro);margin-top:4px}
+.ruleta-leyenda{display:grid;gap:8px;margin:20px 0}
+.ruleta-leyenda>div{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:9px;padding:11px 12px;border-radius:12px;border:1px solid rgba(216,183,121,.18);background:#1b1017;font-size:13px}
+.ruleta-leyenda i{font-style:normal;font-size:18px}
+.ruleta-leyenda b{color:var(--oro);font-size:12px}
+.ruleta-secreto{border-color:#7c344c!important;background:linear-gradient(90deg,#1b1017,#30101e)!important}
+.ruleta-secreto span{color:#ffc0d1}
+.ruleta-boton{width:100%;padding:16px;border:1px solid #e5c98f;border-radius:15px;background:linear-gradient(110deg,#76213d,#bd3c62);color:white;font-size:16px;font-weight:bold;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.ruleta-boton:disabled{opacity:.55}
+.ruleta-estado{text-align:center;color:var(--suave);font-size:12px;line-height:1.5}
+.ruleta-resultado{margin-top:20px;padding:22px 18px;text-align:center;border:1px solid rgba(216,183,121,.5);border-radius:20px;background:radial-gradient(circle at top,#482033,#1b1017 70%);animation:ruletaEntrada .7s ease both}
+.ruleta-resultado-icono{font-size:38px}
+.ruleta-resultadotitulo{font-size:22px;font-weight:bold;color:var(--oro);margin:9px 0}
+.ruleta-resultado p{color:#f2dfe5;line-height:1.6}
+.ruleta-revelacion{margin-top:15px;padding:18px;border-radius:15px;background:linear-gradient(145deg,#260d19,#10090d);border:1px solid #8b3655}
+.ruleta-revelacion h3{color:#ff9ab7}
+.ruleta-corazon-misterio{font-size:52px;animation:ruletaLatido 1.2s infinite}
+.ruleta-nota{display:flex;gap:10px;margin:24px 0 12px;padding:12px;border-radius:12px;background:#160d12;color:var(--suave);font-size:11px;line-height:1.5}
+.ruleta-nota p{margin:0}
+.ruleta-nota strong{color:var(--oro)}
+@keyframes ruletaEntrada{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes ruletaLatido{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+
+/* Nuestra tienda romántica */
+.tienda-cabecera{text-align:center;margin:12px 0 22px}
+.tienda-cabecera h2{font-size:27px;margin:10px 0;color:#f7d5df}
+.tienda-cabecera p,.tienda-aviso p{color:#d9c0ca;line-height:1.5}
+.tienda-sello{font-size:10px;letter-spacing:3px;color:#e6b4c5}
+.tienda-aviso,.tienda-saldo,.tienda-prueba,.tienda-nota{background:linear-gradient(135deg,#321722,#21121b);border:1px solid #6c354b;border-radius:16px;padding:15px;margin:12px 0}
+.tienda-saldo{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tienda-saldo strong{font-size:23px;color:#ffd1df}
+.tienda-subtitulo{margin:24px 0 12px;color:#f4cbd8}
+.tienda-catalogo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tienda-producto{background:#24141d;border:1px solid #613349;border-radius:15px;padding:13px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tienda-producto .producto-icono{font-size:29px;display:flex;justify-content:center;align-items:center;min-height:120px}
+.tienda-producto .producto-icono-imagen{display:block;width:100%;height:120px;object-fit:contain;object-position:center}
+.tienda-producto h4{margin:0;color:#ffe3eb;font-size:15px}
+.tienda-producto p{font-size:12px;line-height:1.45;color:#d9c4cc;margin:0;overflow-wrap:anywhere}
+.tienda-producto .producto-precio{font-weight:bold;color:#f5c6d6;margin-top:auto}
+.tienda-producto button{font-size:12px;padding:10px 5px;margin-top:4px}
+.tienda-etiqueta{font-size:10px;color:#e7a9bf}
+.tienda-formulario{background:#20131b;border:1px solid #543044;border-radius:16px;padding:15px}
+.tienda-formulario label{display:block;margin:12px 0 6px;color:#e6c8d2;font-size:13px}
+.tienda-formulario input,.tienda-formulario textarea,.tienda-formulario select,#tienda-persona{width:100%;box-sizing:border-box;margin-bottom:8px}
+.tienda-canjes{display:grid;gap:10px}
+.tienda-canje{padding:13px;border:1px solid #634052;border-radius:13px;background:#261720}
+.tienda-canje strong{color:#f4c5d5}
+.tienda-estado{font-size:12px;color:#e4b8c8}
+.tienda-nota{font-size:12px;line-height:1.6;color:#d8c2cb}
+#navegacion-inferior{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+#navegacion-inferior button{min-width:0;padding-left:1px;padding-right:1px}
+
+.tienda-tarjeta-vale{
+  display:block;
+  width:100%;
+  min-width:0;
+  padding:0;
+  margin:0;
+  border:1px solid #F7D9A5;
+  border-radius:15px;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(180,112,104,.30), transparent 72%),
+    linear-gradient(145deg,#49303a 0%,#2b1924 48%,#170c13 100%);
+  box-shadow:none;
+  cursor:pointer;
+  line-height:0;
+}
+.tienda-tarjeta-vale img{
+  display:block;
+  width:100%;
+  height:100%;
+  margin:0;
+  object-fit:contain;
+  object-position:center;
+  border:0;
+  border-radius:15px;
+}
+#pantalla-tienda .tienda-tarjeta-vale[data-comprar="r2"] img {
+  transform: translateY(-2.4%) scaleY(1.06);
+  transform-origin: center top;
+}
+
+.tienda-tarjeta-vale:active{
+  transform:scale(.98);
+}
+
+@media(max-width:380px){.tienda-catalogo{grid-template-columns:1fr}#navegacion-inferior button{font-size:18px}}
+
+
+/* === ENTRE NOSOTROS: RUEDA DE LUJO === */
+.ruleta-contenedor {
+  width: min(84vw, 330px);
+  margin: 26px auto 30px;
+  filter: drop-shadow(0 16px 22px #0009);
+  isolation: isolate;
+
+  top: 0px;
+}
+.ruleta-contenedor::before {
+  content: "";
+  position: absolute;
+  inset: -13px;
+  z-index: -1;
+  border-radius: 50%;
+  background: conic-gradient(#fff0c2,#8b642b,#f7df9c,#6f491d,#fff0c2,#a87a37,#f7df9c,#fff0c2);
+  box-shadow: 0 0 0 2px #3b201b,0 0 25px #F7D9A555;
+
+  top: 0px;
+}
+.ruleta-disco {
+  border: 7px solid #F7D9A5;
+  outline: 2px solid #fff0bd;
+  outline-offset: -12px;
+  background:
+    radial-gradient(circle at 50% 50%,transparent 0 18%,#fff2c722 18.5% 19%,transparent 19.5%),
+    conic-gradient(#7c1e3b 0deg 108deg,#321321 108deg 198deg,#8a3551 198deg 270deg,#421326 270deg 338.4deg,#130b10 338.4deg 342deg,#62431f 342deg 360deg);
+  box-shadow: inset 0 0 0 4px #4c2630,inset 0 0 22px #000b,0 0 0 3px #8b642b,0 0 24px #c52c4b55;
+}
+.ruleta-centro {
+  width: 84px;
+  height: 84px;
+  background: radial-gradient(circle at 35% 25%,#8e4058,transparent 45%),radial-gradient(circle,#4c1b30,#10070d 78%);
+  border: 4px double #f1d69a;
+  box-shadow: 0 0 0 4px #4b2630,0 0 22px #000,inset 0 0 12px #000;
+}
+.ruleta-centro span { text-shadow: 0 0 12px #ffb4c8,0 2px 4px #000; }
+.ruleta-flecha {
+  z-index: 5;
+  top: -17px;
+  font-size: 34px;
+  color: #ffe7a7;
+  text-shadow: 0 2px 0 #6f491d,0 4px 8px #000;
+}
+.ruleta-boton {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(110deg,#511329,#a82b4d 48%,#6b1934);
+  box-shadow: inset 0 1px #ffe5ad88,0 7px 20px #0006;
+  transition: transform .2s,filter .2s,box-shadow .2s;
+}
+.ruleta-boton:not(:disabled):active { transform: scale(.97);filter: brightness(1.2); }
+.ruleta-boton:not(:disabled)::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  bottom: -50%;
+  left: -40%;
+  width: 25%;
+  transform: rotate(20deg);
+  background: #fff4d944;
+  animation: brilloBoton 4s ease-in-out infinite;
+}
+.ruleta-resultado {
+  border-color: #e2c17d;
+  box-shadow: 0 0 28px #a92b4b33,inset 0 0 22px #F7D9A50b;
+}
+.ruleta-resultado-icono {
+  filter: drop-shadow(0 0 10px #F7D9A555);
+  animation: premioFlota 2s ease-in-out infinite;
+}
+.ruleta-contenedor.girando .ruleta-disco { filter: brightness(1.13) saturate(1.15);
+
+  top: 0px;
+}
+.ruleta-contenedor.girando::before { animation: haloRuleta 1s linear infinite;
+
+  top: 0px;
+}
+@keyframes brilloBoton {
+  0%,65% { left: -40%; }
+  100% { left: 130%; }
+}
+@keyframes haloRuleta { to { transform: rotate(360deg); } }
+@keyframes premioFlota {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ruleta-boton::after,.ruleta-contenedor.girando::before { animation: none !important; }
+}
+
+
+
+.ruleta-resultado{position:relative;isolation:isolate;overflow:hidden}
+.ruleta-resultado::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background-image:radial-gradient(circle at 12% 22%,#fff4bd 0px,#fff4bd 2px,transparent 4px),radial-gradient(circle at 83% 18%,#F7D9A5 0px,#F7D9A5 2px,transparent 4px),radial-gradient(circle at 72% 76%,#ff8fb8 0px,#ff8fb8 2px,transparent 4px),radial-gradient(circle at 24% 82%,#fff0bd 0px,#fff0bd 2px,transparent 4px),radial-gradient(circle at 50% 12%,#fff 0px,#fff 1px,transparent 3px);animation:purpurinaPremio 1.8s ease-out both}
+@keyframes purpurinaPremio{0%{opacity:0;transform:scale(.96)}25%{opacity:1}75%{opacity:.85}100%{opacity:0;transform:scale(1.04)}}
+.ruleta-resultado>*{position:relative;z-index:1}
+.ruleta-resultado.premio-legendario::after{background-image:radial-gradient(circle at 12% 22%,#fff 0 2px,transparent 4px),radial-gradient(circle at 83% 18%,#F7D9A5 0px,#F7D9A5 3px,transparent 5px),radial-gradient(circle at 72% 76%,#ffdf85 0px,#ffdf85 2px,transparent 4px),radial-gradient(circle at 24% 82%,#fff0bd 0px,#fff0bd 3px,transparent 5px);animation-duration:2.5s}
+
+@media (prefers-reduced-motion: reduce){.ruleta-resultado::after{animation:none!important}}
+/* Aro dorado metalico de lujo */
+.ruleta-contenedor::before{
+  inset:-12px;
+  background:conic-gradient(#fff8d9,#9c7130,#f9e5a5,#68451e,#fff0bd,#b1843c,#fff8d9,#76501e,#e8ca83,#fff3c5,#8a6129,#f9e6a8,#6d481e,#fff0bd,#a77a35,#fff7d7,#79521f,#f2d591,#fff4c8,#8b642b,#fff8d9);
+  box-shadow:0 0 0 2px #3b201b,0 0 30px #F7D9A588,inset 0 1px 2px #fff8d9;
+  top:150px;
+}
+.ruleta-disco{border:8px solid #F7D9A5;outline:2px solid #fff0bd;outline-offset:-13px;box-shadow:inset 0 0 0 3px #f4d994,inset 0 0 0 7px #4c2630,inset 0 0 24px #000b,0 0 0 3px #8b642b,0 0 0 6px #321321,0 0 26px #c52c4b66}
+.ruleta-centro{border:4px double #f1d69a;box-shadow:0 0 0 4px #4b2630,0 0 22px #000c,inset 0 2px 5px #fff2c933,inset 0 -5px 10px #000b}
+/* Contador romantico de las dos tiradas mensuales */
+.ruleta-contador {
+  display:flex;
+  justify-content:center;
+  gap:16px;
+  margin:18px auto 4px;
+}
+.ruleta-tirada {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:38px;
+  height:38px;
+  border:1px solid #d5ad72;
+  border-radius:50%;
+  color:#e9b9c9;
+  background:linear-gradient(145deg,#501326,#210812);
+  box-shadow:0 0 12px #a64b6833;
+  font-size:23px;
+  transition:all .3s ease;
+}
+.ruleta-tirada.usada {
+  color:#8b7b80;
+  background:#21171b;
+  border-color:#69535a;
+  box-shadow:none;
+}
+
+/* IMÁGENES DE LAS TIRADAS */
+#ruleta-contador .ruleta-tirada {
+  width: 54px;
+  height: 54px;
+  border: 1px solid #d5ad72;
+  border-radius: 50%;
+  background-image: url("./assets/ruleta-amor/Fondo.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: none;
+  object-fit: contain;
+  overflow: hidden;
+  filter: none;
+}
+#ruleta-contador .ruleta-tirada.usada {
+  filter: brightness(0.30) saturate(0.55);
+  opacity: 0.85;
+}
+
+.ruleta-tiradas-texto {
+  text-align:center;
+  margin:5px auto 14px;
+  color:#F7D9A5;
+  font-size:.92rem;
+}
+.ruleta-tiradas-texto .ruleta-icono-tiradas {
+  width:18px;
+  height:18px;
+  object-fit:contain;
+  vertical-align:middle;
+  margin-left:3px;
+}
+
+
+/* RUleta DE LUJO: metal dorado, gajos finos y volumen */
+.ruleta-disco {
+  background:
+    repeating-conic-gradient(
+      from -.35deg,
+      rgba(255,231,174,.96) 0deg .7deg,
+      transparent .7deg 9deg
+    ),
+    radial-gradient(circle at 32% 23%, #ffffff26, transparent 38%),
+    repeating-conic-gradient(
+      #7c1e3b 0deg 9deg,
+      #321321 9deg 18deg,
+      #8a3551 18deg 27deg,
+      #421326 27deg 36deg
+    );
+  border: 8px solid #F7D9A5;
+  outline: 2px solid #fff0bd;
+  outline-offset: -13px;
+  box-shadow:
+    inset 0 0 0 3px #f4d994,
+    inset 0 0 0 7px #4c2630,
+    inset 0 0 25px #000b,
+    0 0 0 3px #8b642b,
+    0 0 0 6px #321321,
+    0 0 28px #c52c4b66;
+  transition: transform 7.5s cubic-bezier(.12,.78,.08,1);
+}
+.ruleta-contenedor {
+  filter: drop-shadow(0 16px 22px #000b);
+  margin-bottom: 12px;
+
+  top: 0px;
+}
+.ruleta-boton {
+  display: block;
+  position: relative;
+  margin: 0 auto 18px;
+  overflow: hidden;
+  background: linear-gradient(110deg, #5b142d, #a82e51 48%, #76213d);
+  box-shadow: inset 0 1px 0 #ffe9b0aa, 0 6px 20px #0007;
+}
+.ruleta-boton:active {
+  transform: scale(.98);
+}
+
+
+/* Preparación de la ruleta de 40 gajos */
+.ruleta-disco {
+  isolation: isolate;
+  overflow: hidden;
+}
+.ruleta-disco::before,
+.ruleta-disco::after {
+  content: none !important;
+  display: none !important;
+}
+.ruleta-gajos {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.ruleta-marca {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 27px;
+  height: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 2px 2px #000c);
+  user-select: none;
+}
+.ruleta-centro {
+  z-index: 2;
+}
+
+
+/* RULETA 40 GAJOS */
+.ruleta-gajos {
+  background: repeating-conic-gradient(
+    from -.35deg,
+    #F7D9A5 0deg 0.7deg,
+    transparent 0.7deg 9deg
+  );
+}
+.ruleta-marca {
+  position: absolute;
+  width: 27px;
+  height: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 2px 2px #000c);
+}
+
+
+/* ANIMACIONES-PREMIOS-EN */
+.ruleta-resultado.premio-puntos{border-color:#F7D9A5;background:radial-gradient(circle at top,#6c4b12,#1b1017 75%);box-shadow:0 0 30px #F7D9A555}
+.ruleta-resultado.premio-romantico{border-color:#ff8fb8;background:radial-gradient(circle at top,#70203f,#1b1017 75%);box-shadow:0 0 30px #ff5caa55}
+.ruleta-resultado.premio-experiencia{border-color:#e9d09a;background:radial-gradient(circle at top,#51402b,#1b1017 75%);box-shadow:0 0 30px #e9d09a44}
+.ruleta-resultado.premio-picante{border-color:#ff654f;background:radial-gradient(circle at top,#721d25,#1b1017 75%);box-shadow:0 0 32px #ff3d3155}
+.ruleta-resultado.premio-secreto{border-color:#c35b91;background:radial-gradient(circle at top,#38112e,#09070d 80%);box-shadow:0 0 35px #b62b8555}
+.ruleta-resultado.premio-legendario{border-color:#ffe7a0;background:radial-gradient(circle at top,#80601c,#261526 75%);box-shadow:0 0 42px #F7D9A588}
+
+.ruleta-resultado.premio-puntos .icono-revelando{animation:premioMonedas 1.1s ease-out both}@keyframes premioMonedas{0%{opacity:0;transform:translateY(-30px) scale(.4)}70%{opacity:1;transform:translateY(4px) scale(1.2)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.ruleta-resultado.premio-romantico .icono-revelando{animation:premioCorazones 1.2s ease-in-out both}@keyframes premioCorazones{0%{opacity:0;transform:scale(.2)}50%{opacity:1;transform:scale(1.35)}100%{opacity:1;transform:scale(1)}}
+.ruleta-resultado.premio-experiencia .icono-revelando{animation:premioDestello 1.1s ease-out both}@keyframes premioDestello{0%{opacity:0;transform:scale(.5) rotate(-12deg);filter:brightness(2)}60%{opacity:1;transform:scale(1.25) rotate(8deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+.ruleta-resultado.premio-picante .icono-revelando{animation:premioLlamas 1s ease-out both}@keyframes premioLlamas{0%{opacity:0;transform:translateY(15px) scale(.5)}45%{opacity:1;transform:translateY(-7px) scale(1.3)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.ruleta-resultado.premio-secreto .icono-revelando{animation:premioMisterio 1.5s ease-in-out both}@keyframes premioMisterio{0%{opacity:0;transform:scale(.2);filter:brightness(0)}55%{opacity:1;transform:scale(1.2);filter:brightness(1.8)}100%{opacity:1;transform:scale(1);filter:brightness(1)}}
+.ruleta-resultado.premio-legendario .icono-revelando{animation:premioLegendario 1.5s cubic-bezier(.16,1,.3,1) both}@keyframes premioLegendario{0%{opacity:0;transform:scale(.1) rotate(-30deg);filter:brightness(3)}60%{opacity:1;transform:scale(1.5) rotate(12deg);filter:brightness(2)}80%{transform:scale(.9) rotate(-4deg)}100%{opacity:1;transform:scale(1) rotate(0);filter:brightness(1)}}
+
+
+/* ESTILO-INTERFAZ-IMAGEN-20261016 */
+
+/* Fondo oscuro con profundidad */
+body {
+  background:
+    radial-gradient(ellipse at top, #351522 0%, transparent 65%),
+    #12090e;
+  color: #f3e5d8;
+}
+
+/* Contenedor principal */
+.app {
+  max-width: 480px;
+  padding: 24px 20px 40px;
+  background: radial-gradient(circle at top, #2b111a 0%, #12090e 70%);
+  border: 1px solid #3d1b26;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.65);
+}
+
+/* Cabecera: conserva Qwigley y el tamaño de 54 px */
+header h1 {
+  font-family: Qwigley, cursive;
+  font-size: 40px;
+  line-height: 1.15;
+  font-weight: normal;
+  color: #F7D9A5;
+  letter-spacing: 0;
+}
+
+.simbolo {
+  color: #F7D9A5;
+}
+
+.subtitulo {
+  color: #c5b299;
+  letter-spacing: 2px;
+}
+
+.fecha {
+  color: #F7D9A5;
+}
+
+/* Tarjeta principal: efecto cuero burdeos */
+.bienvenida {
+  background: linear-gradient(135deg, #621731 0%, #400e20 100%);
+  border: 1px solid #802342;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow:
+    0 8px 20px rgba(0,0,0,.5),
+    inset 0 1px 2px rgba(255,255,255,.15);
+}
+
+.bienvenida .mini-titulo {
+  color: #F7D9A5;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.bienvenida h2 {
+  color: #f3e5d8;
+  font-size: 24px;
+  font-weight: normal;
+  line-height: 1.35;
+}
+
+.bienvenida p {
+  color: #ebdcd0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.corazon-decorativo {
+  color: #F7D9A5;
+  text-align: right;
+  margin-top: 15px;
+}
+
+/* Título de accesos */
+.titulo-accesos {
+  color: #F7D9A5;
+  font-size: 19px;
+  font-weight: normal;
+  margin: 27px 0 15px;
+}
+
+/* Tarjetas de navegación */
+.rejilla-accesos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+button.tarjeta-acceso {
+  width: 100%;
+  min-width: 0;
+  min-height: 112px;
+  margin: 0;
+  padding: 15px 12px;
+  text-align: left;
+  color: #f3e5d8;
+  background: linear-gradient(145deg, #2b111a, #190d13);
+  border: 1px solid #542233;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+button.tarjeta-acceso:active {
+  transform: scale(.98);
+  background: linear-gradient(145deg, #400e20, #211018);
+}
+
+.icono-acceso {
+  display: block;
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.nombre-acceso {
+  display: block;
+  color: #f3e5d8;
+  font-size: 15px;
+  font-weight: normal;
+  margin-bottom: 5px;
+}
+
+.detalle-acceso {
+  display: block;
+  color: #baa393;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* Acceso: mantiene los campos y el formulario de Firebase */
+#accesoFirebase {
+  background: linear-gradient(145deg, #2b111a, #190d13) !important;
+  border-color: #754052 !important;
+  box-shadow: 0 8px 20px rgba(0,0,0,.35);
+}
+
+#accesoFirebase h2 {
+  color: #F7D9A5 !important;
+}
+
+#accesoFirebase input {
+  padding: 12px;
+  border: 1px solid #754052;
+  border-radius: 10px;
+  background: #130b10;
+  color: #f3e5d8;
+  font-size: 15px;
+}
+
+@media (max-width: 360px) {
+  .app {
+    padding: 20px 12px 30px;
+  }
+
+  .rejilla-accesos {
+    gap: 8px;
+  }
+
+  button.tarjeta-acceso {
+    padding: 12px 9px;
+  }
+}
+
+
+/* ACABADO-CUERO-METAL-V2 */
+
+/* Marco general */
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, #48202e 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 100%, #28101a 0%, transparent 55%),
+    #12090e;
+  color: #f3e5d8;
+}
+
+.app {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(89,38,54,.24), transparent 58%),
+    linear-gradient(160deg, #1c0d14, #12090e 65%);
+  border: 1px solid #57303b;
+  border-radius: 22px 22px 0 0;
+  box-shadow:
+    0 0 0 1px rgba(212,175,55,.07),
+    0 12px 35px rgba(0,0,0,.48);
+}
+
+/* Cabecera elegante */
+header {
+  padding-top: 25px;
+  padding-bottom: 22px;
+}
+
+header h1 {
+  font-family: Qwigley, cursive;
+  font-size: 40px;
+  font-weight: normal;
+  line-height: 1.15;
+  color: #F7D9A5;
+  text-shadow: 0 2px 12px rgba(212,175,55,.16);
+}
+
+.simbolo {
+  color: #F7D9A5;
+  text-shadow: 0 0 12px rgba(212,175,55,.24);
+}
+
+.subtitulo {
+  color: #c8ad99;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+}
+
+.fecha {
+  color: #F7D9A5;
+}
+
+/* Tarjeta principal: cuero burdeos */
+.bienvenida {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 24px 21px;
+  border: 1px solid #985064;
+  border-radius: 15px;
+  background:
+    repeating-linear-gradient(
+      117deg,
+      transparent 0px,
+      rgba(255,225,205,.018) 1px,
+      transparent 3px,
+      rgba(0,0,0,.035) 5px
+    ),
+    radial-gradient(ellipse at 90% 0%, rgba(160,65,86,.30), transparent 55%),
+    linear-gradient(145deg, #702039 0%, #53152b 48%, #360d1d 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,231,205,.18),
+    inset 0 -8px 18px rgba(0,0,0,.20),
+    0 9px 22px rgba(0,0,0,.38);
+}
+
+.bienvenida::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 5px;
+  border: 1px solid rgba(225,193,126,.22);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.bienvenida .mini-titulo {
+  color: #e5c67e;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.bienvenida h2 {
+  color: #fff0e7;
+  font-size: 25px;
+  font-weight: normal;
+  line-height: 1.35;
+}
+
+.bienvenida p {
+  color: #ead6d0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.corazon-decorativo {
+  color: #e5c67e;
+}
+
+/* Títulos de sección */
+.titulo-accesos {
+  color: #F7D9A5;
+  font-size: 19px;
+  font-weight: normal;
+  letter-spacing: .4px;
+}
+
+/* Tarjetas de acceso con borde metálico */
+button.tarjeta-acceso {
+  position: relative;
+  overflow: hidden;
+  min-height: 120px;
+  padding: 15px 13px;
+  color: #f3e5d8;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.045), transparent 42%),
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      rgba(255,255,255,.012) 2px,
+      transparent 4px
+    ),
+    linear-gradient(145deg, #321824, #211019 70%, #180c12);
+  border: 1px solid #70505a;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,239,220,.13),
+    inset 0 -3px 7px rgba(0,0,0,.25),
+    0 4px 10px rgba(0,0,0,.20);
+  transition: border-color .2s, transform .2s, filter .2s;
+}
+
+button.tarjeta-acceso::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  right: 7px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(228,199,121,.4), transparent);
+  pointer-events: none;
+}
+
+button.tarjeta-acceso:active {
+  transform: scale(.98);
+  filter: brightness(1.2);
+  border-color: #d4af70;
+}
+
+.icono-acceso {
+  font-size: 27px;
+}
+
+.nombre-acceso {
+  color: #f7e7db;
+  font-weight: normal;
+  font-size: 15px;
+}
+
+.detalle-acceso {
+  color: #c8b0ac;
+  line-height: 1.45;
+}
+
+/* Botones normales con acabado metálico.
+   No altera el aspecto especial de las tarjetas ni de la ruleta. */
+button:not(.tarjeta-acceso):not(.ruleta-boton):not(#navegacion-inferior button) {
+  color: #fff0e6;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.10), transparent 48%),
+    linear-gradient(135deg, #68515b, #40303a 48%, #2b1b24);
+  border: 1px solid #a38a83;
+  border-radius: 10px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,245,224,.25),
+    inset 0 -2px 3px rgba(0,0,0,.25),
+    0 4px 9px rgba(0,0,0,.20);
+}
+
+button:not(.tarjeta-acceso):not(.ruleta-boton):not(#navegacion-inferior button):active {
+  filter: brightness(1.2);
+}
+
+/* Formulario de acceso */
+#accesoFirebase {
+  background:
+    radial-gradient(ellipse at top, rgba(116,44,68,.28), transparent 70%),
+    linear-gradient(145deg, #29131e, #170c12) !important;
+  border: 1px solid #80606a !important;
+  border-radius: 16px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.08),
+    0 8px 24px rgba(0,0,0,.35);
+}
+
+#accesoFirebase h2 {
+  color: #F7D9A5 !important;
+}
+
+#accesoFirebase input {
+  background: #130b10;
+  color: #f3e5d8;
+  border: 1px solid #80606a;
+  border-radius: 9px;
+}
+
+#accesoFirebase input:focus {
+  outline: 1px solid #d4af70;
+  border-color: #d4af70;
+}
+
+/* Navegación inferior integrada con el acabado */
+#navegacion-inferior {
+  background: rgba(22,10,16,.97);
+  border-top: 1px solid rgba(212,175,55,.38);
+  box-shadow: 0 -5px 20px rgba(0,0,0,.25);
+  backdrop-filter: blur(12px);
+}
+
+#navegacion-inferior button.activo {
+  color: #f4d98f;
+  background: linear-gradient(145deg, rgba(112,32,57,.42), rgba(52,19,33,.55));
+  border-color: rgba(212,175,55,.3);
+}
+
+@media (max-width: 360px) {
+  .app {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  header h1 {
+    font-size: 40px;
+  }
+
+  .bienvenida {
+    padding: 20px 16px;
+  }
+
+  button.tarjeta-acceso {
+    min-height: 112px;
+    padding: 12px 9px;
+  }
+}
+
+
+/* PORTADA NUEVA: estructura sustituida, no superpuesta a la antigua */
+.portada-marco {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 17px 26px;
+  color: #f3e5d8;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(116,39,62,.28), transparent 48%),
+    linear-gradient(160deg,#211019 0%,#12090e 58%,#1c0c14 100%);
+  border: 1px solid #75552b;
+  border-radius: 17px;
+  box-shadow: inset 0 0 0 4px rgba(212,175,55,.045), 0 12px 32px #0009;
+  box-sizing: border-box;
+}
+.portada-cabecera { text-align:center; padding: 4px 0 12px; }
+.portada-cabecera .portada-ornamento {
+  color:#F7D9A5; font-size:12px; letter-spacing:2px; margin-bottom:8px;
+}
+.portada-cabecera h1 {
+  margin:0; padding:0; font-family:Qwigley,cursive!important;
+  font-size:54px!important; line-height:1.15; font-weight:normal!important;
+  color:#F7D9A5!important; letter-spacing:0!important;
+  text-shadow:0 2px 15px #F7D9A533;
+}
+.portada-subtitulo {
+  margin-top:7px; color:#c5b299; font-size:9px; letter-spacing:3px;
+}
+.portada-separador { display:flex; align-items:center; gap:12px; margin:15px 13px 4px; color:#F7D9A5; }
+.portada-separador:before,.portada-separador:after {
+  content:""; flex:1; height:1px; background:linear-gradient(90deg,transparent,#8d6b32,transparent);
+}
+.portada-fecha { text-align:center; color:#F7D9A5; font-size:12px; letter-spacing:1px; margin:8px 0 19px; }
+.portada-bienvenida {
+  position:relative; overflow:hidden; text-align:center;
+  padding:22px 18px 19px; margin-bottom:25px;
+ border-radius:12px;
+  background:
+    radial-gradient(ellipse at 50% 0%,#76223e 0%,transparent 70%),
+    linear-gradient(145deg,#54172e,#2a101c 78%);
+
+}
+.portada-bienvenida:before,.portada-bienvenida:after {
+  content:"✦"; position:absolute; color:#F7D9A5; opacity:.55; font-size:15px;
+}
+.portada-bienvenida:before { top:12px; left:13px; }
+.portada-bienvenida:after { bottom:12px; right:13px; }
+.portada-etiqueta { color:#e0c17c; font-size:9px; letter-spacing:2px; }
+.portada-corazon { color:#F7D9A5; font-size:37px; line-height:1.4; margin-top:7px; text-shadow:0 0 17px #F7D9A540; }
+.portada-bienvenida h2 { color:#f7e9d5; font-family:Georgia,serif; font-weight:normal; font-size:22px; line-height:1.3; margin:4px 0 10px; }
+.portada-bienvenida p { color:#e0cfc3; font-size:13px; line-height:1.65; margin:0 auto; max-width:310px; }
+.portada-firma { color:#F7D9A5; font-family:Georgia,serif; font-size:12px; font-style:italic; margin-top:15px; }
+.portada-firma span { margin-left:5px; }
+.portada-titulo-seccion { display:flex; align-items:center; justify-content:center; gap:13px; margin:0 0 15px; color:#F7D9A5; }
+.portada-titulo-seccion > span { font-size:15px; }
+.portada-titulo-seccion small { display:block; text-align:center; color:#bba37c; font-size:8px; letter-spacing:2.5px; margin-bottom:4px; }
+.portada-titulo-seccion h2 { margin:0; color:#f3e5d8; font-family:Georgia,serif; font-size:21px; font-weight:normal; text-align:center; }
+.portada-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.portada-grid button.tarjeta-acceso {
+  box-sizing:border-box; position:relative; display:flex; flex-direction:column;
+  align-items:center; justify-content:flex-start; width:100%; min-width:0;
+  min-height:158px; padding:17px 10px 14px; margin:0;
+  color:#f3e5d8; text-align:center;
+  border:1px solid #75552b; border-radius:11px;
+  background:linear-gradient(145deg,#351923 0%,#211019 72%,#180c12 100%);
+  box-shadow:inset 0 1px 0 #ffffff0c, 0 5px 12px #0004;
+  transition:transform .15s,border-color .15s,background .15s;
+}
+.portada-grid button.tarjeta-acceso:active { transform:scale(.97); border-color:#e1bd62; background:#492034; }
+.portada-grid .portada-icono { color:#F7D9A5; font-size:10px; position:absolute; top:8px; right:10px; }
+.portada-grid .icono-acceso { display:block; font-size:27px; line-height:1.3; margin:9px 0 2px; }
+.portada-grid .nombre-acceso { display:block; color:#e7c879; font-family:Georgia,serif; font-size:15px; font-weight:normal; line-height:1.35; overflow-wrap:anywhere; }
+.portada-grid .detalle-acceso { display:block; color:#c6b3b5; font-size:10px; line-height:1.45; margin-top:6px; overflow-wrap:anywhere; }
+.portada-grid .portada-flecha { color:#a98749; font-size:11px; margin-top:auto; padding-top:7px; }
+.portada-pie { text-align:center; color:#a99479; font-size:8px; letter-spacing:2px; margin:23px 0 0; }
+.portada-pie span { color:#F7D9A5; padding:0 5px; }
+@media(max-width:350px) {
+  .portada-marco { padding:16px 11px 22px; }
+  .portada-grid { gap:8px; }
+  .portada-grid button.tarjeta-acceso { min-height:150px; padding:14px 7px 11px; }
+  .portada-grid .nombre-acceso { font-size:13px; }
+  .portada-grid .detalle-acceso { font-size:9px; }
+}
+
+
+/* ACABADO GALACTICO DORADO */
+body {
+  background-color:#10070e !important;
+  background-image:
+    radial-gradient(1px 1px at 8% 7%,#f4dfaa 99%,transparent),
+    radial-gradient(2px 2px at 82% 13%,#d9b66b 99%,transparent),
+    radial-gradient(1px 1px at 35% 23%,#fff0cf 99%,transparent),
+    radial-gradient(2px 2px at 91% 38%,#F7D9A5 99%,transparent),
+    radial-gradient(1px 1px at 17% 48%,#f4dfaa 99%,transparent),
+    radial-gradient(1px 1px at 73% 59%,#fff0cf 99%,transparent),
+    radial-gradient(2px 2px at 11% 76%,#F7D9A5 99%,transparent),
+    radial-gradient(1px 1px at 86% 87%,#f4dfaa 99%,transparent),
+    radial-gradient(ellipse at 15% 16%,#54203666,transparent 45%),
+    radial-gradient(ellipse at 85% 54%,#651c3b55,transparent 42%),
+    radial-gradient(ellipse at 48% 95%,#3a142b77,transparent 48%),
+    linear-gradient(155deg,#180b14,#0d070c 65%,#1b0b16) !important;
+  background-attachment:fixed !important;
+}
+.portada-marco {
+  max-width:480px !important;
+  width:100% !important;
+  padding:20px 16px 28px !important;
+  margin:0 auto !important;
+  color:#f5e8d8 !important;
+  background:
+    radial-gradient(ellipse at 50% 0%,#70254140,transparent 53%),
+    transparent !important;
+  border:1px solid #F7D9A5 !important;
+  border-radius:17px !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255,239,207,.28),
+    inset 0 -5px 8px rgba(0,0,0,.32),
+    inset 0 0 0 2px rgba(212,175,55,.10),
+    0 3px 0 #8b6938,
+    0 5px 0 #34202a,
+    0 9px 0 #170c13,
+    0 13px 22px rgba(0,0,0,.48) !important;
+  box-sizing:border-box !important;
+}
+.portada-cabecera h1 {
+  color:#F7D9A5 !important;
+  font-size:58px !important;
+  text-shadow:0 0 12px #F7D9A540,0 2px 2px #000 !important;
+}
+.portada-subtitulo {
+  color:#e1cda7 !important;
+  letter-spacing:3px !important;
+}
+.portada-separador:before,.portada-separador:after { content:none!important; display:none!important;
+  background:linear-gradient(90deg,transparent,#F7D9A5,transparent) !important;
+}
+.portada-fecha {
+  color:#e0c078 !important;
+  text-shadow:0 0 8px #F7D9A533;
+}
+.portada-bienvenida {
+  background:
+    radial-gradient(ellipse at 50% 0%,#85304c 0%,transparent 78%),
+    linear-gradient(145deg,#54182f,#351321 65%,#24101b) !important;
+
+
+
+}
+.portada-etiqueta {color:#e9cf8b !important;letter-spacing:2px !important;}
+.portada-corazon {
+  color:#e2bf69 !important;
+  text-shadow:0 0 18px #e0b74c55 !important;
+}
+.portada-bienvenida h2 {color:#fff0dc !important;}
+.portada-bienvenida p {color:#ead9d0 !important;}
+.portada-firma {color:#F7D9A5 !important;}
+.portada-titulo-seccion h2 {color:#f5e5ce !important;}
+.portada-titulo-seccion small {color:#d4b778 !important;}
+.portada-grid {gap:13px !important;}
+.portada-grid button.tarjeta-acceso {
+  min-height:166px !important;
+  padding:16px 10px 13px !important;
+  background:
+    radial-gradient(ellipse at 50% 0%,#65243b80,transparent 75%),
+    linear-gradient(150deg,#351824,#1b1018 80%) !important;
+  border:1px solid #9c793f !important;
+  border-radius:13px !important;
+  box-shadow:inset 0 0 0 3px #F7D9A50b,inset 0 1px 0 #fff1,0 6px 15px #0007 !important;
+}
+.portada-grid button.tarjeta-acceso:active {
+  background:linear-gradient(145deg,#60243c,#321321) !important;
+  border-color:#f0d58b !important;
+}
+.portada-grid .portada-icono {
+  color:#e1bd69 !important;
+  text-shadow:0 0 8px #F7D9A533;
+}
+.portada-grid .icono-acceso {
+  width:49px !important;
+  height:49px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  border:1px solid #c5a15b !important;
+  border-radius:50% !important;
+  background:radial-gradient(circle at 35% 25%,#68404a,#29131e 75%) !important;
+  box-shadow:inset 0 0 0 3px #F7D9A510,0 0 12px #F7D9A512 !important;
+  font-size:23px !important;
+  margin:7px 0 10px !important;
+}
+.portada-grid .nombre-acceso {
+  color:#ebcf88 !important;
+  font-size:15px !important;
+}
+.portada-grid .detalle-acceso {
+  color:#d5c2c0 !important;
+}
+.portada-grid .portada-flecha {color:#F7D9A5 !important;}
+.portada-pie {
+  color:#c9ad7c !important;
+  letter-spacing:2px !important;
+}
+.portada-pie span {color:#e6c46e !important;}
+@media(max-width:350px) {
+  .portada-marco {padding-left:11px !important;padding-right:11px !important;}
+  .portada-grid {gap:9px !important;}
+}
+
+
+/* AJUSTES RESPONSIVOS LIMPIOS */
+*,*::before,*::after { box-sizing:border-box; }
+html,body { width:100%; min-width:0; margin:0; overflow-x:hidden; }
+main.app { width:100%; max-width:440px; margin:0 auto; }
+#contenidoApp { width:100%; min-width:0; }
+.portada-marco { width:100%; min-width:0; background-image:none; }
+.portada-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.portada-grid button.tarjeta-acceso { width:100%; min-width:0; }
+#navegacion-inferior { left:50%; transform:translateX(-50%); width:100%; max-width:440px; }
+@media(max-width:350px) {
+  main.app { padding-left:10px; padding-right:10px; }
+  .portada-grid { gap:8px; }
+}
+
+
+
+    /* CABECERA RECONSTRUIDA: PASO 2 */
+    .portada-cabecera {
+      text-align: center !important;
+      padding: 8px 0 18px !important;
+    }
+    .portada-cabecera .portada-ornamento {
+      color: #F7D9A5 !important;
+      font-size: 12px !important;
+      letter-spacing: 2px !important;
+      line-height: 1.8 !important;
+      text-shadow: 0 0 8px rgba(216,183,121,.2) !important;
+    }
+    .portada-cabecera h1 {
+      margin: 4px 0 2px !important;
+      padding: 0 !important;
+      font-family: Qwigley, cursive !important;
+      font-size: 54px !important;
+      font-weight: normal !important;
+      line-height: 1.15 !important;
+      color: #F7D9A5 !important;
+      text-align: center !important;
+      text-shadow: 0 1px 2px #000, 0 0 12px rgba(212,175,55,.18) !important;
+    }
+    .portada-subtitulo {
+      margin-top: 4px !important;
+      color: #e1cda7 !important;
+      font-family: Georgia, serif !important;
+      font-size: 10px !important;
+      letter-spacing: 3px !important;
+      line-height: 1.7 !important;
+      text-align: center !important;
+    }
+    .portada-separador {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 12px !important;
+      margin: 12px auto 0 !important;
+      color: #F7D9A5 !important;
+    }
+    .portada-separador::before,
+    .portada-separador::after {
+      content: "" !important;
+      display: block !important;
+      width: 64px !important;
+      height: 1px !important;
+      background: linear-gradient(90deg, transparent, #F7D9A5, transparent) !important;
+    }
+    .portada-separador span {
+      color: #F7D9A5 !important;
+      font-size: 18px !important;
+    }
+    /* FIN CABECERA RECONSTRUIDA */
+
+
+
+/* CORRECCIÓN COLOR DORADO CABECERA */
+#contenidoApp .portada-marco .portada-cabecera h1 {
+  color: #F7D9A5 !important;
+  -webkit-text-fill-color: #F7D9A5 !important;
+  text-shadow: 0 1px 2px #000, 0 0 12px rgba(212,175,55,.25) !important;
+}
+/* FIN CORRECCIÓN COLOR DORADO CABECERA */
+/* Título principal más grande */
+#contenidoApp .portada-marco .portada-cabecera h1 { font-size: 70px !important; }
+
+
+
+
+/* TARJETA DE BIENVENIDA RECONSTRUIDA */
+#contenidoApp .portada-bienvenida {
+  display: block !important;
+  margin: 18px 0 24px !important;
+  padding: 24px 19px 21px !important;
+  text-align: center !important;
+  color: #F7D9A5 !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(135,48,72,.48), transparent 72%),
+    linear-gradient(145deg, #451a2b, #2b1420 70%, #211019) !important;
+
+
+
+
+  border: 1.25px solid #D4AF37 !important;
+  border-radius: 14px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,245,200,.85),
+    inset 0 -1px 0 rgba(255,245,195,.95),
+    inset 0 2px 2px rgba(255,239,207,.28),
+    inset 0 -5px 8px rgba(0,0,0,.32),
+    inset 0 0 0 1px rgba(212,175,55,.10),
+    0 4px 0 #8b6938,
+    0 6px 0 #34202a,
+    0 10px 0 #170c13,
+    0 14px 23px rgba(0,0,0,.50) !important;
+}
+#contenidoApp .portada-etiqueta {
+  color: #F7D9A5 !important;
+  font-size: 10px !important;
+  letter-spacing: 2px !important;
+  line-height: 1.7 !important;
+}
+#contenidoApp .portada-corazon {
+  margin: 8px 0 !important;
+  color: #F7D9A5 !important;
+  font-size: 37px !important;
+  line-height: 1.3 !important;
+  text-shadow: 0 1px 0 #F9E3B8, 0 2px 3px #AF6B36, 0 0 10px #F7D9A580, 0 0 20px #F7D9A540 !important;
+}
+#contenidoApp .portada-bienvenida h2 {
+  margin: 5px 0 10px !important;
+  color: #F7D9A5 !important;
+  font-family: Georgia, serif !important;
+  font-size: 21px !important;
+  font-weight: normal !important;
+  line-height: 1.35 !important;
+}
+#contenidoApp .portada-bienvenida p {
+  margin: 0 !important;
+  color: #F7D9A5 !important;
+  font-size: 13px !important;
+  line-height: 1.75 !important;
+}
+#contenidoApp .portada-firma {
+  margin-top: 16px !important;
+  color: #F7D9A5 !important;
+  font-family: Georgia, serif !important;
+  font-size: 13px !important;
+  font-style: italic !important;
+}
+#contenidoApp .portada-firma span {
+  color: #F7D9A5 !important;
+}
+/* FIN TARJETA DE BIENVENIDA RECONSTRUIDA */
+
+
+
+/* ACABADO DORADO: SECCION Y TARJETAS */
+#contenidoApp .portada-titulo-seccion {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  margin: 8px 0 19px !important;
+  padding: 15px 8px 13px !important;
+  border-top: 1px solid rgba(211,174,99,.38) !important;
+  border-bottom: 1px solid rgba(211,174,99,.25) !important;
+}
+#contenidoApp .portada-titulo-seccion > span {
+  color: #F7D9A5 !important;
+  font-size: 17px !important;
+  text-shadow: 0 1px 0 #F9E3B8, 0 2px 3px #AF6B36, 0 0 10px #F7D9A580, 0 0 20px #F7D9A540 !important;
+}
+#contenidoApp .portada-titulo-seccion small {
+  color: #F7D9A5 !important;
+  font-size: 9px !important;
+  letter-spacing: 3px !important;
+  margin-bottom: 5px !important;
+}
+#contenidoApp .portada-titulo-seccion h2 {
+  color: #F7D9A5 !important;
+  font-family: Georgia,serif !important;
+  font-size: 23px !important;
+  font-weight: normal !important;
+  letter-spacing: .3px !important;
+}
+#contenidoApp .portada-grid {
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 14px !important;
+  align-items: stretch !important;
+}
+#contenidoApp .portada-grid button.tarjeta-acceso {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 170px !important;
+  padding: 17px 11px 13px !important;
+  overflow: hidden !important;
+  text-align: center !important;
+  color: #F7D9A5 !important;
+  border: 2px solid #B99558 !important;
+  border-radius: 15px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,250,230,.98),
+    inset 0 2px 4px rgba(255,239,207,.38),
+    inset 0 0 9px rgba(255,235,190,.18),
+    inset 0 -1px 0 rgba(255,235,200,.98),
+    inset 0 -2px 0 rgba(169,129,67,.88),
+    inset 0 -4px 6px rgba(232,194,125,.30),
+    inset 0 0 0 1px rgba(255,225,175,.50),
+    inset 0 0 0 2px rgba(185,149,88,.24),
+    0 1px 0 rgba(255,225,175,.25),
+    0 3px #A78343,
+    0 5px #34251d,
+    0 9px #170c13,
+    0 13px 22px #0000007a !important;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease !important;
+}
+#contenidoApp .portada-grid button.tarjeta-acceso:active {
+  transform: scale(.97) !important;
+  border-color: #E8C98D !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,250,230,.98),
+    inset 0 2px 4px rgba(255,239,207,.38),
+    inset 0 0 9px rgba(255,235,190,.18),
+    inset 0 -1px 0 rgba(255,235,200,.98),
+    inset 0 -2px 0 rgba(169,129,67,.88),
+    inset 0 -4px 6px rgba(232,194,125,.30),
+    inset 0 0 0 1px rgba(255,225,175,.50),
+    inset 0 0 0 2px rgba(185,149,88,.24),
+    0 1px 0 rgba(255,225,175,.25),
+    0 3px #A78343,
+    0 5px #34251d,
+    0 9px #170c13,
+    0 13px 22px #0000007a !important;
+}
+#contenidoApp .portada-grid .portada-icono {
+  position: absolute !important;
+  top: 8px !important;
+  right: 10px !important;
+  color: #F7D9A5 !important;
+  font-size: 12px !important;
+}
+#contenidoApp .portada-grid .icono-acceso {
+  display: block !important;
+  margin: 7px 0 10px !important;
+  font-size: 31px !important;
+  line-height: 1.25 !important;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)) !important;
+}
+#contenidoApp .portada-grid .nombre-acceso {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 0 5px !important;
+  color: #F7D9A5 !important;
+  font-family: Georgia,serif !important;
+  font-size: 15px !important;
+  font-weight: normal !important;
+  line-height: 1.4 !important;
+  overflow-wrap: anywhere !important;
+}
+#contenidoApp .portada-grid .detalle-acceso {
+  display: block !important;
+  width: 100% !important;
+  margin-top: 3px !important;
+  color: #F7D9A5 !important;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+  overflow-wrap: anywhere !important;
+}
+#contenidoApp .portada-grid .portada-flecha {
+  display: block !important;
+  margin-top: auto !important;
+  padding-top: 9px !important;
+  color: #F7D9A5 !important;
+  font-size: 13px !important;
+}
+@media (max-width: 350px) {
+  #contenidoApp .portada-grid { gap: 9px !important; }
+  #contenidoApp .portada-grid button.tarjeta-acceso {
+    min-height: 158px !important;
+    padding: 15px 7px 11px !important;
+  }
+  #contenidoApp .portada-grid .nombre-acceso { font-size: 13px !important; }
+  #contenidoApp .portada-grid .detalle-acceso { font-size: 10px !important; }
+}
+/* FIN ACABADO DORADO */
+
+
+/* ICONOS REALISTAS DE LAS SEIS TARJETAS */
+#contenidoApp .portada-grid .icono-acceso-img {
+  display: block;
+  width: 100px;
+  height: 100px;
+  max-width: 100%;
+  object-fit: contain;
+  margin: 8px auto 2px;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .35));
+}
+#contenidoApp .portada-grid [data-vista-menu="nosotros"] .icono-acceso-img {
+  width: 108px;
+  height: 108px;
+}
+@media (max-width: 380px) {
+  #contenidoApp .portada-grid .icono-acceso-img {
+    width: 80px;
+    height: 80px;
+  }
+  #contenidoApp .portada-grid [data-vista-menu="nosotros"] .icono-acceso-img {
+    width: 88px;
+    height: 88px;
+  }
+}
+/* FIN ICONOS REALISTAS */
+
+
+/* Fuentes de Entre Nosotros */
+@font-face { font-family: Lora; src: url("assets/Lora-Variable.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: Nunito; src: url("assets/Nunito-Variable.ttf") format("truetype"); font-weight: 200 1000; font-display: swap; }
+body { font-family: Lora, serif; }
+button, input, select, textarea, nav, .portada-grid .nombre-acceso { font-family: Nunito, sans-serif; }
+header h1, h1 { font-family: Qwigley, cursive; }
+
+/* Dorado champán del lazo de la caja de regalo */
+:root { --oro: #F7D9A5; }
+
+/* Ajuste limitado al título y textos dorados */
+:root { --oro: #F7D9A5; }
+#contenidoApp .portada-marco .portada-cabecera h1 {
+  color: #F7D9A5 !important;
+  -webkit-text-fill-color: #F7D9A5 !important;
+  font-size: 70px !important;
+  margin: 4px 0 2px !important;
+  padding: 0 !important;
+  text-shadow: none !important;
+}
+#contenidoApp .portada-etiqueta,
+#contenidoApp .portada-corazon,
+#contenidoApp .portada-firma,
+#contenidoApp .portada-firma span,
+#contenidoApp .portada-titulo-seccion > span,
+#contenidoApp .portada-titulo-seccion small,
+#contenidoApp .portada-titulo-seccion h2,
+#contenidoApp .portada-grid .nombre-acceso,
+#contenidoApp .portada-grid .detalle-acceso,
+#contenidoApp .portada-grid .portada-flecha,
+.simbolo, .fecha, .bienvenida .mini-titulo,
+.corazon-decorativo, .titulo-accesos, #accesoFirebase h2 {
+  color: #F7D9A5 !important;
+}
+#contenidoApp .portada-corazon,
+#contenidoApp .portada-titulo-seccion > span {
+  text-shadow: none !important;
+}
+/* Corazón rojo rubí con volumen 3D: solo en la bienvenida */
+#contenidoApp .portada-bienvenida .portada-corazon {
+  color: #e60026 !important;
+  -webkit-text-fill-color: #e60026 !important;
+  font-family: Georgia, serif !important;
+  font-size: 43px !important;
+  line-height: 1.3 !important;
+  text-shadow:
+    0 -1px 1px #ffb0b8,
+    0 1px 0 #ff5268,
+    0 2px 0 #c90020,
+    0 4px 3px #760014,
+    0 6px 8px #0009,
+    0 0 12px #ff173955 !important;
+  filter: drop-shadow(0 2px 3px #8c001b);
+}
+
+/* Corazón grande sin alterar la altura de la tarjeta */
+#contenidoApp .portada-bienvenida .portada-corazon {
+  display: block !important;
+  height: 58px !important;
+  margin: 7px auto 0 !important;
+  text-align: center !important;
+  position: relative !important;
+  overflow: visible !important;
+}
+#contenidoApp .portada-bienvenida .portada-corazon img {
+  display: block !important;
+  position: absolute !important;
+  width: 44px !important;
+  height: 44px !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)) !important;
+}
+
+@font-face {
+  font-family: 'Fontix';
+  src: url('/assets/Fontix.ttf') format('truetype');
+  font-display: swap;
+}
+
+
+.avatar-junto-nombre {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex: 0 0 24px;
+  vertical-align: middle;
+}
+.perfil-resumen-persona {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+.perfil-resumen-persona .nombre-perfil {
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+
+.campo-nombre-avatar {
+  width: 100%;
+  box-sizing: border-box;
+}
+.campo-nombre-avatar .nombre-con-avatar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 0 !important;
+  border-radius: 10px;
+  padding: 3px 8px;
+  overflow: hidden;
+}
+.campo-nombre-avatar .nombre-con-avatar input {
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 24px;
+  max-width: calc(100% - 36px);
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 8px 0 8px 4px;
+  margin: 0;
+}
+.campo-nombre-avatar .nombre-con-avatar .avatar-junto-nombre {
+  position: static;
+  display: block;
+  transform: none;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* BARRA INFERIOR: ANCHO COMPLETO Y ELEMENTOS ALINEADOS */
+#navegacion-inferior {
+  width: 100vw !important;
+  max-width: none !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  gap: 2px !important;
+  padding-left: 3px !important;
+  padding-right: 3px !important;
+}
+#navegacion-inferior button {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  padding: 7px 0 !important;
+  font-size: 15px !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+}
+#navegacion-inferior .nav-icono {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 0 3px !important;
+}
+#navegacion-inferior .nav-imagen {
+  width: 33px !important;
+  height: 33px !important;
+  margin: 0 auto !important;
+  object-fit: contain !important;
+}
+/* FIN BARRA INFERIOR */
+
+
+/* TEXTO HOT ROULETTE: PRUEBA */
+.ruleta-contenedor #ruleta-hotroulette-texto {
+  position: absolute !important;
+  left: calc(50% + 83px) !important;
+  top: 0px;
+  transform: translate(-50%, -50%) !important;
+  width: 260px;
+  text-align: center !important;
+  font-family: "Great Vibes", cursive !important;
+  font-size: 26px !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+  color: #fff0a6 !important;
+  -webkit-text-stroke: 1.5px #000;
+  paint-order: stroke fill !important;
+  text-shadow: 1px 1px 2px #000;
+  z-index: 21 !important;
+  pointer-events: none !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+
+}
+
+
+.ruleta-contenedor #ruleta-hotroulette-texto .hot-palabra {
+  display: inline-block;
+  transform: rotate(16deg);
+
+  top: 0px;
+}
+.ruleta-contenedor #ruleta-hotroulette-texto .roulette-palabra {
+  display: inline-block;
+  transform: rotate(-16deg);
+
+  top: 0px;
+}
+
+
+/* ACCESO PULSABLE A HOT ROULETTE */
+.ruleta-contenedor #boton-abrir-ruleta-hot {
+  position: absolute !important;
+  left: calc(50% + 93px) !important;
+  top: calc(100% - 28px) !important;
+  width: 208px !important;
+  height: 208px !important;
+  transform: translate(-50%, -50%) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  z-index: 22 !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+}
+.ruleta-contenedor #boton-abrir-ruleta-hot:focus-visible {
+  outline: 2px solid #F7D9A5 !important;
+  outline-offset: 3px !important;
+
+  top: 0px;
+}
+
+</style>
+<link rel="stylesheet" href="/css/diario-libro.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/css/lugares-especiales.css">
+
+
+<style id="estilo-nosotros-dorado">
+/* Los estilos unificados controlan esta pantalla. */
+</style>
+
+
+
+<style id="tema-unificado-entre-nosotros">
+@font-face {
+  font-family: 'Great Vibes';
+  src: url('/assets/fuentes/GreatVibes-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --oro: #F7D9A5;
+  --burdeos: #681b32;
+  --fondo: #12090e;
+  --panel: #211018;
+}
+body {
+  background-color: var(--fondo);
+}
+button,
+input[type="button"],
+input[type="submit"] {
+  font-family: 'Great Vibes', cursive !important;
+}
+h1, h2, h3, h4,
+.tienda-cabecera h2,
+.ruleta-cabecera h2,
+.tienda-subtitulo {
+  font-family: 'Great Vibes', cursive !important;
+}
+p, .descripcion, .estado, label,
+input, textarea, select,
+.tienda-producto p, .tienda-estado,
+.ruleta-aviso p, .ruleta-estado, .ruleta-nota {
+  font-family: Lora, Georgia, serif;
+}
+button:not(.nav-imagen):not(.tarjeta-acceso):not(#navegacion-inferior button) {
+  border: 1.5px solid var(--oro);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #351522, #1c1017);
+  color: #fff;
+}
+.sobre, .perfil,
+.tienda-aviso, .tienda-saldo, .tienda-prueba, .tienda-nota,
+.tienda-producto, .tienda-formulario, .tienda-canje,
+.ruleta-aviso, .ruleta-leyenda > div, .ruleta-resultado,
+.ruleta-revelacion, .ruleta-nota {
+  border-color: var(--oro);
+  border-width: 1.5px;
+}
+.perfil input, .perfil select,
+.tienda-formulario input, .tienda-formulario textarea,
+.tienda-formulario select, #tienda-persona {
+  border: 1.5px solid var(--oro) !important;
+  background: linear-gradient(145deg, #211018, #130b10);
+  color: #fff;
+}
+#navegacion-inferior {
+  border-top: 1.5px solid var(--oro) !important;
+}
+.pie {
+  border-color: var(--oro);
+}
+.perfil .pareja-resumen > div {
+  border: 1.5px solid var(--oro);
+  background: linear-gradient(145deg, #351522, #1c1017);
+  border-radius: 16px;
+}
+#boton-pregunta-diaria {
+  padding: 8px !important;
+  background: #12090e !important;
+  border: 1.5px solid var(--oro) !important;
+  border-radius: 16px !important;
+}
+#boton-pregunta-diaria img {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: auto;
+  border-radius: 12px;
+}
+/* La ruleta conserva su marco y su diseño decorativo propios. */
+.ruleta-disco {
+  border-color: #F7D9A5;
+}
+</style>
+
+
+
+<style id="estilos-nosotros-relieve">
+/* Marco exterior de Nosotros */
+.perfil[data-vista="nosotros"] {
+  box-sizing: border-box;
+  border: 1px solid #d4af37 !important;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #351522 0%, #211018 48%, #130b10 100%) !important;
+  position: relative;
+  box-shadow:
+    inset 0 2px 2px rgba(255,239,207,.28),
+    inset 0 -5px 8px rgba(0,0,0,.32),
+    inset 0 0 0 2px rgba(212,175,55,.10),
+    0 3px 0 #8b6938,
+    0 5px 0 #34202a,
+    0 9px 0 #170c13,
+    0 13px 22px rgba(0,0,0,.48);
+}
+
+/* Reflejos luminosos arriba y abajo en todos los marcos */
+.perfil[data-vista="nosotros"]::before,
+.perfil[data-vista="nosotros"] #boton-pregunta-diaria::before,
+.perfil[data-vista="nosotros"] .lugares-acceso::before,
+.perfil[data-vista="nosotros"] .campo-nombre-avatar::before,
+.perfil[data-vista="nosotros"] .pareja-resumen > div::before,
+.perfil[data-vista="nosotros"] button[onclick="guardarPerfiles()"]::before,
+.perfil[data-vista="nosotros"]::after,
+.perfil[data-vista="nosotros"] #boton-pregunta-diaria::after,
+.perfil[data-vista="nosotros"] .lugares-acceso::after,
+.perfil[data-vista="nosotros"] .campo-nombre-avatar::after,
+.perfil[data-vista="nosotros"] .pareja-resumen > div::after,
+.perfil[data-vista="nosotros"] button[onclick="guardarPerfiles()"]::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  width: 68%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #F7D9A5, transparent);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.perfil[data-vista="nosotros"]::before,
+.perfil[data-vista="nosotros"] #boton-pregunta-diaria::before,
+.perfil[data-vista="nosotros"] .lugares-acceso::before,
+.perfil[data-vista="nosotros"] .campo-nombre-avatar::before,
+.perfil[data-vista="nosotros"] .pareja-resumen > div::before,
+.perfil[data-vista="nosotros"] button[onclick="guardarPerfiles()"]::before {
+  top: 0;
+}
+
+.perfil[data-vista="nosotros"]::after,
+.perfil[data-vista="nosotros"] #boton-pregunta-diaria::after,
+.perfil[data-vista="nosotros"] .lugares-acceso::after,
+.perfil[data-vista="nosotros"] .campo-nombre-avatar::after,
+.perfil[data-vista="nosotros"] .pareja-resumen > div::after,
+.perfil[data-vista="nosotros"] button[onclick="guardarPerfiles()"]::after {
+  bottom: 0;
+}
+
+.perfil[data-vista="nosotros"]::before,
+.perfil[data-vista="nosotros"] #boton-pregunta-diaria::before,
+.perfil[data-vista="nosotros"] .lugares-acceso::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16%;
+  width: 68%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #F7D9A5, transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Encabezado: conserva su color */
+.perfil[data-vista="nosotros"] .hora {
+  color: var(--oro) !important;
+  font: 18px "Great Vibes", cursive !important;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* Título y etiquetas */
+.perfil[data-vista="nosotros"] h2 {
+  color: #F7D9A5;
+  text-shadow: 0 2px 3px #000, 0 0 10px rgba(247,217,165,.12);
+}
+
+.perfil[data-vista="nosotros"] label {
+  color: #F7D9A5;
+}
+
+/* Descripción en dorado secundario */
+.perfil[data-vista="nosotros"] .descripcion {
+  color: #DEA55C !important;
+}
+
+/* Campos de nombres con textura y marco dorado */
+.perfil[data-vista="nosotros"] .campo-nombre-avatar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  border: 1px solid #d4af37 !important;
+  border-radius: 12px;
+  background-image: url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  box-shadow:
+    inset 0 2px 4px rgba(0,0,0,.35);
+}
+
+.perfil[data-vista="nosotros"] .campo-nombre-avatar input {
+  flex: 1 1 auto;
+  width: auto !important;
+  min-width: 0;
+  max-width: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #FBD28C !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.perfil[data-vista="nosotros"] .campo-nombre-avatar input::placeholder {
+  color: #DEA55C !important;
+  opacity: 1;
+}
+
+.perfil[data-vista="nosotros"] .campo-nombre-avatar .avatar-junto-nombre {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* Las dos tarjetas de los avatares */
+.perfil[data-vista="nosotros"] .pareja-resumen > div {
+  position: relative;
+  box-sizing: border-box;
+  border: 1px solid #d4af37 !important;
+  border-radius: 16px;
+  background-image: url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  padding: 12px 16px;
+  box-shadow:
+    inset 1px 1px 0 rgba(247,217,165,.2),
+    inset -2px -2px 3px rgba(0,0,0,.4);
+}
+
+.perfil[data-vista="nosotros"] .avatar {
+  text-shadow: 0 3px 4px rgba(0,0,0,.55);
+}
+
+.perfil[data-vista="nosotros"] .nombre-perfil {
+  color: #F7D9A5;
+  text-shadow: 0 2px 3px #000;
+}
+
+/* Guardar nuestros perfiles */
+.perfil[data-vista="nosotros"] button[onclick="guardarPerfiles()"] {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid #d4af37 !important;
+  border-radius: 14px;
+  background-image: url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  color: #FBD28C !important;
+  font: 22px "Great Vibes", cursive !important;
+  box-shadow:
+    inset 1px 1px 0 rgba(247,217,165,.22),
+    inset -1px -2px 3px rgba(0,0,0,.35);
+}
+
+/* Nuestra pregunta diaria: solo textura y marco */
+.perfil[data-vista="nosotros"] #boton-pregunta-diaria {
+  position: relative;
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 8px !important;
+  background-image: url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  border: 1px solid #d4af37 !important;
+  border-radius: 16px !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255,239,207,.28),
+    inset 0 -5px 8px rgba(0,0,0,.32),
+    inset 0 0 0 2px rgba(212,175,55,.10),
+    0 3px 0 #8b6938,
+    0 5px 0 #34202a,
+    0 9px 0 #170c13,
+    0 13px 22px rgba(0,0,0,.48) !important;
+}
+
+.perfil[data-vista="nosotros"] #boton-pregunta-diaria img {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* Acceso a Nuestro Mundo: conserva el globo y el relieve */
+.perfil[data-vista="nosotros"] .lugares-acceso {
+  position: relative;
+  background-image: url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  border: 1px solid #d4af37 !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255,239,207,.28),
+    inset 0 -5px 8px rgba(0,0,0,.32),
+    inset 0 0 0 2px rgba(212,175,55,.10),
+    0 3px 0 #8b6938,
+    0 5px 0 #34202a,
+    0 9px 0 #170c13,
+    0 13px 22px rgba(0,0,0,.48) !important;
+}
+
+.perfil[data-vista="nosotros"] .lugares-acceso h3 {
+  color: #FBD28C !important;
+  font: 30px "Great Vibes", cursive !important;
+}
+
+.perfil[data-vista="nosotros"] .lugares-acceso p {
+  color: #DEA55C !important;
+  font: 22px "Great Vibes", cursive !important;
+}
+</style>
+
+
+<style id="estilos-nuestro-momento-hoy">
+#nuestro-momento-hoy {
+  margin: 20px 0;
+  padding: 16px 12px;
+  border: 1px solid #B89A62;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #351522, #211018 55%, #130b10);
+  box-shadow: inset 1px 1px 0 rgba(247,217,165,.16),
+              inset -2px -2px 4px rgba(0,0,0,.35),
+              0 4px 0 #0b0609,
+              0 7px 14px rgba(0,0,0,.4);
+}
+#nuestro-momento-hoy .momento-titulo {
+  margin: 0 0 14px;
+  text-align: center;
+  color: #F7D9A5;
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 30px;
+  font-weight: normal;
+  line-height: 1.3;
+}
+#nuestro-momento-hoy .momento-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+#nuestro-momento-hoy .momento-tarjeta {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px 5px;
+  text-align: center;
+  border: 1px solid #B89A62;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #482033, #351522 55%, #1c1017);
+  box-shadow: inset 1px 1px 0 rgba(247,217,165,.15),
+              0 3px 0 #0b0609,
+              0 5px 8px rgba(0,0,0,.3);
+}
+#nuestro-momento-hoy .momento-simbolo {
+  display: block;
+  margin-bottom: 7px;
+  color: #F7D9A5;
+  font-size: 25px;
+  line-height: 1.2;
+}
+#nuestro-momento-hoy .momento-nombre {
+  display: block;
+  margin-bottom: 6px;
+  color: #F7D9A5;
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 19px;
+  font-weight: normal;
+  line-height: 1.3;
+}
+#nuestro-momento-hoy .momento-detalle {
+  display: block;
+  color: #ead9df;
+  font-family: Lora, Georgia, serif !important;
+  font-size: 11px;
+  line-height: 1.4;
+}
+@media (max-width: 360px) {
+  #nuestro-momento-hoy { padding: 12px 8px; }
+  #nuestro-momento-hoy .momento-tarjetas { gap: 5px; }
+  #nuestro-momento-hoy .momento-tarjeta { padding: 10px 3px; }
+  #nuestro-momento-hoy .momento-nombre { font-size: 17px; }
+  #nuestro-momento-hoy .momento-detalle { font-size: 10px; }
+}
+</style>
+
+
+<style id="estilos-cuadricula-avatares">
+.perfil[data-vista="nosotros"] .cuadricula-avatares {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0 22px;
+}
+.perfil[data-vista="nosotros"] .opcion-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  aspect-ratio: 1;
+  padding: 8px;
+  border: 1px solid #76513c;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #211018, #12090e);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.45);
+  cursor: pointer;
+}
+.perfil[data-vista="nosotros"] .opcion-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 66px;
+  max-height: 66px;
+  object-fit: contain;
+}
+.perfil[data-vista="nosotros"] .opcion-avatar.seleccionado {
+  border: 2px solid #F7D9A5;
+  background: linear-gradient(145deg, #512037, #29111d);
+  box-shadow: 0 0 0 2px rgba(247,217,165,.16),
+              0 0 12px rgba(247,217,165,.22);
+}
+.perfil[data-vista="nosotros"] .opcion-avatar:focus-visible {
+  outline: 2px solid #F7D9A5;
+  outline-offset: 3px;
+}
+</style>
+
+<style>
+
+/* HOT_INTERFAZ_FINAL */
+#pantalla-ruleta-hot {
+  overflow: visible !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: #10090d !important;
+}
+#pantalla-ruleta-hot .hot-interfaz-final {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  background: #10090d;
+}
+#pantalla-ruleta-hot .hot-escena {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 656 / 1632;
+  overflow: hidden;
+  background: #10090d;
+}
+#pantalla-ruleta-hot .hot-interfaz-fondo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+#pantalla-ruleta-hot .hot-capa {
+  position: absolute;
+  display: block;
+  max-width: none;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+#pantalla-ruleta-hot .hot-disco {
+  left: calc(35.232642% + 1px);
+  top: calc(39.724565% + 50px);
+  width: calc(32.3125% + 2px);
+  z-index: 2;
+  transform: rotate(0deg);
+  transform-origin: 50% 50.8%;
+  transition: transform 4s cubic-bezier(.12,.72,.12,1);
+}
+#pantalla-ruleta-hot .hot-marco {
+  left: 35.099543%;
+  top: calc(40.699530% + 50px);
+  width: 33.822917%;
+  z-index: 3;
+}
+#pantalla-ruleta-hot .hot-aro-led {
+  position: absolute;
+  left: 33.490766%;
+  top: 43.666668%;
+  width: 35.385417%;
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+  border: 3px solid #c000ff;
+  border-radius: 50%;
+  box-shadow: 0 0 4px #fff, 0 0 9px #f0a0ff,
+    0 0 18px #e000ff, 0 0 32px #c000ff,
+    0 0 48px rgba(192,0,255,.95),
+    inset 0 0 6px #fff, inset 0 0 14px #e000ff;
+  z-index: 4;
+  pointer-events: none;
+}
+#pantalla-ruleta-hot .hot-boton-girar {
+  position: absolute;
+  left: 80.4%;
+  top: 67.9%;
+  width: 8.9%;
+  aspect-ratio: 1;
+  z-index: 8;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#pantalla-ruleta-hot .hot-boton-girar:disabled {
+  cursor: wait;
+}
+#pantalla-ruleta-hot .hot-volver-imagen {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: 12px;
+  z-index: 20;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+#pantalla-ruleta-hot .hot-volver-imagen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#pantalla-ruleta-hot .hot-zona-tablero {
+  width: 100%;
+  max-width: 448px;
+  margin: 22px auto 32px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  color: #f7d9a5;
+}
+#pantalla-ruleta-hot .hot-titulo-tablero {
+  margin: 12px 0;
+  text-align: center;
+  font-size: 20px;
+  color: #f7d9a5;
+}
+#pantalla-ruleta-hot .hot-estado {
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px solid #681b32;
+  border-radius: 8px;
+  background: #211018;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.4;
+}
+#pantalla-ruleta-hot .hot-tablero-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 848 / 1264;
+}
+#pantalla-ruleta-hot .hot-tablero-imagen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* HOT_CALIBRADOR_TABLERO_V1 */
+#pantalla-ruleta-hot .hot-calibrador-abrir,
+#pantalla-ruleta-hot .hot-calibrador {
+  display: none !important;
+}
+
+#pantalla-ruleta-hot .hot-calibrador-abrir {
+  display:block;width:100%;min-height:42px;margin:10px 0;padding:9px;
+  border:1px solid #F7D9A5;border-radius:8px;background:#681b32;
+  color:#fff;font-weight:bold;
+}
+#pantalla-ruleta-hot .hot-calibrador {
+  margin:10px 0 16px;padding:12px;border:1px solid #681b32;
+  border-radius:10px;background:#211018;color:#F7D9A5;
+}
+#pantalla-ruleta-hot .hot-calibrador[hidden] {display:none!important}
+#pantalla-ruleta-hot .hot-calibrador label {
+  display:block;margin:12px 0 5px;font-size:14px;
+}
+#pantalla-ruleta-hot .hot-calibrador input[type="range"] {
+  display:block;width:100%;min-height:36px;accent-color:#c52c4b;
+}
+#pantalla-ruleta-hot .hot-cal-valor {
+  float:right;font-variant-numeric:tabular-nums;
+}
+#pantalla-ruleta-hot .hot-cal-botones {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;margin-top:12px;
+}
+#pantalla-ruleta-hot .hot-cal-botones button {
+  min-height:42px;padding:7px;border:1px solid #a34a60;
+  border-radius:7px;background:#681b32;color:white;
+}
+#pantalla-ruleta-hot #hot-tablero-wrap {transform-origin:50% 50%}
+
+#pantalla-ruleta-hot .hot-casilla {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 13%;
+  height: 5.2%;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  color: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#pantalla-ruleta-hot .hot-casilla:focus-visible {
+  outline: 2px solid #f7d9a5;
+}
+#pantalla-ruleta-hot .hot-casilla.ganadora {
+  border-color: #ffe66a;
+  background: #ffd52f88;
+  box-shadow: 0 0 8px 4px #ffc928;
+  animation: hot-brillo .7s infinite alternate;
+}
+@keyframes hot-brillo {
+  to { filter: brightness(1.8); }
+}
+#hot-modal-reto {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  box-sizing: border-box;
+  background: #0a0408ef;
+}
+#hot-modal-reto.abierto {
+  display: flex;
+}
+#hot-modal-reto .hot-pergamino {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(88vw, 400px);
+  height: min(76dvh, 540px);
+  padding: 17% 13%;
+  box-sizing: border-box;
+  background: url("assets/ruleta-hot-test/Perga.png") center / 100% 100% no-repeat;
+  color: #35120e;
+  text-align: center;
+}
+#hot-texto-reto {
+  max-height: 72%;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: Georgia, serif;
+  font-size: clamp(16px, 4.4vw, 23px);
+  line-height: 1.35;
+}
+#hot-cerrar-reto {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid #681b32;
+  border-radius: 20px;
+  padding: 10px 22px;
+  background: #211018;
+  color: #f7d9a5;
+  font-size: 15px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #pantalla-ruleta-hot .hot-casilla.ganadora {
+    animation: none;
+  }
+}
+</style>
+<style>
+/* HOT_IFRAME_PANTALLA_COMPLETA */
+#pantalla-ruleta-hot > iframe {
+  position: fixed !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  z-index: 9999 !important;
+  background: #10090d !important;
+}
+</style>
+
+<style>
+/* PANTALLA COMPLETA DADOS EROTICOS */
+body[data-vista-actual="dados-eroticos"] {
+  overflow: hidden !important;
+}
+body[data-vista-actual="dados-eroticos"] .portada-cabecera,
+body[data-vista-actual="dados-eroticos"] .portada-fecha,
+body[data-vista-actual="dados-eroticos"] .pie {
+  display: none !important;
+}
+body[data-vista-actual="dados-eroticos"] #pantalla-dados-eroticos {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  z-index: 100000 !important;
+  background: #10090d !important;
+}
+
+body[data-vista-actual="dados-eroticos"] #letreroReglasApp {
+  position: absolute !important;
+  z-index: 100001 !important;
+  top: auto !important;
+  bottom: calc(18% - 100px) !important;
+  left: calc(max(12px, (100vw - 430px)/2) + min(10.75px, 2.5vw) - 10px) !important;
+  width:min(60vw,260px)!important;
+  height: auto !important;
+  display: block !important;
+  pointer-events: none !important;
+
+  transform: none !important;
+}
+
+body[data-vista-actual="dados-eroticos"] #pantalla-dados-eroticos iframe {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  border: 0 !important;
+}
+/* FIN PANTALLA COMPLETA DADOS EROTICOS */
+</style>
+
+
+
+
+
+
+  <link rel="stylesheet" href="/css/nuestra-historia.css">
+  <link rel="stylesheet" href="/css/nuestra-historia-editor.css">
+
+<style id="integracion-visual-inicio-tienda">
+/* INICIO: texturas y acabados aprobados */
+#contenidoApp .portada-marco {
+  background: transparent !important;
+  background-image: none !important;
+}
+#contenidoApp .portada-bienvenida,
+#contenidoApp .portada-grid button.tarjeta-acceso {
+  background-image: url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+#pantalla-tienda .marco:not(.tienda-tarjeta-vale) {
+  background-image:
+    url("/assets/nuestra-historia/Fondo.jpg"),
+    linear-gradient(90deg,
+      #C78E3F 0%,
+      #A26622 18%,
+      #854B19 50%,
+      #A26622 82%,
+      #C78E3F 100%) !important;
+  background-origin: padding-box, border-box !important;
+  background-clip: padding-box, border-box !important;
+  background-size: cover, auto !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat !important;
+  box-shadow:
+    0 0 12px rgba(232,200,122,.25),
+    inset 0 0 4px rgba(253,244,206,.30),
+    0 3px 0 #966A2F,
+    0 6px 0 #68451F,
+    0 10px 0 #34202A,
+    0 14px 18px rgba(0,0,0,.38) !important;
+}
+
+/* Botones: se conserva su fondo original */
+#pantalla-tienda button:not(.tienda-tarjeta-vale) {
+  border-color: #C59B4A !important;
+  box-shadow:
+    inset 0 2px 3px rgba(253,244,206,.35),
+    inset 0 -2px 3px rgba(150,106,47,.30),
+    inset 0 0 0 1px rgba(232,200,122,.20) !important;
+}
+
+/* Campos: conservan su Fondo.jpg */
+#pantalla-tienda input,
+#pantalla-tienda textarea,
+#pantalla-tienda select {
+  border-color: #C59B4A !important;
+  box-shadow:
+    inset 0 2px 3px rgba(253,244,206,.30),
+    inset 0 -2px 3px rgba(150,106,47,.25) !important;
+}
+
+/* Canjes y productos: no sustituir sus fondos */
+#pantalla-tienda .tienda-canje,
+#pantalla-tienda .tienda-producto {
+  border-color: #C59B4A !important;
+  box-shadow:
+    inset 0 2px 3px rgba(253,244,206,.30),
+    inset 0 -2px 4px rgba(150,106,47,.25),
+    inset 0 0 0 1px rgba(232,200,122,.18) !important;
+}
+</style>
+
+
+<style>
+/* Tipografía del subtítulo principal de portada */
+.portada-cabecera .portada-subtitulo {
+  font-family:"Great Vibes",cursive !important;
+  font-size:18px !important;
+}
+</style>
+
+
+<style>
+/* TIPOGRAFÍA FINAL DE INICIO */
+#contenidoApp #panel-inicio .portada-etiqueta,
+#contenidoApp #panel-inicio .portada-bienvenida h2,
+#contenidoApp #panel-inicio .portada-bienvenida p,
+#contenidoApp #panel-inicio .portada-firma,
+#contenidoApp #panel-inicio .portada-firma span,
+#contenidoApp #panel-inicio .portada-titulo-seccion small,
+#contenidoApp #panel-inicio .portada-titulo-seccion h2,
+#contenidoApp #panel-inicio .portada-grid .nombre-acceso,
+#contenidoApp #panel-inicio .portada-grid .detalle-acceso,
+#contenidoApp #panel-inicio .portada-pie,
+#contenidoApp #panel-inicio .portada-pie span,
+.app > .pie {
+  font-family: "Great Vibes", cursive !important;
+}
+
+#contenidoApp #panel-inicio .portada-pie,
+#contenidoApp #panel-inicio .portada-pie span {
+  font-size: 13px !important;
+}
+
+.app > .pie {
+  color: #c9ad7c !important;
+}
+</style>
+
+
+<style>
+/* AUMENTO DE 5 PX EN TEXTOS DE INICIO */
+#contenidoApp #panel-inicio .portada-etiqueta { font-size:15px !important; }
+#contenidoApp #panel-inicio .portada-bienvenida h2 { font-size:26px !important; }
+#contenidoApp #panel-inicio .portada-bienvenida p { font-size:18px !important; }
+#contenidoApp #panel-inicio .portada-firma { font-size:18px !important; }
+#contenidoApp #panel-inicio .portada-titulo-seccion small { font-size:14px !important; }
+#contenidoApp #panel-inicio .portada-titulo-seccion h2 { font-size:28px !important; }
+#contenidoApp #panel-inicio .portada-grid .nombre-acceso { font-size:20px !important; }
+#contenidoApp #panel-inicio .portada-grid .detalle-acceso { font-size:16px !important; }
+#contenidoApp #panel-inicio .portada-pie,
+#contenidoApp #panel-inicio .portada-pie span { font-size:18px !important; }
+#contenidoApp #panel-inicio .portada-cabecera .portada-subtitulo {
+  font-size:23px !important;
+}
+@media (max-width:350px) {
+  #contenidoApp #panel-inicio .portada-grid .nombre-acceso {
+    font-size:18px !important;
+  }
+  #contenidoApp #panel-inicio .portada-grid .detalle-acceso {
+    font-size:15px !important;
+  }
+}
+</style>
+
+
+<style>
+/* AJUSTES TIPOGRÁFICOS ESPECÍFICOS DE PORTADA */
+
+/* Texto descriptivo: +3 px y mismo dorado que el título */
+#contenidoApp #panel-inicio .portada-bienvenida p {
+  font-size: 21px !important;
+  color: #F7D9A5 !important;
+}
+
+/* Nuestro Rincón y Nuestro Espacio: +3 px */
+#contenidoApp #panel-inicio .portada-titulo-seccion small {
+  font-size: 17px !important;
+}
+#contenidoApp #panel-inicio .portada-titulo-seccion h2 {
+  font-size: 31px !important;
+}
+
+/* Seis tarjetas de acceso: +5 px */
+#contenidoApp #panel-inicio .portada-grid .nombre-acceso {
+  font-size: 25px !important;
+}
+#contenidoApp #panel-inicio .portada-grid .detalle-acceso {
+  font-size: 21px !important;
+}
+
+/* Firma y etiqueta: +5 px */
+#contenidoApp #panel-inicio .portada-firma {
+  font-size: 23px !important;
+}
+#contenidoApp #panel-inicio .portada-etiqueta {
+  font-size: 20px !important;
+}
+
+/* Pie principal: +3 px */
+#contenidoApp #panel-inicio .portada-pie,
+#contenidoApp #panel-inicio .portada-pie span {
+  font-size: 21px !important;
+}
+
+/* Mantener el aumento de las tarjetas también en móviles */
+@media (max-width: 350px) {
+  #contenidoApp #panel-inicio .portada-grid .nombre-acceso {
+    font-size: 23px !important;
+  }
+  #contenidoApp #panel-inicio .portada-grid .detalle-acceso {
+    font-size: 20px !important;
+  }
+}
+</style>
+
+
+<style id="restauracion-titulos-graficos">
+img[src*="/nuestra-historia/Ent.png"],
+img[src*="/nuestra-historia/Ini.png"],
+img[src*="/nuestra-historia/Titulo.png"] {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  max-width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+</style>
+
+
+<style id="sistema-marco-metalico-dorado">
+
+/* SISTEMA ÚNICO DE MARCO METÁLICO DORADO */
+:root {
+  --marco-oro-oscuro: #B38F27;
+  --marco-oro: #D4AF37;
+  --marco-oro-claro: #F3E5AB;
+  --marco-oro-sombra: #9A7B1C;
+}
+
+#accesoFirebase,
+section.sobre[data-vista='retos'],
+section.sobre[data-vista='diario'],
+#diario-libro-contenido,
+#pantalla-ruleta,
+#pantalla-ruleta .ruleta-aviso,
+#pantalla-ruleta .ruleta-leyenda > div,
+#pantalla-ruleta .ruleta-nota,
+#pantalla-ruleta .ruleta-boton,
+
+section.sobre[data-vista='pregunta-diaria'],
+#nuestro-momento-hoy,
+#nuestro-momento-hoy .momento-tarjeta,
+#pregunta-diaria-contenido .momento-tarjeta,
+#pregunta-diaria-contenido .pd-panel,
+#pregunta-diaria-contenido .pd-respuesta,
+section.perfil[data-vista='nosotros'],
+.perfil[data-vista='nosotros'] .pareja-resumen > div,
+.perfil[data-vista='nosotros'] .lugares-acceso,
+.lugares-contenedor[data-vista='lugares-especiales'] #mapa-lugares,
+#pantalla-tienda,
+#pantalla-tienda .marco:not(.tienda-tarjeta-vale),
+#pantalla-tienda .tienda-canje,
+#pantalla-tienda .tienda-producto {
+  border: 2px solid #D4AF37 !important;
+  border-radius: 16px !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255,239,207,.28),
+    inset 0 -5px 8px rgba(0,0,0,.32),
+    inset 0 0 0 1px rgba(212,175,55,.10),
+    0 3px 0 #8b6938,
+    0 5px 0 #34202a,
+    0 9px 0 #170c13,
+    0 13px 22px rgba(0,0,0,.48) !important;
+}
+
+/* El libro conserva su relieve de páginas. */
+#diario-libro-contenido {
+  border-radius: inherit;
+}
+
+/* No añadir marcos a los elementos internos de la ruleta. */
+/* Se mantienen disco, centro, gajos, tiradas y animaciones. */
+
+/* Las imágenes, los vales, Hot Roulette y los dados conservan sus estilos originales. */
+
+
+
+</style>
+<style>
+
+/* TAMAÑOS FORZADOS PNG RULETA DEL AMOR */
+#pantalla-ruleta .ruleta-cabecera h2 img.ruleta-logo-historia {
+  width: 120px !important;
+  height: 120px !important;
+  max-width: none !important;
+  max-height: none !important;
+  flex-shrink: 0 !important;
+}
+#pantalla-ruleta .ruleta-aviso img.ruleta-icono-historia {
+  width: 60px !important;
+  height: 60px !important;
+  max-width: none !important;
+  max-height: none !important;
+  flex: 0 0 60px !important;
+}
+
+
+/* Ajuste del acceso Dados del amor */
+.ruleta-contenedor #ruleta-dados-texto {
+  font-size: 0.9em !important;
+  position: relative !important;
+  left: -5px !important;
+
+  top: 0px;
+}
+</style>
+
+<style id="ajuste-posiciones-accesos-ruleta">
+.ruleta-contenedor #ruleta-hotboton,
+.ruleta-contenedor #boton-abrir-ruleta-hot,
+.ruleta-contenedor #ruleta-hotroulette-texto {
+  translate: 20px 0 !important;
+}
+.ruleta-contenedor #ruleta-dadosboton,
+.ruleta-contenedor #boton-abrir-dados,
+.ruleta-contenedor #ruleta-dados-texto {
+  translate: -20px 0 !important;
+}
+.ruleta-contenedor #ruleta-dadosboton {
+  width: 50px !important;
+  height: 50px !important;
+}
+</style>
+
+
+<style id="reducir-disco-y-base-ruleta">
+/* Disco: 20 px menos, conservando el centro */
+.ruleta-contenedor .ruleta-disco {
+  left: calc(9.0741% + 10px) !important;
+  width: calc(79.0741% - 20px) !important;
+
+  top: 0px;
+}
+
+/* Marco/base: 20 px menos en ancho y alto */
+.ruleta-contenedor::after {
+  inset: 10px !important;
+
+  top: 0px;
+}
+</style>
+
+
+<style id="bajar-ruleta-100px">
+/* Bajar disco 100 px */
+.ruleta-contenedor .ruleta-disco {
+  top: 0px;
+}
+
+/* Bajar marco/base 100 px conservando sus dimensiones */
+.ruleta-contenedor::after {
+  top: 0px;
+  bottom: -90px !important;
+}
+</style>
+
+
+<style id="corregir-desplazamiento-base-ruleta">
+.ruleta-contenedor::after {
+  top: 0px;
+  bottom: auto !important;
+  height: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+}
+</style>
+
+<style id="bajar-base-ruleta-100px-extra">
+.ruleta-contenedor::after {
+  top: 0px;
+  bottom: auto !important;
+  height: calc(100% - 10px) !important;
+  left: 0 !important;
+  right: 0 !important;
+}
+</style>
+\n
+<style id="ajustes-tipografia-dorada">
+/* MENSAJES */
+#seccion-mensajes h2,
+#seccion-mensajes .descripcion,
+#seccion-mensajes h3 {
+  color: #F7D9A5 !important;
+}
+#seccion-mensajes #boton-acordado {
+  color: #F7D9A5 !important;
+}
+
+/* RETOS */
+section[data-vista="retos"] .hora,
+section[data-vista="retos"] h2,
+section[data-vista="retos"] .descripcion,
+#reto-manana > p,
+#reto-noche > p,
+.respuestas-compartidas p {
+  color: #F7D9A5 !important;
+}
+section[data-vista="retos"] > button[onclick^="abrirReto"],
+#reto-manana button,
+#reto-noche button {
+  color: #F7D9A5 !important;
+  font-size: 18px !important;
+}
+#respuesta-noche::placeholder {
+  color: #F7D9A5 !important;
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 22px;
+}
+
+/* DIARIO */
+[data-vista="diario"] h2,
+[data-vista="diario"] .descripcion {
+  color: #F7D9A5 !important;
+}
+
+/* RULETA */
+#pantalla-ruleta .ruleta-cabecera h2 {
+  color: #F7D9A5 !important;
+  font-size: 30px !important;
+}
+#pantalla-ruleta .ruleta-cabecera p {
+  color: #F7D9A5 !important;
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 21px !important;
+}
+#pantalla-ruleta .ruleta-boton {
+  color: #F7D9A5 !important;
+  font-size: 19px !important;
+}
+
+/* NUESTRO MUNDO: solo el título */
+.perfil[data-vista="nosotros"] .lugares-acceso h3 {
+  color: #F7D9A5 !important;
+}
+
+/* NUESTRA PREGUNTA DIARIA */
+[data-vista="pregunta-diaria"] .hora,
+[data-vista="pregunta-diaria"] h2,
+[data-vista="pregunta-diaria"] .descripcion {
+  color: #F7D9A5 !important;
+}
+[data-vista="pregunta-diaria"] .descripcion {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 21px !important;
+}
+[data-vista="pregunta-diaria"] > button.secundario {
+  color: #F7D9A5 !important;
+  font-size: 18px !important;
+}
+</style>
+
+
+
+
+
+<style id="acabado-metalico-login-inicio">
+/* TARJETA SUPERIOR: DORADO ORIGINAL DEL LOGIN, 2 PX */
+#contenidoApp .portada-bienvenida {
+  border: 2px solid transparent !important;
+  border-top-width: 2px !important;
+  border-right-width: 2px !important;
+  border-bottom-width: 2px !important;
+  border-left-width: 2px !important;
+  background-image:
+    url("/assets/nuestra-historia/Fondo.jpg"),
+    linear-gradient(135deg,
+      #9A7B1C 0%,
+      #D4AF37 18%,
+      #F3E5AB 38%,
+      #D4AF37 55%,
+      #B38F27 78%,
+      #F3E5AB 100%) !important;
+  background-origin: padding-box, border-box !important;
+  background-clip: padding-box, border-box !important;
+  background-position: center, center !important;
+  background-size: cover, 100% 100% !important;
+  background-repeat: no-repeat, no-repeat !important;
+}
+
+/* SEIS TARJETAS DE INICIO: SOLO SE UNIFICA EL MARCO DORADO */
+#contenidoApp .portada-grid button.tarjeta-acceso,
+#contenidoApp .portada-grid button.tarjeta-acceso:active {
+  border: 2px solid #D4AF37 !important;
+  border-radius: 15px !important;
+  /* Se conserva exactamente la fotografía/fondo original de cada tarjeta. */
+  background-image: url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-origin: padding-box !important;
+  background-clip: padding-box !important;
+  background-position: center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  /* Reflejo superior e inferior, canto metálico y relieve 3D. */
+  box-shadow:
+    inset 0 1px 0 rgba(255,250,220,.98),
+    inset 0 2px 3px rgba(255,239,190,.42),
+    inset 0 -1px 0 rgba(255,248,210,.98),
+    inset 0 -2px 3px rgba(120,83,19,.55),
+    inset 0 0 0 1px rgba(255,230,150,.38),
+    0 1px 0 rgba(255,231,160,.65),
+    0 3px 0 #9A7426,
+    0 5px 0 #4A321B,
+    0 9px 16px rgba(0,0,0,.48),
+    0 0 9px rgba(232,194,91,.22) !important;
+}
+</style>
+
+
+
+<style id="nh-casillas-individuales">
+.nh-historia { position: relative; }
+.nh-casillas-superpuestas {
+ position:absolute; inset:0; width:100%; height:100%;
+ z-index:50; pointer-events:none;
+}
+.nh-casillas-superpuestas img {
+ position:absolute; display:block; max-width:none;
+ object-fit:fill;
+}
+</style>
+
+
+<style id="correccion-imagen-titulo-portada">
+#contenidoApp .portada-marco .portada-cabecera h1.portada-titulo-imagen {
+  display:block !important;
+  width:100% !important;
+  max-width:100% !important;
+  height:auto !important;
+  margin:4px 0 2px !important;
+  padding:0 !important;
+  font-size:0 !important;
+  line-height:0 !important;
+  overflow:visible !important;
+}
+#contenidoApp .portada-marco .portada-cabecera h1.portada-titulo-imagen img {
+  display:block !important;
+  width:100% !important;
+  max-width:100% !important;
+  height:auto !important;
+  max-height:none !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  margin:0 auto !important;
+}
+</style>
+
+<style>@font-face{font-family:"Great Vibes";src:url("/assets/GreatVibes-Regular-n0yYu52p.ttf") format("truetype");font-weight:normal;font-style:normal;}</style>
+</head>
+<body>
+  <main class="app">
+    <section id="accesoFirebase" style="padding:24px;margin:20px 0;background:#21131b;border:1px solid #8b2945;border-radius:18px;">
+      <div style="font-size:30px;text-align:center;color:#d4af70;">♡ ✦ ♡</div>
+      <h2 style="display:flex;align-items:center;justify-content:center;text-align:center;margin:16px 0;min-height:90px;" id="titulo-inicio"><img src="/assets/nuestra-historia/Ini.png" alt="Entre Nosotros" style="display:block;width:100%;max-width:560px;height:auto;margin:auto;object-fit:contain;"></h2>
+      <p style="text-align:center;color:#d4af70" id="subtitulo-inicio">Inicia sesión para entrar en Entre Nosotros</p>
+
+      <form id="formularioAcceso">
+        <label for="correoAcceso">Correo electrónico</label>
+        <input id="correoAcceso" type="email" autocomplete="username" required
+          placeholder="Tu correo" style="width:100%;box-sizing:border-box;margin:8px 0 16px;">
+
+        <label for="claveAcceso">Contraseña</label>
+        <input id="claveAcceso" type="password" autocomplete="current-password" required
+          placeholder="Tu contraseña" style="width:100%;box-sizing:border-box;margin:8px 0 16px;">
+
+        <label for="recordarmeAcceso" style="display:flex;align-items:center;gap:9px;margin:0 0 16px;cursor:pointer;">
+          <input id="recordarmeAcceso" type="checkbox" style="width:17px;height:17px;margin:0;accent-color:#8b2945;">
+          <span id="recordarme-dorado" style="color:#d4af70">Recordarme</span>
+        </label>
+
+        <button type="submit" style="width:100%;padding:13px;border-radius:12px;background:#8b2945;font-size:2em;color:#d4af70 !important;text-align:center;background-image:url('/assets/nuestra-historia/Fondo.jpg');background-size:cover;background-position:center;background-repeat:no-repeat;border:2px solid #d4af70;border-radius:15px;" class="boton-Entrar-fondo">
+          <b style="position:relative;top:2px;font-weight:inherit;">Entrar</b> <img src="/assets/Iconos/Icono9.png" alt="" style="width:1em;height:1em;object-fit:contain;vertical-align:middle;transform-origin:center;transform:translateX(5px) scale(2.0);">
+        </button>
+      </form>
+
+      <p id="mensajeAcceso" role="status" style="text-align:center;overflow-wrap:anywhere"></p>
+    </section>
+
+    <div id="contenidoApp" class="card-leather" style="display:none">
+
+
+    <div class="portada-marco">
+      <header class="portada-cabecera">
+        <div class="portada-ornamento">✦ ━━━━━ ♡ ━━━━━ ✦</div>
+        <h1 class="portada-titulo-imagen">
+<img src="/assets/nuestra-historia/Ent.png" alt="Entre Nosotros">
+</h1>
+        <div class="portada-subtitulo">Nuestro Pequeño Universo</div>
+        <div class="portada-separador"><span>❦</span></div>
+      </header>
+
+      <div class="portada-fecha" id="fecha"></div>
+
+      <section id="panel-inicio" class="portada-inicio">
+        <div class="portada-bienvenida">
+          <div class="portada-etiqueta">✧ Un Lugar Solo Nuestro ✧</div>
+          <div class="portada-corazon"><img src="/assets/Iconos/Icono1.png" alt="Corazón rojo" /></div>
+          <h2>Qué Bonito Tenerte Aquí</h2>
+          <p>Un pequeño universo para cuidarnos, compartir momentos y guardar todo aquello que nos une.</p>
+          <div class="portada-firma">Ahora y Siempre Tú y Yo <span>♥</span></div>
+        </div>
+
+        <button id="aviso-romantico" type="button" data-vista-menu="mensajes" style="display:none;width:100%;margin:18px 0;padding:18px;text-align:left;border:1px solid #F7D9A5;border-radius:12px;background:#351522;color:#f3e5d8;">
+          <span style="font-size:25px;display:block;margin-bottom:8px;">💌 💗</span>
+          <span style="display:block;font-size:16px;font-weight:bold;">Alguien se ha acordado de ti…</span>
+          <span style="display:block;font-size:13px;margin-top:6px;">Tienes una cartita esperándote. Toca para descubrirla ❤️</span>
+        </button>
+
+        <div class="portada-titulo-seccion">
+          <span>✦</span>
+          <div><small>Nuestro Rincón</small><h2>Nuestro Espacio</h2></div>
+          <span>✦</span>
+        </div>
+
+        <div class="portada-grid">
+          <button type="button" class="tarjeta-acceso portada-tarjeta btn-metal btn-metal" data-vista-menu="tienda">
+            <span class="portada-icono">♕</span>
+            <img class="icono-acceso-img" src="/assets/iconos-realistas/01_tienda_regalo.png" alt="Regalo de Nuestra tienda">
+            <span class="nombre-acceso">Nuestra tienda</span>
+            <span class="detalle-acceso">Premios y pequeños caprichos</span>
+            <span class="portada-flecha">✧</span>
+          </button>
+
+          <button type="button" class="tarjeta-acceso portada-tarjeta btn-metal btn-metal" data-vista-menu="mensajes">
+            <span class="portada-icono">♡</span>
+            <img class="icono-acceso-img" src="/assets/iconos-realistas/02_mensajes_sobre.png" alt="Sobre de Mensajes">
+            <span class="nombre-acceso">Mensajes <span id="contador-no-leidos" style="display:none;background:#F7D9A5;color:#1b1017;border-radius:20px;padding:2px 7px;font-size:12px;">0</span></span>
+            <span class="detalle-acceso">Palabras solo para nosotros</span>
+            <span class="portada-flecha">✧</span>
+          </button>
+
+          <button type="button" class="tarjeta-acceso portada-tarjeta btn-metal btn-metal" data-vista-menu="retos">
+            <span class="portada-icono">✧</span>
+            <img class="icono-acceso-img" src="/assets/iconos-realistas/03_retos_rosa.png" alt="Rosa de Nuestros retos">
+            <span class="nombre-acceso">Nuestros retos</span>
+            <span class="detalle-acceso">Experiencias para compartir</span>
+            <span class="portada-flecha">✧</span>
+          </button>
+
+          <button type="button" class="tarjeta-acceso portada-tarjeta btn-metal btn-metal" data-vista-menu="diario">
+            <span class="portada-icono">❦</span>
+            <img class="icono-acceso-img" src="/assets/iconos-realistas/04_diario_libro.png" alt="Libro de Nuestro diario">
+            <span class="nombre-acceso">Nuestro diario</span>
+            <span class="detalle-acceso">Recuerdos que permanecen</span>
+            <span class="portada-flecha">✧</span>
+          </button>
+
+          <button type="button" class="tarjeta-acceso portada-tarjeta btn-metal btn-metal" data-vista-menu="nosotros">
+            <span class="portada-icono">♡</span>
+            <img class="icono-acceso-img" src="/assets/iconos-realistas/05_nosotros_anillos.png" alt="Anillos de Nosotros">
+            <span class="nombre-acceso">Nosotros</span>
+            <span class="detalle-acceso">Nuestra historia y símbolos</span>
+            <span class="portada-flecha">✧</span>
+          </button>
+
+          <button type="button" class="tarjeta-acceso portada-tarjeta btn-metal btn-metal" data-vista-menu="ruleta">
+            <span class="portada-icono">✦</span>
+            <img class="icono-acceso-img" src="/assets/iconos-realistas/06_ruleta_amor.png" alt="Ruleta del amor">
+            <span class="nombre-acceso">Ruleta del amor</span>
+            <span class="detalle-acceso">Una sorpresa para los dos</span>
+            <span class="portada-flecha">✧</span>
+          </button>
+        </div>
+
+        <div class="portada-pie">Hecho con Amor <span>♥</span> Solo para Nosotros</div>
+      </section>
+    </div>
+
+    <section class="sobre" data-vista="tienda" id="pantalla-tienda" style="display:none">
+      <div class="tienda-contenedor">
+        <header class="tienda-cabecera cabecera">
+          <img class="titulo-tienda-imagen" src="/assets/nuestra-historia/Titulo.png" alt="Nuestra tienda" style="display:block;width:100%;max-width:560px;height:auto;margin:auto;object-fit:contain;object-position:center;">
+          <div class="tienda-sello sello">Detalles Solo Nuestros</div>
+          <div class="tienda-adornos adornos">✦ ❧ ♥ ❧ ✦</div>
+          <p style="font-family:Qwigley,cursive!important;font-size:30px!important;">Pequeñas recompensas para seguir creando recuerdos juntos.</p>
+        </header>
+
+        <section class="tienda-aviso marco aviso">
+          <h2 style="font-family:'Great Vibes',cursive!important;font-size:25px!important;font-weight:600!important;">Nuestros puntos</h2>
+          <p style="font-family:'Great Vibes',cursive!important;font-size:25px!important;">Cada persona tiene su propio saldo y elige cómo gastarlo.</p>
+        </section>
+
+        <section class="tienda-selector marco selector">
+          <label for="tienda-persona" style="font-family:'Great Vibes',cursive!important;;font-size:25px!important;">¿Quién va a comprar?</label>
+          <select id="tienda-persona">
+            <option value="yo" style="font-family:'Great Vibes',cursive!important;font-size:20px!important;">Yo</option>
+            <option value="pareja">Mi pareja</option>
+          </select>
+          <div class="tienda-saldo saldo">
+            <span style="font-family:'Great Vibes',cursive!important;font-size:25px!important;">Tu saldo disponible</span>
+            <strong><span id="tienda-puntos">0</span> <img src="/assets/nuestra-historia/Di.png" alt="" class="tienda-icono-puntos"></strong>
+          </div>
+        </section>
+
+        <section class="tienda-prueba marco">
+          <h3>Modo de prueba</h3>
+          <p>Añade puntos ficticios para probar las compras.</p>
+          <button type="button" id="tienda-añadir-puntos">＋ Añadir 50 puntos de prueba</button>
+        </section>
+
+        <h2 id="tienda-recompensas-titulo" class="tienda-subtitulo subtitulo" style="font-family:'Great Vibes',cursive!important;font-size:30px!important;-webkit-text-stroke:0.35px currentColor;">Recompensas para elegir</h2>
+
+<style id="estilo-tienda-recompensas">
+#tienda-recompensas-titulo {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 30px !important;
+  text-transform: none !important;
+}
+</style>
+
+        <section class="tienda-catalogo-marco">
+          <div id="tienda-catalogo" class="tienda-catalogo catalogo"></div>
+        </section>
+
+        <h2 style="font-family:'Great Vibes',cursive!important;font-size:30px!important;text-transform:none!important;-webkit-text-stroke:0.35px currentColor;" class="tienda-subtitulo subtitulo">Crear una recompensa</h2>
+        <section class="tienda-formulario formulario marco">
+          <label for="tienda-nombre-nuevo" style="font-family:'Great Vibes',cursive!important;font-size:25px!important;font-weight:600!important">Nombre de la recompensa</label>
+          <input id="tienda-nombre-nuevo" maxlength="60" placeholder="Ej.: Un masaje de 15 minutos">
+
+          <label for="tienda-descripcion-nueva" style="font-family:'Great Vibes',cursive!important;font-size:20px!important;font-weight:600!important;">Descripción</label>
+          <textarea id="tienda-descripcion-nueva" maxlength="240" placeholder="¿Qué incluye esta recompensa?" style="font-family:'Great Vibes',cursive!important;font-size:20px!important;"></textarea>
+
+          <label for="tienda-precio-nuevo" style="font-family:'Great Vibes',cursive!important;font-size:20px!important;font-weight:600!important;">Precio en puntos</label>
+          <input id="tienda-precio-nuevo" type="number" min="1" max="100000" value="30">
+
+          <label for="tienda-tipo-nuevo" style="font-family:'Great Vibes',cursive!important;font-size:20px!important;font-weight:600!important;">¿Cómo se canjea?</label>
+          <select id="tienda-tipo-nuevo">
+            <option value="inmediato" style="font-family:'Great Vibes',cursive!important;font-size:20px!important;color:#D6A46A!important;-webkit-text-fill-color:#D6A46A!important;">Disponible al comprar</option>
+            <option value="aprobacion" style="font-family:'Great Vibes',cursive!important;font-size:20px!important;color:#D6A46A!important;-webkit-text-fill-color:#D6A46A!important;">Necesita aprobación de mi pareja</option>
+          </select>
+
+          <button type="button" id="tienda-crear-recompensa" style="font-family:'Great Vibes',cursive!important;font-size:20px!important;color:#D6A46A!important;-webkit-text-fill-color:#D6A46A!important;">＋ Añadir a nuestra tienda</button>
+        </section>
+
+        <h2 class="tienda-subtitulo subtitulo" style="font-family:'Great Vibes',cursive!important;font-size:30px!important;text-transform:none!important;;font-weight:600!important;">Mis canjes</h2>
+        <section class="tienda-canjes-marco marco canjes">
+          <div id="tienda-canjes" class="tienda-canjes"></div>
+        </section>
+
+        <p class="tienda-nota nota">
+          🔒 <strong>Versión de prueba:</strong> los puntos y las compras se guardan en este dispositivo.
+          Todavía no se comparten con el otro móvil. Los puntos de prueba no son puntos reales.
+        </p>
+      </div>
+    </section>
+
+    <section class="sobre" data-vista="ruleta" id="pantalla-ruleta" style="display:none">
+  <div class="ruleta-cabecera">
+    <h2>La ruleta del amor</h2>
+    <img class="ruleta-logo-historia" src="./assets/ruleta-amor/Rul-transparente.png" alt="Corazón de la ruleta del amor">
+    <p>Un giro, una sorpresa y un recuerdo más juntos.</p>
+  </div>
+  <div class="ruleta-aviso">
+    <img class="ruleta-icono-historia" src="./assets/ruleta-amor/Co.png" alt=""><div><strong>Nuestro momento especial</strong>
+    <p>La suerte decidirá qué categoría de premio te espera.</p></div>
+  </div>
+  <div id="ruleta-contador" class="ruleta-contador" aria-label="Tiradas mensuales">
+    <img class="ruleta-tirada" src="./assets/ruleta-amor/C1.png" alt="Tirada disponible">
+    <img class="ruleta-tirada" src="./assets/ruleta-amor/C1.png" alt="Tirada disponible">
+  </div>
+  <p id="ruleta-tiradas-texto" class="ruleta-tiradas-texto">Tienes 2 tiradas disponibles este mes ❤️</p>
+  <div class="ruleta-contenedor">
+    <video id="ruleta-hotboton"
+           src="./assets/Hotboton4-sin-fondo.webm"
+           autoplay loop muted playsinline
+           aria-hidden="true"></video>
+    <img id="ruleta-dadosboton"
+           src="./assets/dados-eroticos/Kama.png"
+           alt=""
+           aria-hidden="true">
+    <button type="button" id="boton-abrir-dados"
+            aria-label="Abrir Dados del amor"
+            onclick="mostrarVista('dados-eroticos')"></button>
+    <div id="ruleta-dados-texto" aria-label="Dados del amor">Dados del amor</div>
+    <button type="button" id="boton-abrir-ruleta-hot"
+            aria-label="Abrir Hot Roulette"
+            onclick="mostrarVista('ruleta-hot')"></button>
+<div id="ruleta-hotroulette-texto" aria-label="Hot Roulette"><span class="hot-palabra">Hot</span><span class="roulette-palabra">Roulette</span></div>
+    <div class="ruleta-flecha">▼</div>
+    <div class="ruleta-disco" id="ruleta-disco" aria-label="Ruleta de premios">
+      <div class="ruleta-gajos" id="ruleta-gajos" aria-hidden="true"></div>
+      <div class="ruleta-centro"><span>♥</span><small>GIRA</small></div>
+    </div>
+  </div>
+  <button type="button" id="boton-girar-ruleta" class="ruleta-boton">✨ Girar mi ruleta</button>
+  <div class="ruleta-leyenda">
+    <div><i>🪙</i><span>Puntos extra</span><b>30%</b></div>
+    <div><i>💋</i><span>Vales románticos</span><b>25%</b></div>
+    <div><i>🍽️</i><span>Cenas y experiencias</span><b>20%</b></div>
+    <div><i>🔥</i><span>Premios picantes normales</span><b>19%</b></div>
+    <div class="ruleta-secreto"><i>🖤❔</i><span>Premio secreto</span><b>1%</b></div>
+    <div><i>👑</i><span>Premios exclusivos legendarios</span><b>5%</b></div>
+  </div>
+  <p id="ruleta-estado" class="ruleta-estado" aria-live="polite">Giro de prueba disponible en este dispositivo.</p>
+  <div id="ruleta-resultado" class="ruleta-resultado" hidden aria-live="polite">
+    <div id="ruleta-resultado-icono" class="ruleta-resultado-icono">❤️</div>
+    <div class="ruleta-resultadotitulo" id="ruleta-resultado-titulo">Tu premio</div>
+    <p id="ruleta-resultado-texto"></p>
+    <div id="ruleta-secreto-revelado" hidden class="ruleta-revelacion">
+      <div class="ruleta-corazon-misterio">🖤</div>
+      <h3>Nuestro secreto ❤️‍🔥</h3>
+      <p>La experiencia concreta deberá respetar las preferencias aprobadas por ambos.</p>
+    </div>
+  </div>
+  <div class="ruleta-nota"><span>🔒</span><p><strong>Versión de prueba:</strong> el resultado se guarda solo en este dispositivo. Aún falta sincronizarlo y proteger el límite mensual con Firebase.</p></div>
+
+
+</section>
+
+    <section class="sobre" data-vista="ruleta-hot"
+ id="pantalla-ruleta-hot" style="display:none;padding:0;overflow:hidden">
+ <iframe
+   src="prueba-resultado-hot.html"
+   title="Hot Roulette"
+   style="display:block;width:100%;height:100dvh;min-height:100dvh;border:0;background:#10090d"
+   allow="fullscreen">
+ </iframe>
+</section>
+
+<section class="sobre" data-vista="dados-eroticos" id="pantalla-dados-eroticos" style="display:none;padding:0;overflow:hidden">
+ <img id="letreroReglasApp" src="0/Dados/Reglas.png" alt="Reglas de los dados">
+
+ <iframe src="prueba-dados-eroticos.html?integrado=1" title="Dados Eróticos" style="display:block;width:100%;height:100dvh;min-height:100dvh;border:0;background:#10090d" allow="autoplay; fullscreen"></iframe>
+
+
+
+
+</section>
+<div id="hot-modal-reto" role="dialog" aria-modal="true"
+     aria-label="Reto seleccionado">
+  <div class="hot-pergamino">
+    <div id="hot-texto-reto">Reto</div>
+    <button id="hot-cerrar-reto" type="button">Cerrar</button>
+  </div>
+</div>
+
+    <section class="perfil" data-vista="nosotros">
+      <div class="hora">Solo nosotros · Nuestros perfiles</div>
+      <h2>Las dos mitades ♡</h2>
+      <div class="descripcion">
+        Personalizad vuestros nombres y elegid un pequeño símbolo
+        que os represente.
+      </div>
+
+      <label for="miNombre">Tu nombre o apodo</label>
+      <div class="campo-nombre-avatar">
+        <input id="miNombre" maxlength="30" placeholder="Por ejemplo, mi amor">
+        <img class="avatar-junto-nombre" id="miniMiAvatar" alt="" aria-hidden="true">
+      </div>
+
+      <label for="miAvatar">Tu avatar</label>
+      <div class="cuadricula-avatares" id="cuadriculaMiAvatar" role="group" aria-label="Tu avatar" style="display:none"></div>
+      <select id="miAvatar" aria-label="Tu avatar" style="display:none">
+        <option value="/assets/iconos-realistas/Icono1.png">Corazón</option>
+        <option value="/assets/iconos-realistas/perfil-rosa.png">Rosa</option>
+        <option value="/assets/iconos-realistas/perfil-corazon-negro.png">Corazón negro</option>
+        <option value="/assets/iconos-realistas/perfil-mariposa.png">Mariposa</option>
+        <option value="/assets/iconos-realistas/perfil-luna.png">Luna</option>
+        <option value="/assets/iconos-realistas/perfil-oso.png">Oso</option>
+        <option value="/assets/iconos-realistas/perfil-beso.png">Beso</option>
+        <option value="/assets/iconos-realistas/Icono8.png">Destellos</option>
+      </select>
+
+      <label for="parejaNombre">Nombre o apodo de tu pareja</label>
+      <div class="campo-nombre-avatar">
+        <input id="parejaNombre" maxlength="30" placeholder="Su nombre o apodo">
+        <img class="avatar-junto-nombre" id="miniParejaAvatar" alt="" aria-hidden="true">
+      </div>
+
+      <label for="parejaAvatar">Avatar de tu pareja</label>
+      <div class="cuadricula-avatares" id="cuadriculaParejaAvatar" role="group" aria-label="Avatar de tu pareja" style="display:none"></div>
+      <select id="parejaAvatar" aria-label="Avatar de tu pareja" style="display:none">
+        <option value="/assets/iconos-realistas/Icono1.png">Corazón</option>
+        <option value="/assets/iconos-realistas/perfil-rosa.png">Rosa</option>
+        <option value="/assets/iconos-realistas/perfil-corazon-negro.png">Corazón negro</option>
+        <option value="/assets/iconos-realistas/perfil-mariposa.png">Mariposa</option>
+        <option value="/assets/iconos-realistas/perfil-luna.png">Luna</option>
+        <option value="/assets/iconos-realistas/perfil-oso.png">Oso</option>
+        <option value="/assets/iconos-realistas/perfil-beso.png">Beso</option>
+        <option value="/assets/iconos-realistas/Icono8.png">Destellos</option>
+      </select>
+
+      <div class="pareja-resumen">
+        <div>
+          <div class="avatar" id="vistaMiAvatar" role="button" tabindex="0" aria-label="Elegir tu avatar" aria-expanded="false">❤️</div>
+          <div class="nombre-perfil" id="vistaMiNombre">Tú</div>
+        </div>
+        <div>
+          <div class="avatar" id="vistaParejaAvatar" role="button" tabindex="0" aria-label="Elegir avatar de tu pareja" aria-expanded="false">💕</div>
+          <div class="nombre-perfil" id="vistaParejaNombre">Tu pareja</div>
+        </div>
+      </div>
+
+      <button onclick="guardarPerfiles()">Guardar nuestros perfiles ♡</button>
+      <div class="estado" id="estado-perfiles"></div>
+
+      <button id="boton-pregunta-diaria" type="button"
+        onclick="mostrarVista('pregunta-diaria')"
+        aria-label="Abrir Nuestra pregunta diaria"
+        style="padding:8px;background:transparent;border:2px solid #754052;border-radius:16px;">
+        <img src="/assets/BotonPre.png" alt="Nuestra pregunta diaria"
+          style="display:block;width:100%;max-width:420px;height:auto;margin:auto;border-radius:12px;">
+      </button>
+
+      <button type="button" class="lugares-acceso" onclick="mostrarVista('lugares-especiales')">
+        <img src="/assets/globo-lugares-recortado.png" alt="Globo terráqueo" style="display:block;width:190px;height:190px;object-fit:contain;margin:0 auto -32px;transform:translateY(20px) scale(1.10);transform-origin:center bottom;">
+        <h3>Nuestro Mundo</h3>
+        <p>Los rincones que forman nuestra historia.</p>
+      </button>
+
+    </section>
+
+
+    <section class="perfil lugares-contenedor" data-vista="lugares-especiales" style="display:none">
+  <div style="text-align:center;margin:12px auto 4px;">
+    <img src="/assets/Nu.png" alt="Nuestro Mundo"
+      style="display:block;width:250px;height:auto;max-width:85%;object-fit:contain;margin:0 auto 8px;transform:translateY(-20px);">
+    <img src="/assets/So.png" alt="So" style="display:block;width:140px;height:auto;max-width:85%;object-fit:contain;margin:0 auto 8px;transform:translateY(-30px);">
+    <img src="/assets/globo-lugares-recortado.png" alt="Globo terráqueo"
+      style="display:block;width:300px;height:300px;object-fit:contain;margin:0 auto -36px;transform:translateY(40px) scale(1.15);transform-origin:center bottom;">
+  </div>
+
+
+  <div class="lugares-acciones">
+    <button type="button" id="lugares-ver-todos">Ver todos nuestros lugares</button>
+    <button type="button" id="lugares-mostrar-lista">Nuestros lugares</button>
+    <button type="button" class="lugar-anadir" id="lugares-abrir-formulario">+ Añadir lugar</button>
+  </div>
+
+  <div id="formulario-lugar" class="lugar-formulario" hidden>
+    <h3>Añadir un lugar especial</h3>
+    <label for="lugar-nombre">Nombre del lugar</label>
+    <input id="lugar-nombre" type="text" maxlength="100" placeholder="Ej.: Nuestro primer paseo">
+    <label for="lugar-categoria">Categoría</label>
+    <select id="lugar-categoria">
+      <option value="Citas románticas">Citas románticas</option>
+      <option value="Restaurantes y cafeterías">Restaurantes y cafeterías</option>
+      <option value="Viajes y escapadas">Viajes y escapadas</option>
+      <option value="Paseos y lugares especiales">Paseos y lugares especiales</option>
+    </select>
+    <label class="lugar-favorito">
+      <input id="lugar-favorito" type="checkbox"> Guardar también como favorito
+    </label>
+    <div class="lugares-acciones">
+      <button type="button" id="lugar-usar-ubicacion">Usar mi ubicación</button>
+      <button type="button" id="lugar-elegir-mapa">Elegir punto en el mapa</button>
+      <button type="button" class="lugar-anadir" id="lugar-guardar">Guardar lugar</button>
+      <button type="button" id="lugar-cancelar">Cancelar</button>
+    </div>
+    <p id="lugar-coordenadas">Selecciona una ubicación en el mapa o usa tu ubicación.</p>
+  </div>
+
+  <p id="estado-ubicacion" role="status" aria-live="polite"></p>
+  <div id="mapa-lugares"></div>
+
+  <div class="lugares-categorias">
+    <button type="button" data-categoria="Citas románticas">Citas románticas</button>
+    <button type="button" data-categoria="Restaurantes y cafeterías">Restaurantes y cafeterías</button>
+    <button type="button" data-categoria="Viajes y escapadas">Viajes y escapadas</button>
+    <button type="button" data-categoria="Paseos y lugares especiales">Paseos y lugares especiales</button>
+    <button type="button" data-categoria="Favoritos">Favoritos</button>
+  </div>
+  <div id="lista-lugares" class="lista-lugares" hidden></div>
+  <button type="button" class="historia-acceso" onclick="mostrarVista('nuestra-historia')">
+    <img src="/assets/nuestra-historia/Botonhistoria.png" alt="Nuestra Historia">
+    <span>Nuestra Historia</span>
+  </button>
+  <button type="button" onclick="mostrarVista('nosotros')">Volver a Nosotros</button>
+</section>
+
+
+<section class="perfil lugares-contenedor nuestra-historia" data-vista="nuestra-historia" style="display:none">
+  <div class="nuestra-historia-container">
+    <div class="nh-historia">
+      <img class="nh-interfaz"
+           src="/assets/nuestra-historia/tarjetas-nuevas/Ti.png"
+           alt="Nuestra Historia">
+      <div class="nh-casillas-wrap">
+        <img class="nh-casillas"
+             src="/assets/nuestra-historia/tarjetas-nuevas/Nu.png"
+             alt="Casillas doradas del contador"
+             style="display:block;width:100%;height:auto;position:relative;z-index:1;">
+
+        <div class="nh-contador-overlay" aria-label="Tiempo juntos">
+          <div class="nh-contador-item"><span id="nh-anios">00</span><small>AÑOS</small></div>
+          <div class="nh-contador-item"><span id="nh-meses">00</span><small>MESES</small></div>
+          <div class="nh-contador-item"><span id="nh-dias">00</span><small>DÍAS</small></div>
+          <div class="nh-contador-item"><span id="nh-horas">00</span><small>HORAS</small></div>
+          <div class="nh-contador-item"><span id="nh-minutos">00</span><small>MINUTOS</small></div>
+          <div class="nh-contador-item"><span id="nh-segundos">00</span><small>SEGUNDOS</small></div>
+        </div>
+      </div>
+</div>
+      <img class="nh-marco-principal"
+           src="/assets/nuestra-historia/Mmarcori-Fo.png" alt="">
+<div class="nh-tarjetas-nuevas">
+<img src="/assets/nuestra-historia/tarjetas-prueba/I1.png" alt="" style="position:absolute;object-fit:fill;left:calc(2.32% - 3px);top:calc(7.33% + 290px);width:47.68%;height:28.46%;">
+<img src="/assets/nuestra-historia/tarjetas-prueba/I2.png" alt="" style="position:absolute;object-fit:fill;left:calc(50% + 3px);top:calc(7.33% + 290px);width:47.55%;height:43.39%;">
+<img src="/assets/nuestra-historia/tarjetas-prueba/I3.png" alt="" style="position:absolute;object-fit:fill;left:calc(2.32% - 3px);top:calc(36.30% + 290px);width:47.68%;height:37.35%;">
+<img src="/assets/nuestra-historia/tarjetas-prueba/I4.png" alt="" style="position:absolute;object-fit:fill;left:calc(50% + 3px);top:calc(51.45% + 290px);width:47.40%;height:22.82%;">
+<img src="/assets/nuestra-historia/tarjetas-prueba/I5.png" alt="" style="position:absolute;object-fit:fill;left:calc(1.78147%  - 48px);top:calc(74.38313% - 10px + 300px);width:calc(97.14964% + 91px);height:calc(13.23463% + 10%);">
+</div>
+<img class="nh-boton-final"
+     src="/assets/nuestra-historia/tarjetas-nuevas/Boton.png"
+     alt="Volver a nuestro mundo"
+     role="button"
+     tabindex="0"
+     onclick="mostrarVista('lugares-especiales')"
+     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mostrarVista('lugares-especiales')}">
+
+      <img class="nh-frase-final"
+           src="/assets/nuestra-historia/frase.png"
+           alt="">
+
+
+    </div>
+  </div>
+</section>
+<section class="sobre" data-vista="pregunta-diaria"
+      style="font-family:'Fontix',sans-serif;">
+      <div class="hora">Solo nosotros</div>
+      <h2 style="font-family:'Fontix',sans-serif;">Nuestra pregunta diaria</h2>
+      <div class="descripcion" style="font-family:'Fontix',sans-serif;">
+        Un espacio para compartir nuestras respuestas y descubrir algo nuevo
+        el uno del otro cada día.
+      </div>
+
+      <div id="nuestro-momento-hoy" aria-label="Nuestro momento de hoy">
+        <h3 class="momento-titulo">Nuestro momento de hoy</h3>
+        <div class="momento-tarjetas">
+          <div class="momento-tarjeta">
+            <span class="momento-simbolo" aria-hidden="true">✦</span>
+            <span class="momento-nombre">Una pregunta</span>
+            <span class="momento-detalle">Descubrir algo nuevo</span>
+          </div>
+          <div class="momento-tarjeta">
+            <span class="momento-simbolo" aria-hidden="true">♡</span>
+            <span class="momento-nombre">Dos respuestas</span>
+            <span class="momento-detalle">Compartir lo que sentimos</span>
+          </div>
+          <div class="momento-tarjeta">
+            <span class="momento-simbolo" aria-hidden="true">✧</span>
+            <span class="momento-nombre">Un momento</span>
+            <span class="momento-detalle">Algo especial entre nosotros</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="pregunta-diaria-contenido" aria-live="polite"
+        style="font-family:'Fontix',sans-serif;margin-top:20px;"></div>
+      <button type="button" class="secundario"
+        onclick="mostrarVista('nosotros')">Volver a nuestros perfiles ♡</button>
+    </section>
+
+
+    <section class="sobre" data-vista="retos">
+      <div class="hora">10:00 · Buenos días</div>
+      <h2>Un pensamiento para ti</h2>
+      <div class="descripcion">
+        Empieza el día recordando que, incluso cuando estamos lejos,
+        hay algo que nos une.
+      </div>
+      <button onclick="abrirReto('manana')">Abrir nuestro reto ♡</button>
+      <div class="estado" id="estado-manana"></div>
+      <div id="respuestas-manana" class="respuestas-compartidas" aria-live="polite"></div>
+      <div id="reto-manana" class="reto">
+        <p>¿Qué pequeño detalle de nuestra relación te hace sonreír incluso cuando no estamos juntos?</p>
+        <textarea id="respuesta-manana" placeholder="Escribe aquí lo que sientes..."></textarea>
+        <button onclick="guardar('manana')">Guardar mi respuesta</button>
+      </div>
+    </section>
+
+    <section class="sobre" data-vista="retos">
+      <div class="hora">20:00 · Nuestro momento</div>
+      <h2>Solo tú y yo</h2>
+      <div class="descripcion">
+        Cuando termine el día, reservemos un momento para nosotros.
+        Sin prisas, sin distracciones.
+      </div>
+      <button onclick="abrirReto('noche')">Descubrir el reto ✧</button>
+      <div class="estado" id="estado-noche"></div>
+      <div id="respuestas-noche" class="respuestas-compartidas" aria-live="polite"></div>
+      <div id="reto-noche" class="reto">
+        <p>Si pudieras revivir un momento conmigo, ¿cuál elegirías y por qué?</p>
+        <textarea id="respuesta-noche" placeholder="Cuéntamelo con sinceridad..."></textarea>
+        <button onclick="guardar('noche')">Guardar mi respuesta</button>
+      </div>
+    </section>
+
+    <section class="sobre" id="seccion-mensajes" data-vista="mensajes">
+      <div class="hora">✦ Un detalle inesperado ✦</div>
+      <h2>Me he acordado de ti 💌</h2>
+      <div class="descripcion">
+        A veces, un pequeño mensaje basta para acercarnos.
+        Deja que nuestra aplicación elija algo bonito para tu persona favorita.
+      </div>
+
+      <button id="boton-acordado" type="button">
+        💌 Me he acordado de ti
+      </button>
+
+      <div id="estado-mensajes" class="estado" role="status" aria-live="polite"></div>
+
+      <div id="mensaje-sorpresa"
+           style="display:none;margin-top:16px;padding:20px;border-radius:16px;background:rgba(139,41,69,.18);border:1px solid rgba(220,120,150,.35);text-align:center;">
+        <div style="font-size:28px;margin-bottom:12px;">💗 ✨ 💗</div>
+        <p id="texto-sorpresa" style="line-height:1.7;"></p>
+      </div>
+
+      <h3 style="margin-top:24px;">Cartitas para nosotros 💕</h3>
+      <div id="lista-mensajes" class="descripcion" aria-live="polite">
+        Cargando nuestros mensajes…
+      </div>
+    </section>
+
+    <section class="sobre" data-vista="diario">
+<div class="hora">Nuestro espacio privado</div>
+<h2>Un secreto compartido</h2>
+<div class="descripcion">Nuestro libro de recuerdos ❤️</div>
+
+<div id="diario" class="diario-libro" style="display:none">
+<div id="diario-animacion">
+  <video src="/assets/diario/Vc1.webm" muted playsinline preload="auto" aria-label="Apertura de nuestro diario"></video>
+<button type="button" id="diario-abrir-candado" aria-label="Entrar al Diario">ENTRAR AL DIARIO</button>
+</div>
+<div id="diario-libro-contenido" hidden>
+<div id="diario-pageflip"></div>
+</div>
+<div id="diario-formulario-contenido" hidden></div></div>
+
+</section>
+
+    <div class="pie">
+      <span style="color:#F7D9A5 !important;">Dos Personas · Un Pequeño Universo<br>
+      Hecho para nosotros ♡</span>
+
+    <nav id="navegacion-inferior" aria-label="Navegación principal">
+      <button type="button" data-vista-menu="inicio" class="activo btn-metal"><span class="nav-icono"><img class="nav-imagen" src="/assets/iconos-barra/inicio.png" alt=""></span>Inicio</button>
+      <button type="button" data-vista-menu="mensajes"><span class="nav-icono" style="position:relative;display:inline-block;"><img class="nav-imagen" src="/assets/iconos-barra/mensajes.png" alt=""><span id="contador-no-leidos-menu" style="display:none;position:absolute;top:-5px;right:-13px;background:#c52c4b;color:white;border-radius:12px;min-width:17px;padding:2px 4px;font-size:10px;font-weight:bold;line-height:1.3;">0</span></span>Mensajes</button>
+      <button type="button" data-vista-menu="retos"><span class="nav-icono"><img class="nav-imagen" src="/assets/iconos-barra/retos.png" alt=""></span>Retos</button>
+      <button type="button" data-vista-menu="diario"><span class="nav-icono"><img class="nav-imagen" src="/assets/iconos-barra/diario.png" alt=""></span>Diario</button>
+      <button type="button" data-vista-menu="nosotros"><span class="nav-icono"><img class="nav-imagen" src="/assets/iconos-barra/nosotros.png" alt=""></span>Nosotros</button>
+    
+<button type="button" data-vista-menu="tienda" aria-label="Nuestra tienda">
+  <span class="nav-icono"><img class="nav-imagen" src="/assets/iconos-barra/tienda.png" alt=""></span>Tienda
+</button>
+    <button type="button" data-vista-menu="ruleta" aria-label="Ruleta del amor">
+  <span class="nav-icono"><img class="nav-imagen" src="/assets/iconos-barra/ruleta.png" alt=""></span>Ruleta
+</button>
+</nav>
+    <script>
+    function mostrarVista(nombre) {
+      const validas = ['inicio','mensajes','retos','diario','nosotros','ruleta','ruleta-hot','dados-eroticos','tienda','pregunta-diaria','lugares-especiales', 'nuestra-historia'];
+      if (!validas.includes(nombre)) return;
+      document.body.dataset.vistaActual = nombre;
+      document.dispatchEvent(new CustomEvent('vista-cambiada', { detail: { nombre: nombre } }));
+      document.getElementById('panel-inicio').style.display = nombre === 'inicio' ? 'block' : 'none';
+      document.querySelectorAll('[data-vista]').forEach(function(s) {
+        s.style.display = s.dataset.vista === nombre ? '' : 'none';
+      });
+      document.querySelectorAll('#navegacion-inferior [data-vista-menu]').forEach(function(b) {
+        const activo = b.dataset.vistaMenu === nombre;
+        b.classList.toggle('activo', activo);
+        if (activo) b.setAttribute('aria-current','page');
+        else b.removeAttribute('aria-current');
+      });
+      window.scrollTo(0,0);
+    }
+    document.querySelectorAll('[data-vista-menu]').forEach(function(b) {
+      b.addEventListener('click',function() { mostrarVista(b.dataset.vistaMenu); });
+    });
+    const destinoInicial = new URLSearchParams(window.location.search).get('abrir') || 'inicio';
+    mostrarVista(destinoInicial);
+    </script>
+
+    </div>
+  </main>
+
+  <script>
+    const fecha = new Date();
+    document.getElementById('fecha').textContent =
+      fecha.toLocaleDateString('es-ES', {
+        weekday: 'long', day: 'numeric', month: 'long'
+      });
+
+    function abrirReto(tipo) {
+      document.getElementById('reto-' + tipo).style.display = 'block';
+    }
+
+
+    // El Diario utiliza su propio módulo: /js/diario-libro.js
+
+  
+
+    function normalizarAvatar(valor) {
+      const antiguos = {
+        '❤️': '/assets/iconos-realistas/Icono1.png',
+        '💕': '/assets/iconos-realistas/Icono1.png',
+        '🌹': '/assets/iconos-realistas/perfil-rosa.png',
+        '🖤': '/assets/iconos-realistas/perfil-corazon-negro.png',
+        '🦋': '/assets/iconos-realistas/perfil-mariposa.png',
+        '🌙': '/assets/iconos-realistas/perfil-luna.png',
+        '🐻': '/assets/iconos-realistas/perfil-oso.png',
+        '😘': '/assets/iconos-realistas/perfil-beso.png',
+        '✨': '/assets/iconos-realistas/Icono8.png'
+      };
+      if (antiguos[valor]) return antiguos[valor];
+      if (Object.values(antiguos).includes(valor)) return valor;
+      return '/assets/iconos-realistas/Icono1.png';
+    }
+
+
+    function construirCuadriculaAvatar(selectId, gridId) {
+      const selector = document.getElementById(selectId);
+      const cuadricula = document.getElementById(gridId);
+      cuadricula.replaceChildren();
+
+      Array.from(selector.options).forEach(opcion => {
+        const boton = document.createElement('button');
+        boton.type = 'button';
+        boton.className = 'opcion-avatar';
+        boton.setAttribute('aria-label', opcion.textContent.trim());
+        boton.title = opcion.textContent.trim();
+
+        const imagen = document.createElement('img');
+        imagen.src = opcion.value;
+        imagen.alt = '';
+        imagen.loading = 'eager';
+        boton.appendChild(imagen);
+
+        boton.addEventListener('click', () => {
+          selector.value = opcion.value;
+          selector.dispatchEvent(new Event('change', { bubbles: true }));
+          actualizarSeleccionCuadricula(selectId, gridId);
+          cuadricula.style.display = 'none';
+
+          const vistaId = selectId === 'miAvatar' ? 'vistaMiAvatar' : 'vistaParejaAvatar';
+          document.getElementById(vistaId).setAttribute('aria-expanded', 'false');
+        });
+
+        cuadricula.appendChild(boton);
+      });
+    }
+
+    function actualizarSeleccionCuadricula(selectId, gridId) {
+      const selector = document.getElementById(selectId);
+      const cuadricula = document.getElementById(gridId);
+
+      cuadricula.querySelectorAll('.opcion-avatar').forEach((boton, indice) => {
+        const seleccionado = selector.options[indice].value === selector.value;
+        boton.classList.toggle('seleccionado', seleccionado);
+        boton.setAttribute('aria-pressed', String(seleccionado));
+      });
+    }
+
+    function cargarPerfiles() {
+      const datos = JSON.parse(localStorage.getItem('perfiles-pareja') || '{}');
+      document.getElementById('miNombre').value = datos.miNombre || '';
+      document.getElementById('parejaNombre').value = datos.parejaNombre || '';
+      document.getElementById('miAvatar').value = normalizarAvatar(datos.miAvatar || '❤️');
+      document.getElementById('parejaAvatar').value = normalizarAvatar(datos.parejaAvatar || '💕');
+      actualizarVistaPerfiles();
+    }
+
+
+    function colocarAvatarTrasNombre(inputId, avatarId) {
+      const input = document.getElementById(inputId);
+      const avatar = document.getElementById(avatarId);
+      const contenedor = input.parentElement;
+
+      let linea = contenedor.querySelector('.nombre-con-avatar');
+      if (!linea) {
+        linea = document.createElement('div');
+        linea.className = 'nombre-con-avatar';
+        contenedor.insertBefore(linea, input);
+        linea.appendChild(input);
+        linea.appendChild(avatar);
+      }
+    }
+
+    function actualizarVistaPerfiles() {
+      const miNombre = document.getElementById('miNombre').value.trim() || 'Tú';
+      const parejaNombre = document.getElementById('parejaNombre').value.trim() || 'Tu pareja';
+
+      document.getElementById('vistaMiNombre').textContent = miNombre;
+      document.getElementById('vistaParejaNombre').textContent = parejaNombre;
+
+      const mostrar = (id, ruta, nombre) => {
+        const contenedor = document.getElementById(id);
+        const imagen = document.createElement('img');
+        imagen.src = normalizarAvatar(ruta);
+        imagen.alt = nombre;
+        contenedor.replaceChildren(imagen);
+      };
+
+      const rutaMiAvatar = normalizarAvatar(document.getElementById('miAvatar').value);
+      const rutaParejaAvatar = normalizarAvatar(document.getElementById('parejaAvatar').value);
+
+      mostrar('vistaMiAvatar', rutaMiAvatar, 'Tu avatar');
+      mostrar('vistaParejaAvatar', rutaParejaAvatar, 'Avatar de tu pareja');
+
+      document.getElementById('miniMiAvatar').src = rutaMiAvatar;
+      document.getElementById('miniParejaAvatar').src = rutaParejaAvatar;
+
+      colocarAvatarTrasNombre('miNombre', 'miniMiAvatar');
+      colocarAvatarTrasNombre('parejaNombre', 'miniParejaAvatar');
+
+      actualizarSeleccionCuadricula('miAvatar', 'cuadriculaMiAvatar');
+      actualizarSeleccionCuadricula('parejaAvatar', 'cuadriculaParejaAvatar');
+    }
+
+    function guardarPerfiles() {
+      const datos = {
+        miNombre: document.getElementById('miNombre').value.trim(),
+        parejaNombre: document.getElementById('parejaNombre').value.trim(),
+        miAvatar: document.getElementById('miAvatar').value,
+        parejaAvatar: document.getElementById('parejaAvatar').value
+      };
+
+      localStorage.setItem('perfiles-pareja', JSON.stringify(datos));
+      actualizarVistaPerfiles();
+      document.getElementById('estado-perfiles').textContent =
+        'Perfiles guardados en este teléfono ♡';
+    }
+
+    ['miNombre', 'parejaNombre', 'miAvatar', 'parejaAvatar'].forEach(id => {
+      document.getElementById(id).addEventListener('input', actualizarVistaPerfiles);
+      document.getElementById(id).addEventListener('change', actualizarVistaPerfiles);
+    });
+
+    construirCuadriculaAvatar('miAvatar', 'cuadriculaMiAvatar');
+    construirCuadriculaAvatar('parejaAvatar', 'cuadriculaParejaAvatar');
+
+    [
+      ['vistaMiAvatar', 'cuadriculaMiAvatar'],
+      ['vistaParejaAvatar', 'cuadriculaParejaAvatar']
+    ].forEach(([avatarId, cuadriculaId]) => {
+      const avatar = document.getElementById(avatarId);
+      const cuadricula = document.getElementById(cuadriculaId);
+
+      const alternar = () => {
+        const abrir = cuadricula.style.display === 'none';
+        cuadricula.style.display = abrir ? '' : 'none';
+        avatar.setAttribute('aria-expanded', String(abrir));
+      };
+
+      avatar.addEventListener('click', alternar);
+      avatar.addEventListener('keydown', evento => {
+        if (evento.key === 'Enter' || evento.key === ' ') {
+          evento.preventDefault();
+          alternar();
+        }
+      });
+    });
+
+    cargarPerfiles();
+
+  </script>
+  <script type="module" src="/js/firebase.js"></script>
+  <script type="module" src="/js/auth-ui.js"></script>
+  <script type="module" src="/js/sync-perfiles.js"></script>
+  <script type="module" src="/js/notificaciones.js"></script>
+  <script type="module" src="/js/mensajes.js"></script>
+  <script type="module" src="/js/ruleta.js"></script>
+  <script type="module" src="/js/tienda.js"></script>
+    <script type="module" src="/js/recordatorios.js"></script>
+    <script type="module" src="/js/retos.js"></script>
+<script type="module" src="/js/diario-libro.js"></script>
+<style>
+/* RULETA: DISCO NUEVO GIRATORIO Y MARCO COMPLETO FIJO */
+.ruleta-contenedor {
+  position: relative !important;
+  width: min(96vw, 500px) !important;
+  height: auto !important;
+  aspect-ratio: 1080 / 2400 !important;
+  margin: 18px auto 26px !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+  filter: drop-shadow(0 12px 18px #0009) !important;
+
+  top: 0px;
+}
+.ruleta-contenedor::before {
+  content: none !important;
+  display: none !important;
+
+  top: 0px;
+}
+.ruleta-disco {
+  position: absolute !important;
+  z-index: 1 !important;
+  left: 9.0741% !important;
+  top: 27.875% !important;
+  width: 79.0741% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  border: none !important;
+  outline: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: url("./assets/disco_recortado.png") center / 100% 100% no-repeat !important;
+  overflow: visible !important;
+  transform-origin: 50% 50% !important;
+}
+.ruleta-contenedor::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  z-index: 5 !important;
+  pointer-events: none !important;
+  background: url("./assets/marco_recortado.png") center / 100% 100% no-repeat !important;
+
+  top: 0px;
+  transform: translateY(40px) !important;
+}
+.ruleta-flecha {
+  display: none !important;
+}
+.ruleta-disco::before,
+.ruleta-disco::after,
+.ruleta-disco > .ruleta-gajos,
+.ruleta-disco > .ruleta-centro {
+  content: none !important;
+  display: none !important;
+}
+
+/* PULSACION GLOBAL BURDEOS Y ORO */
+html, body, body * {
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: 1px solid rgba(247,217,165,.75);
+  outline-offset: 2px;
+}
+button:not(.ruleta-boton):active,
+[role="button"]:active,
+a:active {
+  background-color: #351522 !important;
+  border-color: rgba(247,217,165,.75) !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* AJUSTE CENTRADO RULETA PREMIOS */
+.ruleta-contenedor {
+  width: min(80vw, 300px) !important;
+  max-width: 300px !important;
+  left: 50% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  transform: translateX(-50%) !important;
+  box-sizing: border-box !important;
+
+  top: 0px;
+}
+/* FIN AJUSTE CENTRADO RULETA PREMIOS */
+
+/* HOT BUTTON: POSICIÓN INICIAL DENTRO DE LA RULETA */
+#ruleta-contenedor #ruleta-hotboton,
+.ruleta-contenedor #ruleta-hotboton {
+  position: absolute !important;
+  left: calc(50% + 98px) !important;
+  top: calc(100% - 28px) !important;
+  width: 168px !important;
+  height: 168px !important;
+  transform: translate(-50%, -50%) !important;
+  object-fit: contain !important;
+  z-index: 20 !important;
+  pointer-events: none !important;
+}
+
+/* VIDEO Y ACCESO DADOS DEL AMOR */
+.ruleta-contenedor #ruleta-dadosboton {
+  position: absolute !important;
+  left: calc(50% - 93px) !important;
+  top: calc(100% - 28px) !important;
+  width: 50px !important;
+  height: 50px !important;
+  transform: translate(-50%, -50%) !important;
+  object-fit: contain !important;
+  z-index: 20 !important;
+  pointer-events: none !important;
+}
+.ruleta-contenedor #boton-abrir-dados {
+  position: absolute !important;
+  left: calc(50% - 83px) !important;
+  top: calc(100% - 28px) !important;
+  width: 170px !important;
+  height: 170px !important;
+  transform: translate(-50%, -50%) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  z-index: 22 !important;
+  cursor: pointer !important;
+}
+.ruleta-contenedor #ruleta-dados-texto {
+  position: absolute !important;
+  left: calc(50% - 83px) !important;
+  top: 0px;
+  transform: translate(-50%, -50%) !important;
+  width: 260px !important;
+  text-align: center !important;
+  font-family: "Great Vibes", cursive !important;
+  font-size: 26px !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+  color: #fff0a6 !important;
+  -webkit-text-stroke: 1.5px #000;
+  paint-order: stroke fill !important;
+  text-shadow: 1px 1px 2px #000;
+  z-index: 21 !important;
+  pointer-events: none !important;
+}
+
+
+
+
+
+</style>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="/js/lugares-especiales.js"></script>
+<script type="module" src="/js/pregunta-diaria.js"></script>
+
+<script>
+(() => {
+  const root = document.getElementById('pantalla-ruleta-hot');
+  if (!root || root.dataset.hotIntegrada === '1') return;
+  root.dataset.hotIntegrada = '1';
+
+  const $ = id => document.getElementById(id);
+  const disco = $('hot-disco');
+  const boton = $('hot-boton-girar');
+  const estado = $('hot-estado');
+  const tablero = $('hot-tablero-wrap');
+  const modal = $('hot-modal-reto');
+  const textoReto = $('hot-texto-reto');
+  const cerrar = $('hot-cerrar-reto');
+
+  let retos = [];
+  let ganador = -1;
+  let girando = false;
+  let vueltas = 0;
+
+  const centros = [
+    [94.40,970.51],[267.36,979.72],[445.34,976.25],[624.16,965.33],
+    [116.13,622.68],[277.14,620.43],[441.23,623.10],[602.14,627.18],
+    [123.58,485.70],[273.49,485.91],[439.16,484.34],[596.34,491.51],
+    [136.11,347.29],[284.24,349.07],[440.22,351.39],[590.55,348.93],
+    [138.38,229.16],[278.87,223.30],[439.24,216.81],[594.81,218.11],
+    [99.84,793.27],[273.04,788.61],[444.46,795.16],[608.30,793.59]
+  ];
+
+  centros.forEach((xy, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'hot-casilla';
+    b.setAttribute('aria-label', 'Abrir reto de la casilla ' + (i + 1));
+    b.style.left = (xy[0] / 848 * 100) + '%';
+    b.style.top = (xy[1] / 1264 * 100) + '%';
+    b.addEventListener('click', () => {
+      if (girando || ganador !== i || !retos[i]) return;
+      textoReto.textContent = retos[i];
+      modal.classList.add('abierto');
+      cerrar.focus();
+    });
+    tablero.appendChild(b);
+  });
+
+  async function cargarRetos() {
+    try {
+      const res = await fetch('prueba-tablero-hot.html', {cache: 'no-store'});
+      if (!res.ok) throw Error('No se encuentra el archivo de retos.');
+      const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+      retos = [...doc.querySelectorAll('article.reto')]
+        .map(a => (a.innerText || a.textContent || '').trim()).filter(Boolean);
+      if (retos.length < 24) {
+        retos = [...doc.querySelectorAll('.reto')]
+          .map(a => (a.innerText || a.textContent || '').trim()).filter(Boolean);
+      }
+      if (retos.length < 24) {
+        estado.textContent = 'Solo se han encontrado ' + retos.length + ' retos; hacen falta 24.';
+        return;
+      }
+      estado.textContent = 'Lista para jugar. Pulsa el botón dibujado en la interfaz.';
+      boton.disabled = false;
+    } catch (e) {
+      estado.textContent = 'No se pudieron cargar los retos: ' + e.message;
+    }
+  }
+
+  boton.addEventListener('click', () => {
+    if (girando || retos.length < 24) return;
+    girando = true;
+    boton.disabled = true;
+    ganador = Math.floor(Math.random() * 24);
+    tablero.querySelectorAll('.hot-casilla')
+      .forEach(b => b.classList.remove('ganadora'));
+
+    const destino = (360 - ganador * (360 / 24)) % 360;
+    vueltas += 360 * 6 + destino;
+    disco.style.transform = 'rotate(' + vueltas + 'deg)';
+    estado.textContent = 'Girando…';
+
+    let finalizado = false;
+    const terminar = () => {
+      if (finalizado) return;
+      finalizado = true;
+      disco.removeEventListener('transitionend', alFinalizar);
+      girando = false;
+      boton.disabled = false;
+      const casilla = tablero.querySelectorAll('.hot-casilla')[ganador];
+      if (casilla) casilla.classList.add('ganadora');
+      estado.textContent = 'Resultado: casilla ' + (ganador + 1) +
+        '. Baja al tablero y pulsa la casilla iluminada para abrir el pergamino.';
+    };
+    const alFinalizar = e => {
+      if (e.propertyName === 'transform') terminar();
+    };
+    disco.addEventListener('transitionend', alFinalizar);
+    window.setTimeout(terminar, 4500);
+  });
+
+  function cerrarModal() {
+    modal.classList.remove('abierto');
+  }
+  cerrar.addEventListener('click', cerrarModal);
+  modal.addEventListener('click', e => {
+    if (e.target === modal) cerrarModal();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && modal.classList.contains('abierto')) cerrarModal();
+  });
+
+  cargarRetos();
+})();
+</script>
+
+
+<script>
+(() => {
+  const root = document.getElementById('pantalla-ruleta-hot');
+  if (!root || root.dataset.hotCalibrador === '1') return;
+  const $ = id => document.getElementById(id);
+  const wrap = $('hot-tablero-wrap');
+  const panel = $('hot-calibrador');
+  const abrir = $('hot-calibrador-abrir');
+  const mensaje = $('hot-cal-mensaje');
+  if (!wrap || !panel || !abrir) return;
+  root.dataset.hotCalibrador = '1';
+
+  const clave = 'entreNosotrosHotTableroCalibracionV1';
+  const claveInicial = 'entreNosotrosHotTableroInicialV1';
+  const base = {x:0,y:0,escala:100,inclinacion:0};
+  let ajuste = {...base};
+
+  function validar(v) {
+    if (!v || !['x','y','escala','inclinacion'].every(k => Number.isFinite(v[k]))) return null;
+    return {
+      x:Math.max(-35,Math.min(35,v.x)),
+      y:Math.max(-35,Math.min(35,v.y)),
+      escala:Math.max(50,Math.min(150,v.escala)),
+      inclinacion:Math.max(-30,Math.min(30,v.inclinacion))
+    };
+  }
+  function leer(claveLocal) {
+    try { return validar(JSON.parse(localStorage.getItem(claveLocal))); }
+    catch (_) { return null; }
+  }
+  function aplicar() {
+    $('hot-cal-x').value = ajuste.x;
+    $('hot-cal-y').value = ajuste.y;
+    $('hot-cal-escala').value = ajuste.escala;
+    $('hot-cal-inclinacion').value = ajuste.inclinacion;
+    $('hot-cal-x-valor').textContent = ajuste.x.toFixed(1)+'%';
+    $('hot-cal-y-valor').textContent = ajuste.y.toFixed(1)+'%';
+    $('hot-cal-escala-valor').textContent = ajuste.escala+'%';
+    $('hot-cal-inclinacion-valor').textContent = ajuste.inclinacion+'°';
+
+    // El tablero y las 24 casillas son hijos del mismo contenedor:
+    // se transforman juntos, sin alterar las posiciones guardadas de las casillas.
+    wrap.style.transform =
+      `translate(${ajuste.x}%,${ajuste.y}%) scale(${ajuste.escala/100}) perspective(900px) rotateX(${ajuste.inclinacion}deg)`;
+  }
+  function cambiar(k,v) {
+    ajuste[k] = Number(v);
+    aplicar();
+    mensaje.textContent = 'Vista previa. Pulsa Guardar cambios para conservarla.';
+  }
+
+  $('hot-cal-x').addEventListener('input',e=>cambiar('x',e.target.value));
+  $('hot-cal-y').addEventListener('input',e=>cambiar('y',e.target.value));
+  $('hot-cal-escala').addEventListener('input',e=>cambiar('escala',e.target.value));
+  $('hot-cal-inclinacion').addEventListener('input',e=>cambiar('inclinacion',e.target.value));
+
+  abrir.addEventListener('click',()=>{
+    panel.hidden = !panel.hidden;
+    abrir.setAttribute('aria-expanded',String(!panel.hidden));
+    abrir.textContent = panel.hidden ? 'Calibrar tablero' : 'Ocultar calibrador';
+  });
+  $('hot-cal-restablecer').addEventListener('click',()=>{
+    ajuste={...base};aplicar();
+    mensaje.textContent='Vista previa restablecida. Guarda si quieres conservarla.';
+  });
+  $('hot-cal-guardar').addEventListener('click',()=>{
+    try {
+      localStorage.setItem(clave,JSON.stringify(ajuste));
+      mensaje.textContent='Ajustes guardados.';
+    } catch (_) { mensaje.textContent='No se pudieron guardar los ajustes.'; }
+  });
+  $('hot-cal-guardar-inicial').addEventListener('click',()=>{
+    try {
+      localStorage.setItem(claveInicial,JSON.stringify(ajuste));
+      mensaje.textContent='Posición inicial guardada.';
+    } catch (_) { mensaje.textContent='No se pudo guardar la posición inicial.'; }
+  });
+  $('hot-cal-restaurar-inicial').addEventListener('click',()=>{
+    const inicial=leer(claveInicial);
+    if (!inicial) { mensaje.textContent='Primero guarda una posición inicial.';return; }
+    ajuste=inicial;aplicar();
+    mensaje.textContent='Posición inicial recuperada.';
+  });
+  $('hot-cal-exportar').addEventListener('click',()=>{
+    const blob=new Blob([JSON.stringify({
+      pantalla:'Hot Roulette',elemento:'Tablero3.png y sus 24 casillas',ajustes:ajuste
+    },null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download='ajustes-tablero-hot.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    mensaje.textContent='Exportación preparada.';
+  });
+
+  ajuste=leer(clave)||{...base};
+  aplicar();
+})();
+</script>
+
+
+<!-- ILUMINACION_CARTEL_DADOS -->
+<script>
+(()=>{
+ const seccion=document.getElementById("pantalla-dados-eroticos");
+ if(!seccion)return;
+ const imagen=document.getElementById("letreroReglasApp");
+ const marco=seccion.querySelector("iframe");
+ if(!imagen||!marco)return;
+ try{
+  const posicion=JSON.parse(localStorage.getItem("entreNosotrosPosicionLetreroDadosV1"));
+  if(posicion&&Number.isFinite(posicion.x)&&Number.isFinite(posicion.y)){
+   imagen.style.transform="translate("+posicion.x+"px,"+posicion.y+"px)";
+  }
+ }catch(e){}
+ window.addEventListener("storage",e=>{
+  if(e.key!=="entreNosotrosPosicionLetreroDadosV1")return;
+  try{
+   const posicion=JSON.parse(e.newValue);
+   if(posicion&&Number.isFinite(posicion.x)&&Number.isFinite(posicion.y)){
+    imagen.style.transform="translate("+posicion.x+"px,"+posicion.y+"px)";
+   }else imagen.style.transform="";
+   ajustar();
+  }catch(err){}
+ });
+
+
+ const NS="http://www.w3.org/2000/svg";
+ const svg=document.createElementNS(NS,"svg");
+ svg.id="iluminacion-cartel-dados";
+ svg.setAttribute("viewBox","0 0 1379 752");
+ svg.setAttribute("preserveAspectRatio","none");
+ svg.setAttribute("aria-hidden","true");
+ svg.style.cssText="position:absolute;z-index:100002;pointer-events:none;overflow:visible;display:block";
+ seccion.appendChild(svg);
+
+ let coordenadas=null;
+ let pendiente=null;
+
+ function ajustar(){
+  const cs=getComputedStyle(imagen);
+  ["position","top","right","bottom","left","width","height","margin","transform","transform-origin","box-sizing"].forEach(prop=>{
+   svg.style.setProperty(prop,cs.getPropertyValue(prop));
+  });
+  svg.style.zIndex="100002";
+  svg.style.pointerEvents="none";
+  svg.style.overflow="visible";
+  svg.style.display="block";
+ }
+ ajustar();
+ window.addEventListener("resize",ajustar);
+ if("ResizeObserver" in window)new ResizeObserver(ajustar).observe(imagen);
+ new MutationObserver(ajustar).observe(seccion,{attributes:true,attributeFilter:["style","class"]});
+ new MutationObserver(ajustar).observe(document.body,{attributes:true,attributeFilter:["data-vista-actual"]});
+
+ function limpiar(){
+  svg.replaceChildren();
+  pendiente=null;
+ }
+
+ function iluminar(valores){
+  if(!coordenadas){pendiente=valores;return;}
+  svg.innerHTML=`
+   <defs>
+    <radialGradient id="brilloCartel">
+     <stop offset="0" stop-color="#ff365e" stop-opacity="0"/>
+     <stop offset=".48" stop-color="#ff365e" stop-opacity=".16"/>
+     <stop offset=".78" stop-color="#ff365e" stop-opacity=".68"/>
+     <stop offset="1" stop-color="#ff365e" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="desenfoqueCartel" x="-100%" y="-100%" width="300%" height="300%">
+     <feGaussianBlur stdDeviation="13"/>
+    </filter>
+   </defs>`;
+
+  const columnas=[
+   {x1:114,x2:398},
+   {x1:424,x2:720},
+   {x1:739,x2:1036},
+   {x1:1061,x2:1345}
+  ];
+  const filas=[183,259,336,412,489,565,642];
+
+  svg.innerHTML=`
+   <style>
+    @keyframes pulsoCasilla {
+     from { opacity:.68; }
+     to { opacity:1; }
+    }
+    .brillo-casilla {
+     animation:pulsoCasilla 1.5s ease-in-out infinite alternate;
+    }
+   
+
+
+/* INICIO: GREAT VIBES SOLO EN TEXTOS */
+#contenidoApp #panel-inicio .portada-etiqueta,
+#contenidoApp #panel-inicio .portada-bienvenida h2,
+#contenidoApp #panel-inicio .portada-bienvenida p,
+#contenidoApp #panel-inicio .portada-firma,
+#contenidoApp #panel-inicio .portada-firma span,
+#contenidoApp #panel-inicio .portada-titulo-seccion h2,
+#contenidoApp #panel-inicio .portada-titulo-seccion small,
+#contenidoApp #panel-inicio .nombre-acceso,
+#contenidoApp #panel-inicio .detalle-acceso,
+#contenidoApp #panel-inicio .portada-pie,
+#contenidoApp #panel-inicio .portada-pie span {
+  font-family: 'Great Vibes', cursive !important;
+}
+
+</style>
+   <defs>
+    <filter id="resplandorCasilla" x="-15%" y="-15%" width="130%" height="130%">
+     <feGaussianBlur stdDeviation="12" result="desenfoque"/>
+     <feMerge>
+      <feMergeNode in="desenfoque"/>
+      <feMergeNode in="SourceGraphic"/>
+     </feMerge>
+    </filter>
+   </defs>`;
+
+  valores.forEach((numero,i)=>{
+   const punto=coordenadas.coordenadas["d"+(i+1)+"_n"+numero];
+   if(!punto)return;
+
+   const columna=columnas[i];
+   const fila=numero-1;
+
+   const x=columna.x1+70;
+   const y=filas[fila]+4;
+   const ancho=columna.x2-columna.x1-79;
+   const alto=filas[fila+1]-filas[fila]-15;
+
+   const casilla=document.createElementNS(NS,"rect");
+   casilla.setAttribute("x",x);
+   casilla.setAttribute("y",y);
+   casilla.setAttribute("width",ancho);
+   casilla.setAttribute("height",alto);
+   casilla.setAttribute("rx",String(alto/2));
+   casilla.setAttribute("fill","#F7D9A5");
+   casilla.setAttribute("fill-opacity",".48");
+   casilla.setAttribute("stroke","#fff0b8");
+   casilla.setAttribute("stroke-width","10");
+   casilla.setAttribute("filter","url(#resplandorCasilla)");
+   casilla.setAttribute("class","brillo-casilla");
+   svg.appendChild(casilla);
+  });
+ }
+
+ fetch("assets/dados-eroticos/coordenadas-cartel.json")
+  .then(r=>{if(!r.ok)throw new Error("No se pudo cargar el archivo de coordenadas");return r.json();})
+  .then(datos=>{
+   coordenadas=datos;
+   if(pendiente){
+    const p=pendiente;
+    pendiente=null;
+    procesarResultado(p.mensaje,p.origen);
+   }
+  })
+  .catch(error=>console.error("Iluminación del cartel:",error));
+
+ function procesarResultado(mensaje, origen){
+  iluminar(mensaje.valores);
+  const marcas=mensaje.valores.map((numero,i)=>{
+   const clave="d"+(i+1)+"_n"+numero;
+   const punto=coordenadas.coordenadas[clave];
+   return {
+    dado:i+1,
+    numero,
+    clave,
+    existe:!!punto,
+    x:punto?Math.round(punto.x*1379):null,
+    y:punto?Math.round(punto.y*752):null
+   };
+  });
+  origen.postMessage({
+   canal:"dados-eroticos-cartel",
+   tipo:"diagnostico-tablero",
+   numero:mensaje.numero,
+   marcas
+  },window.location.origin);
+ }
+
+ window.addEventListener("message",event=>{
+  if(event.origin!==window.location.origin || event.source!==marco.contentWindow)return;
+  const mensaje=event.data;
+  if(!mensaje || mensaje.canal!=="dados-eroticos-cartel")return;
+  if(mensaje.tipo==="limpiar"){limpiar();return;}
+  if(mensaje.tipo!=="resultado" || !Array.isArray(mensaje.valores) || mensaje.valores.length!==4)return;
+  if(!mensaje.valores.every(n=>Number.isInteger(n)&&n>=1&&n<=6))return;
+  if(!coordenadas){
+   pendiente={mensaje,origen:event.source};
+   return;
+  }
+  procesarResultado(mensaje,event.source);
+ });
+})();
+</script>
+
+
+
+
+  <link rel="stylesheet" href="/css/nueva-historia.css">
+  <script src="/js/nuestra-historia-foto.js"></script>
+  <script src="/js/nuestra-historia.js"></script>
+  <script src="/js/nuestra-historia-posiciones.js"></script>
+  <script type="module" src="/js/nuestra-historia-recuerdos.js"></script>
+  <script src="/js/nuestra-historia-acciones.js"></script>
+  <script src="/js/nuestra-historia-editor-botones.js"></script>
+  <script src="/js/nuestra-historia-editor-conjunto.js"></script>
+
+  
+
+
+<style id="restauracion-terciopelo-exteriores">
+html, body {
+  min-height: 100% !important;
+  background: #310811 url("/assets/nuestra-historia/Aterciopeladocereza-final.jpg") center center / cover fixed no-repeat !important;
+}
+body, main.app, #contenidoApp, #contenidoApp.card-leather,
+#contenidoApp .portada-marco,
+.nuestra-historia-container {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+section.sobre[data-vista],
+section.perfil[data-vista] {
+  background: #310811 url("/assets/nuestra-historia/Aterciopeladocereza-final.jpg") center center / cover fixed no-repeat !important;
+}
+#pantalla-tienda {
+  background: #310811 url("/assets/nuestra-historia/Aterciopeladocereza-final.jpg") center center / cover fixed no-repeat !important;
+}
+/* Fondo.jpg se conserva en los marcos y tarjetas interiores. */
+
+/* RESTAURAR BORDE METÁLICO DEL MARCO EXTERIOR DE TIENDA */
+#pantalla-tienda {
+  box-sizing: border-box !important;
+  border: 2px solid transparent !important;
+  border-radius: 18px !important;
+  background:
+    url("/assets/nuestra-historia/Aterciopeladocereza-final.jpg") center center / cover fixed no-repeat padding-box,
+    linear-gradient(135deg, #A87935 0%, #966A2F 25%, #895D29 50%, #805728 75%, #C59B4A 100%) border-box !important;
+}
+
+
+/* REFLEJOS DORADOS INTENSIFICADOS EN LOS MARCOS DE TIENDA */
+#pantalla-tienda,
+#pantalla-tienda .marco:not(.tienda-tarjeta-vale) {
+  position: relative !important;
+}
+
+/* Brillo superior más visible */
+#pantalla-tienda::before,
+#pantalla-tienda .marco:not(.tienda-tarjeta-vale)::before {
+  content: "";
+  position: absolute;
+  left: 14%;
+  top: 0;
+  width: 72%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #E8C87A 20%,
+    #FFF1C9 50%,
+    #E8C87A 80%,
+    transparent
+  );
+  box-shadow: 0 0 5px rgba(247,217,165,.75);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Reflejo inferior en los marcos grandes */
+#pantalla-tienda::after,
+#pantalla-tienda .marco:not(.tienda-tarjeta-vale)::after {
+  content: "";
+  position: absolute;
+  left: 14%;
+  bottom: 0;
+  width: 72%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #E8C87A 20%,
+    #FFF1C9 50%,
+    #E8C87A 80%,
+    transparent
+  );
+  box-shadow: 0 0 5px rgba(247,217,165,.65);
+  pointer-events: none;
+  z-index: 5;
+}
+</style>
+
+
+<style id="acabado-marcos-mensajes">
+/* Acabado metálico fino para toda la pantalla de Mensajes */
+#seccion-mensajes,
+#seccion-mensajes #boton-acordado,
+#seccion-mensajes #mensaje-sorpresa,
+#seccion-mensajes #lista-mensajes > div {
+  position: relative !important;
+  box-sizing: border-box !important;
+  border: 1.25px solid #D4AF37 !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,245,200,.85),
+    inset 0 -1px 0 rgba(255,245,195,.95),
+    inset 0 2px 2px rgba(255,239,207,.28),
+    inset 0 -5px 8px rgba(0,0,0,.32),
+    inset 0 0 0 1px rgba(212,175,55,.10),
+    0 3px 0 #8b6938,
+    0 5px 0 #34202a,
+    0 9px 0 #170c13,
+    0 13px 22px rgba(0,0,0,.48) !important;
+}
+
+/* Reflejos metálicos superiores e inferiores */
+#seccion-mensajes::before,
+#seccion-mensajes::after,
+#seccion-mensajes #boton-acordado::before,
+#seccion-mensajes #boton-acordado::after,
+#seccion-mensajes #mensaje-sorpresa::before,
+#seccion-mensajes #mensaje-sorpresa::after,
+#seccion-mensajes #lista-mensajes > div::before,
+#seccion-mensajes #lista-mensajes > div::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 14% !important;
+  width: 72% !important;
+  height: 2px !important;
+  background: linear-gradient(90deg, transparent, #E8C87A 20%, #FFF1C9 50%, #E8C87A 80%, transparent) !important;
+  box-shadow: 0 0 6px rgba(247,217,165,.80) !important;
+  pointer-events: none !important;
+  z-index: 10 !important;
+}
+
+#seccion-mensajes::before,
+#seccion-mensajes #boton-acordado::before,
+#seccion-mensajes #mensaje-sorpresa::before,
+#seccion-mensajes #lista-mensajes > div::before {
+  top: 0 !important;
+  bottom: auto !important;
+}
+
+#seccion-mensajes::after,
+#seccion-mensajes #boton-acordado::after,
+#seccion-mensajes #mensaje-sorpresa::after,
+#seccion-mensajes #lista-mensajes > div::after {
+  bottom: 0 !important;
+  top: auto !important;
+}
+</style>
+
+
+<style id="acabado-cuatro-elementos-login">
+/* Reflejo inferior del marco exterior; el superior se conserva */
+#accesoFirebase {
+  position: relative !important;
+}
+#accesoFirebase::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  bottom: 0;
+  width: 68%;
+  height: 1px;
+  background: linear-gradient(90deg,transparent,#F7D9A5,transparent);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* LOGIN: MARCO METÁLICO DEFINITIVO */
+#accesoFirebase input#correoAcceso,
+#accesoFirebase input#claveAcceso {
+  box-sizing: border-box !important;
+  border: 1.25px solid #D4AF37 !important;
+  border-image: none !important;
+  background-image:
+    linear-gradient(90deg, transparent, #F7D9A5, transparent),
+    linear-gradient(90deg, transparent, #fff0c2, #fff9e8, #fff0c2, transparent),
+    url('/assets/nuestra-historia/Fondo.jpg') !important;
+  background-position: center top, center bottom, center !important;
+  background-size: 68% 1px, 78% 2px, cover !important;
+  background-repeat: no-repeat !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255,239,207,.28),
+    inset 0 -5px 8px rgba(0,0,0,.32),
+    inset 0 0 0 1px rgba(212,175,55,.10),
+    0 3px 0 #8b6938,
+    0 5px 0 #34202a,
+    0 9px 0 #170c13,
+    0 13px 22px rgba(0,0,0,.48) !important;
+}
+
+/* Botón Entrar */
+#accesoFirebase button[type="submit"].boton-Entrar-fondo {
+  position: relative !important;
+  box-sizing: border-box;
+  border: 1px solid #d4af70 !important;
+  box-shadow:
+    inset 0 1px 2px rgba(255,239,207,.22),
+    inset 0 -1px 0 rgba(247,217,165,.14) !important;
+}
+
+#accesoFirebase button[type="submit"].boton-Entrar-fondo::before,
+#accesoFirebase button[type="submit"].boton-Entrar-fondo::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  width: 68%;
+  height: 1px;
+  background: linear-gradient(90deg,transparent,#F7D9A5,transparent);
+  pointer-events: none;
+  z-index: 3;
+}
+#accesoFirebase button[type="submit"].boton-Entrar-fondo::before { top: 0; }
+#accesoFirebase button[type="submit"].boton-Entrar-fondo::after { bottom: 0; }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="marco-metalico-fusion-final">
+#accesoFirebase,
+section.sobre[data-vista='retos'],
+section.sobre[data-vista='diario'],
+#diario-libro-contenido,
+#pantalla-ruleta,
+#pantalla-ruleta .ruleta-aviso,
+#pantalla-ruleta .ruleta-leyenda > div,
+#pantalla-ruleta .ruleta-nota,
+#pantalla-ruleta .ruleta-boton,
+
+section.sobre[data-vista='pregunta-diaria'],
+#nuestro-momento-hoy,
+#nuestro-momento-hoy .momento-tarjeta,
+#pregunta-diaria-contenido .momento-tarjeta,
+#pregunta-diaria-contenido .pd-panel,
+#pregunta-diaria-contenido .pd-respuesta,
+section.perfil[data-vista='nosotros'],
+.perfil[data-vista='nosotros'] .pareja-resumen > div,
+.perfil[data-vista='nosotros'] .lugares-acceso,
+.lugares-contenedor[data-vista='lugares-especiales'] #mapa-lugares,
+#pantalla-tienda,
+#pantalla-tienda .marco:not(.tienda-tarjeta-vale),
+#pantalla-tienda .tienda-canje,
+#pantalla-tienda .tienda-producto {
+  border: 2px solid #D4AF37 !important;
+  border-radius: 16px !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,245,200,.85),
+    inset 0 -1px 0 rgba(255,245,195,.95),
+    inset 0 2px 2px rgba(255,239,207,.28),
+    inset 0 -5px 8px rgba(0,0,0,.32),
+    inset 0 0 0 1px rgba(212,175,55,.10),
+    0 4px 0 #8b6938,
+    0 6px 0 #34202a,
+    0 10px 0 #170c13,
+    0 14px 23px rgba(0,0,0,.50)!important;
+}
+</style>
+
+
+
+
+<style id="bajar-solo-base-ruleta-200">
+.ruleta-contenedor::after {
+  transform: translateY(-5px) !important;
+
+  top: -5px;
+}
+</style>
+
+
+<style id="bajar-disco-ruleta-50-extra">
+.ruleta-contenedor .ruleta-disco {
+  top: 0px;
+}
+</style>
+
+
+<style id="reducir-base-ruleta-15px">
+.ruleta-contenedor::after {
+  inset: 7.5px !important;
+  transform: translateY(0px) !important;
+
+  top: 0px;
+}
+</style>
+
+
+<style id="ajuste-final-disco2-base5">
+.ruleta-contenedor .ruleta-disco {
+  top: 0px;
+}
+.ruleta-contenedor::after {
+  height: calc(100% - 5px) !important;
+
+  top: 0px;
+}
+</style>
+
+
+<style id="recorte-superior-base-ruleta-5px">
+.ruleta-contenedor::after {
+  top: 0px;
+  bottom: 28.5px !important;
+  height: auto !important;
+}
+</style>
+
+
+<style id="ajuste-tamano-posicion-disco-ruleta">
+.ruleta-contenedor .ruleta-disco {
+  top: 0px;
+  left: calc(9.0741% + 8px) !important;
+  width: calc(79.0741% - 16px) !important;
+}
+</style>
+
+
+<style id="fondo-imagen-casillas-ruleta">
+#pantalla-ruleta .ruleta-boton,
+#pantalla-ruleta .ruleta-leyenda > div {
+  background-image: url("assets/ruleta-amor/Fondo.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+</style>
+
+
+<style id="bajar-bloque-ruleta-500px">
+#pantalla-ruleta > *:has(~ .ruleta-contenedor) {
+  position: relative !important;
+  top: 0px;
+}
+</style>
+\n
+\n
+<style id="fondo-mensajes-separado">
+#seccion-mensajes {
+  background-image: url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+#seccion-mensajes #lista-mensajes {
+  background: url("/assets/nuestra-historia/Aterciopeladocereza-final.jpg") center center / cover no-repeat !important;
+}
+</style>
+
+
+<style id="fondo-jpg-boton-acordado">
+#seccion-mensajes #boton-acordado {
+  background-image: url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+</style>
+
+<style id="fondos-once-pregunta-diaria">
+/* 3 fondos grandes */
+section.sobre[data-vista="pregunta-diaria"] #nuestro-momento-hoy,
+#pregunta-diaria-contenido #pd-panel.pd-panel {
+  background-image: url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* 6 fondos normales */
+section.sobre[data-vista="pregunta-diaria"] #nuestro-momento-hoy .momento-tarjeta,
+#pregunta-diaria-contenido #nuestro-momento-hoy .momento-tarjeta,
+#pregunta-diaria-contenido #nuestro-momento-hoy .momento-tarjeta.momento-seleccionado {
+  background-image: url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* 2 fondos horizontales */
+#pregunta-diaria-contenido #pd-panel button[data-ir-respuestas],
+section.sobre[data-vista="pregunta-diaria"] > button.secundario {
+  background-image: url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+</style>
+
+
+
+
+
+<style id="marcos-unificados-modelo-inicio-v1">
+/* MISMO ACABADO METÁLICO QUE LAS SEIS TARJETAS DE INICIO.
+   Solo se modifican borde, esquinas y relieve. */
+
+#nuestro-momento-hoy .momento-tarjeta,
+#pregunta-diaria-contenido .momento-tarjeta,
+#pregunta-diaria-contenido .pd-panel,
+#pregunta-diaria-contenido .pd-respuesta,
+.perfil[data-vista="nosotros"] .pareja-resumen > div,
+.perfil[data-vista="nosotros"] .lugares-acceso,
+.lugares-contenedor .lugar-tarjeta,
+
+#pantalla-tienda .marco:not(.tienda-tarjeta-vale),
+#pantalla-tienda .tienda-canje,
+#pantalla-tienda .tienda-producto {
+  border: 2px solid #D4AF37 !important;
+  border-radius: 15px !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,250,220,.98),
+    inset 0 2px 3px rgba(255,239,190,.42),
+    inset 0 -1px 0 rgba(255,248,210,.98),
+    inset 0 -2px 3px rgba(120,83,19,.55),
+    inset 0 0 0 1px rgba(255,230,150,.38),
+    0 1px 0 rgba(255,231,160,.65),
+    0 3px 0 #9A7426,
+    0 5px 0 #4A321B,
+    0 9px 16px rgba(0,0,0,.48),
+    0 0 9px rgba(232,194,91,.22) !important;
+}
+</style>
+
+
+
+<style id="bajar-conjunto-ruleta-30px">
+#pantalla-ruleta .ruleta-contenedor {
+  top: 180px !important;
+}
+</style>
+<style id="bajar-base-ruleta-40px-definitivo">
+.ruleta-contenedor::after {
+  transform: translateY(0px) !important;
+}
+</style>
+
+
+<style id="reparacion-esquinas-diamante-tienda">
+/* CORRECCIÓN EXCLUSIVA DE LOS MARCOS NORMALES DE LA TIENDA */
+#pantalla-tienda .marco:not(.tienda-tarjeta-vale),
+#pantalla-tienda .tienda-canje,
+#pantalla-tienda .tienda-producto {
+  border-radius: 16px !important;
+  border-image: none !important;
+}
+
+/* Los reflejos conservan su acabado y sus extremos redondeados */
+#pantalla-tienda .marco:not(.tienda-tarjeta-vale)::before,
+#pantalla-tienda .marco:not(.tienda-tarjeta-vale)::after {
+  border-radius: 16px !important;
+}
+
+/* Tamaño correcto del icono de puntos */
+#pantalla-tienda .tienda-icono-puntos {
+  display: inline-block;
+  width: 1.2em !important;
+  height: 1.2em !important;
+  max-width: 1.2em !important;
+  object-fit: contain;
+  vertical-align: -0.25em;
+}
+</style>
+
+
+<style id="ajuste-final-acabados-tienda-v2">
+/* Fondos de imagen en los elementos indicados */
+#pantalla-tienda .tienda-saldo,
+#pantalla-tienda .tienda-selector,
+#pantalla-tienda .tienda-formulario,
+#pantalla-tienda .tienda-formulario input,
+#pantalla-tienda .tienda-formulario textarea,
+#pantalla-tienda .tienda-formulario select,
+#pantalla-tienda #tienda-persona,
+#pantalla-tienda .tienda-producto .producto-precio,
+#pantalla-tienda .tienda-producto button {
+  background-image: url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+/* Esquinas redondeadas de los controles y paneles */
+#pantalla-tienda .tienda-selector,
+#pantalla-tienda .tienda-saldo,
+#pantalla-tienda .tienda-formulario,
+#pantalla-tienda .tienda-formulario input,
+#pantalla-tienda .tienda-formulario textarea,
+#pantalla-tienda .tienda-formulario select,
+#pantalla-tienda #tienda-persona,
+#pantalla-tienda .tienda-producto .producto-precio,
+#pantalla-tienda .tienda-producto button {
+  border-radius: 16px !important;
+}
+
+/* Ocho marcos de vales: tamaño uniforme y centrado */
+#pantalla-tienda .tienda-tarjeta-vale {
+  box-sizing: border-box;
+}
+</style>
+
+
+
+<style id="compensar-bajada-botones-ruleta">
+.ruleta-contenedor #ruleta-hotboton,
+.ruleta-contenedor #ruleta-dadosboton,
+.ruleta-contenedor #boton-abrir-dados,
+.ruleta-contenedor #ruleta-dados-texto,
+.ruleta-contenedor #boton-abrir-ruleta-hot,
+.ruleta-contenedor #ruleta-hotroulette-texto {
+  translate: 0 -180px !important;
+}
+</style>
+
+
+<style id="texto-hot-roulette-debajo">
+.ruleta-contenedor #ruleta-hotroulette-texto {
+  left: calc(50% + 93px) !important;
+  top: calc(100% + 8px) !important;
+}
+</style>
+
+<style id="texto-dados-debajo">
+.ruleta-contenedor #ruleta-dados-texto {
+  top: calc(100% + 8px) !important;
+  left: calc(50% - 98px) !important;
+}
+</style>
+<script id="sumar-20px-dados">
+(() => {
+  const dado = document.getElementById("ruleta-dadosboton");
+  if (!dado || dado.dataset.ampliado20 === "1") return;
+
+  const estilo = getComputedStyle(dado);
+  const ancho = parseFloat(estilo.width);
+  const alto = parseFloat(estilo.height);
+
+  if (!Number.isFinite(ancho) || !Number.isFinite(alto)) return;
+
+  dado.style.setProperty("width", (ancho + 60) + "px", "important");
+  dado.style.setProperty("height", (alto + 60) + "px", "important");
+  dado.dataset.ampliado20 = "1";
+})();
+</script>
+<style id="desplazar-dado-10px">
+.ruleta-contenedor #ruleta-dadosboton {
+  margin-left: -10px !important;
+}
+</style>
+<style id="mover-logo-ruleta-corazon">
+#pantalla-ruleta .ruleta-logo-historia {
+  position: relative !important;
+  left: -20px !important;
+}
+</style>
+
+<style id="cabecera-ruleta-centrada">
+#pantalla-ruleta .ruleta-cabecera {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  text-align: center !important;
+  padding: 24px 18px 12px !important;
+}
+#pantalla-ruleta .ruleta-cabecera h2 {
+  width: 100% !important;
+  margin: 0 0 4px !important;
+  text-align: center !important;
+}
+#pantalla-ruleta .ruleta-cabecera img.ruleta-logo-historia {
+  display: block !important;
+  width: 120px !important;
+  height: 120px !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 auto !important;
+  object-fit: contain !important;
+}
+#pantalla-ruleta .ruleta-cabecera p {
+  width: 100% !important;
+  margin: 6px 0 0 !important;
+  text-align: center !important;
+}
+</style>
+
+
+<style id="navegacion-activo-neon-fucsia">
+#navegacion-inferior button.activo {
+  border: 2px solid #ff20d5 !important;
+  border-color: #ff20d5 !important;
+  box-shadow:
+    0 0 5px #ff20d5,
+    0 0 12px #ff20d5,
+    0 0 22px #ff20d588,
+    inset 0 0 8px #ff20d533 !important;
+}
+</style>
+
+
+<style id="neon-cereza-linea-navegacion">
+#navegacion-inferior {
+  overflow: visible !important;
+}
+#navegacion-inferior::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #c52c4b;
+  opacity: .85;
+  box-shadow:
+    0 0 3px 1px rgba(197,44,75,.55),
+    0 0 6px 1px rgba(197,44,75,.22);
+  pointer-events: none;
+  z-index: 20;
+}
+</style>
+
+
+
+
+
+  
+
+<style id="fondo-imagen-tarjetas-canjes">
+#pantalla-tienda .tienda-canje {
+  background-image: url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+</style>
+
+<style id="estilos-texto-tarjetas-canjes">
+#pantalla-tienda .tienda-canje > strong {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 25px !important;
+  font-weight: 600 !important;
+  color: #D6A46A !important;
+  -webkit-text-fill-color: #D6A46A !important;
+}
+#pantalla-tienda .tienda-canje .tienda-estado,
+#pantalla-tienda .tienda-canje .tienda-estado *,
+#pantalla-tienda .tienda-canje small {
+  color: #D6A46A !important;
+  -webkit-text-fill-color: #D6A46A !important;
+}
+#pantalla-tienda .tienda-canje .tienda-estado {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+}
+</style>
+
+<style id="prioridad-color-estado-canjes">
+#pantalla-tienda #tienda-canjes .tienda-canje .tienda-estado,
+#pantalla-tienda #tienda-canjes .tienda-canje .tienda-estado * {
+  color: #D6A46A !important;
+  -webkit-text-fill-color: #D6A46A !important;
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+}
+</style>
+
+<style id="color-precio-tarjetas-vales">
+#pantalla-tienda #tienda-catalogo .tienda-producto > .producto-precio,
+#pantalla-tienda #tienda-catalogo .tienda-producto > .producto-precio *,
+#pantalla-tienda #tienda-catalogo .tienda-producto .producto-precio span {
+  color: #D6A46A !important;
+  -webkit-text-fill-color: #D6A46A !important;
+  font-weight: 600 !important;
+}
+</style>
+
+<style id="color-cuadro-precio-vale">
+#pantalla-tienda #tienda-precio-nuevo {
+  color: #D6A46A !important;
+  -webkit-text-fill-color: #D6A46A !important;
+  caret-color: #D6A46A !important;
+}
+</style>
+
+</body>
+</html>
+
+<style>
+/* BRILLOS SOLO EN LOS BORDES SUPERIOR E INFERIOR */
+#contenidoApp .portada-bienvenida::before,
+#contenidoApp .portada-bienvenida::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 14% !important;
+  width: 72% !important;
+  height: 2px !important;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #E8C87A 20%,
+    #FFF1C9 50%,
+    #E8C87A 80%,
+    transparent
+  ) !important;
+  box-shadow: 0 0 6px rgba(247,217,165,.80) !important;
+  pointer-events: none !important;
+  z-index: 10 !important;
+}
+#contenidoApp .portada-bienvenida::before {
+  top: 0 !important;
+  bottom: auto !important;
+}
+#contenidoApp .portada-bienvenida::after {
+  bottom: 0 !important;
+  top: auto !important;
+}
+</style>
+
+
+
+
+
+
+
+
+<style id="marcos-interiores-metalicos-dorados">
+/* Acabado metálico común: solo en los elementos solicitados */
+#accesoFirebase button[type="submit"].boton-Entrar-fondo,
+#lista-mensajes > div,
+#nuestro-momento-hoy button[onclick*="abrirReto"],
+#nuestro-momento-hoy textarea,
+#nuestro-momento-hoy button[onclick*="guardar"],
+#pregunta-diaria-contenido textarea,
+#pregunta-diaria-contenido button[onclick*="guardar"],
+section.sobre[data-vista="diario"] > button.secundario,
+.perfil[data-vista="nosotros"] input,
+.perfil[data-vista="nosotros"] textarea,
+.perfil[data-vista="nosotros"] select,
+.perfil[data-vista="nosotros"] button[onclick="guardarPerfiles()"],
+#boton-pregunta-diaria,
+
+
+
+
+
+#pantalla-tienda #tienda-persona,
+#pantalla-tienda #tienda-añadir-puntos,
+#pantalla-tienda #tienda-nombre-nuevo,
+#pantalla-tienda #tienda-descripcion-nueva,
+#pantalla-tienda #tienda-precio-nuevo,
+#pantalla-tienda #tienda-tipo-nuevo,
+#pantalla-tienda #tienda-crear-recompensa,
+.nh-historia .momento-tarjeta,
+#ruleta-contador .ruleta-tirada {
+  border: 1.25px solid #D4AF37 !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255,239,207,.28),
+    inset 0 -5px 8px rgba(0,0,0,.32),
+    inset 0 0 0 1px rgba(212,175,55,.10),
+    0 3px 0 #8b6938,
+    0 5px 0 #34202a,
+    0 9px 0 #170c13,
+    0 13px 22px rgba(0,0,0,.48) !important;
+}
+
+/* Reflejo metálico inferior: únicamente los seis marcos de Tienda */
+#pantalla-tienda #tienda-persona,
+#pantalla-tienda #tienda-nombre-nuevo,
+#pantalla-tienda #tienda-descripcion-nueva,
+#pantalla-tienda #tienda-precio-nuevo,
+#pantalla-tienda #tienda-tipo-nuevo,
+#pantalla-tienda #tienda-crear-recompensa {
+  box-shadow:
+    inset 0 1px 0 rgba(255,245,200,.85),
+    inset 0 -1px 0 rgba(255,245,195,.95),
+    inset 0 2px 2px rgba(255,239,207,.28),
+    inset 0 -5px 8px rgba(0,0,0,.32),
+    inset 0 0 0 1px rgba(212,175,55,.10),
+    0 4px 0 #8b6938,
+    0 6px 0 #34202a,
+    0 10px 0 #170c13,
+    0 14px 23px rgba(0,0,0,.50) !important;
+}
+
+/* Acabado de Nuestro Mundo centralizado en lugares-especiales.css. */
+/* PRUEBA-MARCO-LOGIN-METALICO */
+#accesoFirebase {
+  border: 2px solid transparent !important;
+  background-image:
+    url("/assets/nuestra-historia/Fondo.jpg"),
+    linear-gradient(135deg,
+      #9A7B1C 0%,
+      #D4AF37 18%,
+      #F3E5AB 38%,
+      #D4AF37 55%,
+      #B38F27 78%,
+      #F3E5AB 100%) !important;
+  background-origin: padding-box, border-box !important;
+  background-clip: padding-box, border-box !important;
+  background-position: center, center !important;
+  background-size: cover, auto !important;
+  background-repeat: no-repeat, no-repeat !important;
+}
+
+
+/* SEIS CONTROLES DE RETOS: FONDO Y TEXTO DORADOS */
+section.sobre[data-vista='retos'] > button[onclick^='abrirReto'],
+#respuesta-manana,
+#reto-manana > button,
+#respuesta-noche,
+#reto-noche > button {
+  background-image: url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  color: #D4AF37 !important;
+  -webkit-text-fill-color: #D4AF37 !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.75);
+  border: 1.25px solid #D4AF37 !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,245,200,.85),
+    inset 0 -1px 0 rgba(255,245,195,.95),
+    inset 0 2px 2px rgba(255,239,207,.28),
+    inset 0 -5px 8px rgba(0,0,0,.32),
+    inset 0 0 0 1px rgba(212,175,55,.10),
+    0 3px 0 #8b6938,
+    0 5px 0 #34202a,
+    0 9px 0 #170c13,
+    0 13px 22px rgba(0,0,0,.48) !important;
+}
+
+#respuesta-manana::placeholder,
+#respuesta-noche::placeholder {
+  color: #D4AF37 !important;
+  -webkit-text-fill-color: #D4AF37 !important;
+  opacity: 1 !important;
+}
+
+
+/* FONDO Y TEXTO DORADOS: ABRIR NUESTRO DIARIO */
+button[onclick*="mostrarVista('diario')"] {
+  background-image: url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  color: #D4AF37 !important;
+  -webkit-text-fill-color: #D4AF37 !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.75);
+}
+
+/* ACABADO DEFINITIVO: BOTÓN ABRIR NUESTRO DIARIO */
+section.sobre[data-vista="diario"] > button.secundario {
+  background-image: url("/assets/nuestra-historia/Fondo.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  color: #D4AF37 !important;
+  -webkit-text-fill-color: #D4AF37 !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.75) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,245,200,.85),
+    inset 0 -1px 0 rgba(255,245,195,.95),
+    inset 0 2px 2px rgba(255,239,207,.28),
+    inset 0 -5px 8px rgba(0,0,0,.32),
+    inset 0 0 0 1px rgba(212,175,55,.10),
+    0 3px 0 #8b6938,
+    0 5px 0 #34202a,
+    0 9px 0 #170c13,
+    0 13px 22px rgba(0,0,0,.48) !important;
+}
+</style>
+
+
+<style id="fondo-imagen-barra-navegacion">
+main.app #navegacion-inferior {
+  background-image: url("assets/ruleta-amor/Fondo.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+</style>
+
+
+
+
+<style id="ampliar-marco-catalogo-vales">
+#pantalla-tienda .tienda-catalogo-marco {
+  box-sizing: border-box;
+  width: calc(100% + 10px);
+  margin-left: -5px;
+  margin-right: -5px;
+}
+</style>
+
+<style id="desplazar-marco-individual-vv1">
+#pantalla-tienda .tienda-tarjeta-vale[data-comprar="r1"] {
+  position: relative;
+  overflow: visible;
+  border-color: #F7D9A5 !important;
+}
+
+#pantalla-tienda .tienda-tarjeta-vale[data-comprar="r1"]:focus-visible {
+  outline: none !important;
+}
+</style>
+
+
+<style id="quitar-marco-contenedor-diario">
+#diario-libro-contenido {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+
+
+
+/* TIENDA: textos en color Modo de prueba, sin cambiar títulos */
+#pantalla-tienda .tienda-sello,
+#pantalla-tienda .tienda-adornos,
+#pantalla-tienda .tienda-cabecera > p,
+#pantalla-tienda .tienda-aviso p,
+#pantalla-tienda .tienda-selector > label,
+#pantalla-tienda .tienda-saldo > span,
+#pantalla-tienda .tienda-saldo strong,
+#pantalla-tienda #tienda-puntos,
+#pantalla-tienda .tienda-formulario label,
+#pantalla-tienda .tienda-canjes .descripcion,
+#pantalla-tienda .tienda-canjes .tienda-estado,
+#pantalla-tienda #tienda-persona,
+#pantalla-tienda #tienda-persona option,
+#pantalla-tienda #tienda-tipo-nuevo,
+#pantalla-tienda #tienda-precio-nuevo,
+#pantalla-tienda #tienda-crear-recompensa {
+  color: #F8E0F8 !important;
+  -webkit-text-fill-color: #F8E0F8 !important;
+}
+
+#pantalla-tienda #tienda-tipo-nuevo option {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 20px !important;
+  color: #D6A46A !important;
+  -webkit-text-fill-color: #D6A46A !important;
+}
+/* Fin del color de textos de la tienda */
+
+
+/* === TIENDA: textos en dorado champán === */
+#pantalla-tienda .tienda-sello,
+#pantalla-tienda .tienda-adornos,
+#pantalla-tienda .tienda-cabecera > p,
+#pantalla-tienda .tienda-aviso h2,
+#pantalla-tienda .tienda-aviso p,
+#pantalla-tienda .tienda-selector label,
+#pantalla-tienda .tienda-saldo > span,
+#pantalla-tienda .tienda-saldo strong,
+#pantalla-tienda .tienda-saldo strong #tienda-puntos,
+#pantalla-tienda .tienda-prueba h3,
+#pantalla-tienda .tienda-prueba p,
+#pantalla-tienda .tienda-subtitulo,
+#pantalla-tienda .tienda-formulario label,
+#pantalla-tienda .tienda-canje strong,
+#pantalla-tienda .tienda-estado,
+#pantalla-tienda #tienda-canjes .descripcion {
+  color: #D6A46A !important;
+  -webkit-text-fill-color: #D6A46A !important;
+}
+#pantalla-tienda #tienda-persona,
+#pantalla-tienda #tienda-persona option {
+  color: #D6A46A !important;
+  -webkit-text-fill-color: #D6A46A !important;
+}
+
+#pantalla-tienda .tienda-formulario input,
+#pantalla-tienda .tienda-formulario select,
+#pantalla-tienda .tienda-formulario button,
+#pantalla-tienda .tienda-formulario button * {
+  color: #D6A46A !important;
+  -webkit-text-fill-color: #D6A46A !important;
+}
+
+/* Fin de textos dorados de la tienda */
+
+</style>

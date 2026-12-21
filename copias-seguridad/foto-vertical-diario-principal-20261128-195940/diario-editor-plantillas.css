@@ -1,0 +1,168 @@
+#diario-editor-plantillas {
+  position: sticky;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px;
+  margin: 5px 0 0;
+  border: 1px solid #8e6a35;
+  border-radius: 9px;
+  background: linear-gradient(135deg,#211018 0%,#12090e 55%,#10090d 100%);
+  box-shadow: 0 -3px 12px #0009;
+}
+
+#diario-editor-plantillas[hidden] {
+  display: none !important;
+}
+
+#diario-editor-plantillas .diario-editor-fila {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+#diario-editor-plantillas select,
+#diario-editor-plantillas button {
+  min-width: 0;
+  min-height: 31px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 4px 6px;
+  border: 1px solid #b99a59;
+  border-radius: 6px;
+  background: #2b1721;
+  color: #f8e9df;
+  font: 12px Arial,sans-serif;
+}
+
+#diario-editor-plantillas select {
+  flex: 1 1 0;
+  max-width: 34%;
+}
+
+#diario-editor-plantillas [data-descargar] {
+  flex: 0 0 auto;
+  background: #681b32;
+  font-weight: 700;
+}
+
+#diario-editor-plantillas .diario-editor-flechas button {
+  flex: 1 1 0;
+  max-width: 70px;
+  min-height: 29px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.diario-boton-nuevo {
+  position: absolute !important;
+  z-index: 30 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 3px 5px !important;
+  overflow: hidden !important;
+  border: 1px solid #e2c47e !important;
+  border-radius: 11px !important;
+  background: linear-gradient(145deg,#7b263d 0%,#481426 55%,#2b101c 100%) !important;
+  color: #fff0d8 !important;
+  box-shadow: inset 0 1px 2px #ffffff35, 0 2px 5px #0008 !important;
+  font-family: "Great Vibes",cursive !important;
+  font-size: clamp(12px,1.8vw,19px) !important;
+  line-height: 1.05 !important;
+  text-align: center !important;
+  white-space: normal !important;
+  touch-action: manipulation;
+}
+
+.diario-boton-nuevo:active {
+  filter: brightness(1.18);
+}
+
+.diario-boton-nuevo.diario-editor-seleccionado {
+  outline: 2px dashed #b88735 !important;
+  outline-offset: 2px;
+}
+
+.diario-boton-nueva-galeria {
+  border-radius: 9px !important;
+  padding: 4px !important;
+  font-size: clamp(10px,1.25vw,14px) !important;
+}
+
+.diario-galeria-nueva {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  box-sizing: border-box;
+  background: #080508ed;
+}
+
+.diario-galeria-nueva img {
+  display: block;
+  max-width: 100%;
+  max-height: 88%;
+  object-fit: contain;
+}
+
+.diario-galeria-cerrar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e2c47e;
+  border-radius: 50%;
+  background: #681b32;
+  color: #fff0d8;
+  font-size: 28px;
+}
+
+.diario-botones-invisibles .diario-boton-nuevo {
+  opacity: 0 !important;
+}
+
+
+/* GALERIA A PANTALLA COMPLETA */
+.diario-galeria-nueva {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  z-index: 2147483646 !important;
+}
+
+.diario-galeria-nueva img {
+  display: block !important;
+  width: 100% !important;
+  height: 110dvh !important;
+  width: auto !important;
+  max-width: 100vw !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  margin: 0 !important;
+}
+
+
+.diario-editor-texto-nuevo[data-plantilla="fotoVertical"] {
+  font-size: clamp(20px, 3.2vw, 33px) !important;
+}

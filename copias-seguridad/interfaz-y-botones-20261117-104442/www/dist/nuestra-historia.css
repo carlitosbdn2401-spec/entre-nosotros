@@ -1,0 +1,712 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+
+:root {
+  --color-negro-ciruela: #10090D;
+  --color-negro-calido: #12090E;
+  --color-burdeos-profundo: #211018;
+  --color-burdeos: #681B32;
+  --color-rojo-frambuesa: #C52C4B;
+  --color-dorado-champagne: #F7D9A5;
+  --color-burdeos-intermedio: #3B1727;
+}
+
+.nuestra-historia-container {
+  background: linear-gradient(135deg, #211018 0%, #12090E 50%, #10090D 100%);
+  position: relative;
+  min-height: 100vh;
+  padding: 20px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.titulo-principal {
+  font-family: 'Great Vibes', cursive;
+  color: var(--color-dorado-champagne);
+  font-size: 3rem;
+  text-align: center;
+  text-shadow: 0 0 20px rgba(247, 217, 165, 0.6), 0 2px 4px rgba(0, 0, 0, 0.9);
+  margin-bottom: 5px;
+}
+
+.subtitulo-frase {
+  font-family: 'Great Vibes', cursive;
+  color: var(--color-dorado-champagne);
+  font-size: 1.5rem;
+  text-align: center;
+  opacity: 0.95;
+  margin-bottom: 25px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.marco-principal-foto {
+  border: 4px solid transparent;
+  border-image: linear-gradient(to bottom right, #fff1d0, #F7D9A5, #b8860b, #681B32) 1;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: 0 15px 35px rgba(10, 4, 7, 0.9),
+              inset 0 0 15px rgba(247, 217, 165, 0.3),
+              0 0 10px rgba(247, 217, 165, 0.3);
+  position: relative;
+  margin: 20px auto 35px auto;
+  width: 85%;
+  max-width: 350px;
+  height: 220px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.marco-principal-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tarjeta-recuerdo {
+  background: linear-gradient(135deg, #681B32 0%, #3B1727 50%, #211018 100%);
+  border: 1.5px solid #F7D9A5;
+  border-radius: 16px;
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.8),
+              inset 0 2px 4px rgba(247, 217, 165, 0.3),
+              inset 0 -4px 8px rgba(16, 9, 13, 0.9);
+  padding: 24px;
+  margin-bottom: 30px;
+  width: 100%;
+  max-width: 380px;
+  box-sizing: border-box;
+  position: relative;
+  color: var(--color-dorado-champagne);
+}
+
+.tarjeta-recuerdo h2,
+.tarjeta-recuerdo h3,
+.tarjeta-recuerdo p,
+.tarjeta-recuerdo span {
+  font-family: 'Great Vibes', cursive !important;
+  color: var(--color-dorado-champagne);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.tarjeta-recuerdo h2 {
+  font-size: 2rem;
+  border-bottom: 1px solid rgba(247, 217, 165, 0.3);
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+
+.tarjeta-recuerdo h3 {
+  font-size: 1.7rem;
+  margin-top: 10px;
+  margin-bottom: 8px;
+}
+
+.tarjeta-recuerdo p {
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+
+.caja-experiencia {
+  background-color: rgba(12, 5, 8, 0.8);
+  border: 1px solid #F7D9A5;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 15px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+.nuestra-historia textarea {
+  background: transparent;
+  border: none;
+  color: var(--color-dorado-champagne);
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.3rem;
+  width: 100%;
+  resize: none;
+  box-sizing: border-box;
+}
+
+.nuestra-historia textarea:focus {
+  outline: none;
+}
+
+.nuestra-historia .btn-guardar, .nuestra-historia .btn-anadir, .nuestra-historia button[class*="guardar"], .nuestra-historia button[class*="anadir"] {
+  background: linear-gradient(135deg, rgba(104, 27, 50, 0.9) 0%, rgba(33, 16, 24, 0.95) 100%);
+  border: 1.5px solid #F7D9A5;
+  border-radius: 25px;
+  color: #F7D9A5;
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.25rem;
+  padding: 8px 20px;
+  cursor: pointer;
+  display: inline-block;
+  margin: 6px;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.6), inset 0 1px 3px rgba(247, 217, 165, 0.5);
+  transition: all 0.3s ease;
+}
+
+.nuestra-historia .btn-guardar:hover, .nuestra-historia .btn-anadir:hover, .nuestra-historia button[class*="guardar"]:hover, .nuestra-historia button[class*="anadir"]:hover {
+  box-shadow: 0 0 18px rgba(247, 217, 165, 0.7), inset 0 1px 4px rgba(247, 217, 165, 0.8);
+  transform: translateY(-2px);
+}
+
+.btn-eliminar-foto {
+  background: linear-gradient(135deg, #211018 0%, #10090D 100%);
+  border: 2px solid transparent;
+  border-image: linear-gradient(to bottom right, #fff1d0, #F7D9A5, #b8860b, #681B32) 1;
+  border-radius: 8px;
+  color: #F7D9A5;
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.15rem;
+  padding: 6px 18px;
+  cursor: pointer;
+  display: block;
+  margin: 10px auto;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7), inset 0 0 10px rgba(247, 217, 165, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.btn-eliminar-foto:hover {
+  box-shadow: 0 0 18px rgba(247, 217, 165, 0.6), inset 0 0 15px rgba(247, 217, 165, 0.5);
+  transform: translateY(-2px);
+}
+
+/* BOTONES PRINCIPALES DE LUJO - NUESTRA HISTORIA */
+.nuestra-historia .btn-guardar, .nuestra-historia .btn-anadir, .nuestra-historia button[class*="guardar"], .nuestra-historia button[class*="anadir"] {
+  background: linear-gradient(135deg, #211018 0%, #10090D 100%);
+  border: 2px solid transparent;
+  border-image: linear-gradient(to bottom right, #fff1d0, #F7D9A5, #b8860b, #681B32) 1;
+  border-radius: 10px;
+  color: #F7D9A5;
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.25rem;
+  padding: 8px 22px;
+  cursor: pointer;
+  display: inline-block;
+  margin: 8px;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7), inset 0 0 12px rgba(247, 217, 165, 0.35);
+  transition: all 0.3s ease;
+}
+
+.nuestra-historia .btn-guardar:hover, .nuestra-historia .btn-anadir:hover, .nuestra-historia button[class*="guardar"]:hover, .nuestra-historia button[class*="anadir"]:hover {
+  box-shadow: 0 0 20px rgba(247, 217, 165, 0.7), inset 0 0 15px rgba(247, 217, 165, 0.5);
+  transform: translateY(-2px);
+}
+
+
+/* DISEÑO NUEVO DE NUESTRA HISTORIA */
+
+.nuestra-historia-container {
+  background: linear-gradient(180deg, #3B1727 0%, #211018 40%, #12090E 80%, #10090D 100%);
+  position: relative;
+  min-height: 100vh;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.grid-tarjetas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  width: 100%;
+  max-width: 480px;
+  box-sizing: border-box;
+  margin-top: 15px;
+}
+
+.tarjeta-recuerdo {
+  background: linear-gradient(135deg, #681B32 0%, #3B1727 60%, #211018 100%);
+  border: 1.5px solid #F7D9A5;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7),
+              inset 0 2px 4px rgba(247, 217, 165, 0.35),
+              inset 0 -4px 8px rgba(16, 9, 13, 0.9);
+  padding: 14px;
+  box-sizing: border-box;
+  color: #F7D9A5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.tarjeta-recuerdo h2,
+.tarjeta-recuerdo h3,
+.tarjeta-recuerdo p {
+  font-family: 'Great Vibes', cursive !important;
+  color: #F7D9A5;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  margin: 4px 0;
+}
+
+.tarjeta-recuerdo h2 {
+  font-size: 1.4rem;
+  border-bottom: 1px solid rgba(247, 217, 165, 0.3);
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+.caja-experiencia {
+  background-color: rgba(12, 5, 8, 0.75);
+  border: 1px solid rgba(247, 217, 165, 0.6);
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 10px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+/* Fotografías en vertical, una debajo de otra */
+.tarjeta-recuerdo .nh-galeria {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.tarjeta-recuerdo .nh-galeria > * {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Nuevo botón discreto para eliminar fotografías */
+.nuestra-historia .btn-eliminar-foto, .nuestra-historia button[class*="eliminar"] {
+  background: linear-gradient(135deg, rgba(104, 27, 50, 0.7) 0%, rgba(33, 16, 24, 0.85) 100%);
+  border: 1px solid rgba(247, 217, 165, 0.6);
+  border-radius: 15px;
+  color: #F7D9A5;
+  font-family: 'Great Vibes', cursive;
+  font-size: 0.95rem;
+  padding: 4px 12px;
+  cursor: pointer;
+  display: block;
+  margin: 6px auto 12px auto;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(247, 217, 165, 0.3);
+  transition: all 0.25s ease;
+}
+
+.nuestra-historia .btn-eliminar-foto:hover, .nuestra-historia button[class*="eliminar"]:hover {
+  border-color: #F7D9A5;
+  box-shadow: 0 0 10px rgba(247, 217, 165, 0.6), inset 0 1px 3px rgba(247, 217, 165, 0.5);
+  transform: translateY(-1px);
+}
+
+
+/* CORRECCION AISLADA NUESTRA HISTORIA */
+
+.nuestra-historia {
+  background: #10090D;
+  color: #F7D9A5;
+}
+
+.nuestra-historia .nuestra-historia-container {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nuestra-historia .marco-principal-foto {
+  border: 4px solid transparent !important;
+  border-image: none !important;
+  border-radius: 12px !important;
+  background:
+    linear-gradient(#12090E, #12090E) padding-box,
+    linear-gradient(to bottom right, #fff1d0, #F7D9A5, #b8860b, #681B32) border-box !important;
+  display: block;
+  min-height: 220px;
+}
+
+/* La ruta de ejemplo no debe mostrar una imagen rota. */
+.nuestra-historia .marco-principal-foto img[src="ruta-de-tu-foto.jpg"] {
+  display: none !important;
+}
+
+.nuestra-historia .grid-tarjetas {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 15px;
+  width: 100%;
+  max-width: 480px;
+  box-sizing: border-box;
+}
+
+.nuestra-historia button.btn-guardar,
+.nuestra-historia button.btn-anadir,
+.nuestra-historia button[class*="guardar"],
+.nuestra-historia button[class*="anadir"] {
+  width: auto !important;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px !important;
+  margin: 8px 3px !important;
+  border: 2px solid transparent !important;
+  border-image: none !important;
+  border-radius: 10px !important;
+  background:
+    linear-gradient(135deg, #211018, #10090D) padding-box,
+    linear-gradient(to bottom right, #fff1d0, #F7D9A5, #b8860b, #681B32) border-box !important;
+  color: #F7D9A5 !important;
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 1.15rem !important;
+  box-shadow: 0 8px 20px rgba(0,0,0,.7), inset 0 0 12px rgba(247,217,165,.35) !important;
+}
+
+.nuestra-historia button.btn-eliminar-foto,
+.nuestra-historia button[class*="eliminar"] {
+  width: auto !important;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 1px solid transparent !important;
+  border-image: none !important;
+  border-radius: 12px !important;
+  background:
+    linear-gradient(135deg, #211018, #10090D) padding-box,
+    linear-gradient(to bottom right, #fff1d0, #F7D9A5, #b8860b, #681B32) border-box !important;
+  color: #F7D9A5 !important;
+  font-family: 'Great Vibes', cursive !important;
+}
+
+.nuestra-historia textarea {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 360px) {
+  .nuestra-historia .grid-tarjetas {
+    gap: 8px;
+  }
+
+  .nuestra-historia .tarjeta-recuerdo {
+    padding: 9px;
+  }
+}
+
+
+/* INTEGRACION VISUAL MUESTRA APROBADA - NUESTRA HISTORIA */
+.nuestra-historia {
+  background-color: #310811 !important;
+  background-image: url("/assets/nuestra-historia/Aterciopeladocereza-final.jpg") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  color: #EABC7E;
+}
+
+.nuestra-historia .nuestra-historia-container {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 14px 0 82px;
+  box-sizing: border-box;
+  display: block;
+  background: transparent !important;
+}
+
+.nuestra-historia .nh-cabecera {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  padding: 14px 10px 12px;
+  color: #EABC7E;
+  font-family: 'Great Vibes', cursive !important;
+}
+
+.nuestra-historia .nh-ornamento {
+  color: #EABC7E;
+  font-size: 21px;
+  line-height: 1.1;
+}
+
+.nuestra-historia .nh-cabecera h1 {
+  margin: 3px 0 0;
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 58px;
+  line-height: 1.15;
+  font-weight: normal;
+  color: #EABC7E;
+  background: linear-gradient(180deg, #fff0cf, #EABC7E 55%, #b77a42);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 5px rgba(0,0,0,.35);
+}
+
+.nuestra-historia .nh-cabecera p {
+  margin: 5px 0;
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 23px;
+  line-height: 1.2;
+  color: #EABC7E;
+}
+
+.nuestra-historia .nh-corazon {
+  color: #EABC7E;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.nuestra-historia {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.nuestra-historia .nh-historia {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+  isolation: isolate;
+}
+
+.nuestra-historia .nh-interfaz {
+  display: block;
+  width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.nuestra-historia .nh-casillas-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.nuestra-historia .nh-contador-overlay {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+
+  position: absolute;
+  left: 2.96%;
+  top: 28.41%;
+  width: 94.28%;
+  height: 42.61%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.nuestra-historia .nh-contador-item {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+
+  min-width: 0;
+  aspect-ratio: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #000 !important;
+  font-family: 'Great Vibes', cursive !important;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.nuestra-historia .nh-contador-item span {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+
+  position: relative;
+  top: 0;
+  color: #000 !important;
+  font-family: 'Great Vibes', cursive !important;
+  font-size: clamp(23px, 6.8vw, 30px);
+  line-height: 1;
+  -webkit-text-stroke: .8px #000;
+  paint-order: stroke fill;
+  text-shadow: none !important;
+}
+
+.nuestra-historia .nh-contador-item small {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+
+  margin-top: 2px;
+  color: #000 !important;
+  font-family: Roboto, Arial, sans-serif !important;
+  font-size: clamp(7px, calc(2.7vw - 2px), 10px);
+  line-height: 1;
+  -webkit-text-stroke: .8px #000;
+  paint-order: stroke fill;
+  text-shadow: none !important;
+}
+
+.nuestra-historia .nh-zona-fondo-marco {
+  position: absolute;
+  top: 18%;
+  left: 16%;
+  width: 68%;
+  aspect-ratio: 826 / 473;
+  background: transparent;
+  z-index: 2;
+}
+.nh-marco-principal {
+  position: absolute;
+  top: 18%;
+  left: calc(16% - 20px);
+  width: calc(68% + 40px);
+  height: calc(57vw - 30px);
+  object-fit: fill;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.nuestra-historia .nh-marcos-dorados {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+  z-index: 10;
+  pointer-events: none;
+}
+
+@media (max-width: 360px) {
+  .nuestra-historia .nh-cabecera h1 {
+    font-size: 53px;
+  }
+}
+
+
+/* integracion-visual-botones-historia */
+.nh-recuerdos .nh-guardar,
+.nh-recuerdos .nh-subir {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 120px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  color: #3b1717 !important;
+  font-family: "Great Vibes", cursive !important;
+  font-size: 16px !important;
+  font-weight: bold !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  cursor: pointer;
+}
+.nh-recuerdos .nh-guardar {
+  background-image: url("../assets/nuestra-historia/Guardar.png") !important;
+}
+.nh-recuerdos .nh-subir {
+  background-image: url("../assets/nuestra-historia/Añadir.png") !important;
+}
+.nh-recuerdos .nh-foto button {
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  background-image: url("../assets/nuestra-historia/Eliminar.png") !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+
+/* Nuevas tarjetas visuales de Nuestra Historia */
+.nuestra-historia .nh-tarjetas-nuevas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 49;
+}
+.nuestra-historia .nh-tarjetas-nuevas img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  object-fit: fill;
+  object-position: center;
+}
+
+
+/* Botón inferior de Nuestra Historia */
+.nuestra-historia .nh-boton-final {
+  position: absolute;
+  z-index: 50;
+  bottom: 1.5%;
+  left: 50%;
+  transform: translate(-50%, 405px);
+  display: block;
+  width: 90%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* MARCO EXTERIOR NUESTRA HISTORIA — ACABADO METÁLICO ORIGINAL */
+section.perfil.nuestra-historia[data-vista="nuestra-historia"] {
+  box-sizing: border-box !important;
+  border: 2px solid #D4AF37 !important;
+  border-radius: 16px !important;
+  background:
+    url("/assets/nuestra-historia/Aterciopeladocereza-final.jpg") center center / cover fixed no-repeat padding-box !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,245,200,.85),
+    inset 0 -1px 0 rgba(255,245,195,.95),
+    inset 0 2px 2px rgba(255,239,207,.28),
+    inset 0 -5px 8px rgba(0,0,0,.32),
+    inset 0 0 0 1px rgba(212,175,55,.10),
+    0 4px 0 #8b6938,
+    0 6px 0 #34202a,
+    0 10px 0 #170c13,
+    0 14px 23px rgba(0,0,0,.50) !important;
+}
+
+/* Frase inferior debajo del botón de Nuestra Historia */
+.nuestra-historia .nh-frase-final {
+  position: absolute;
+  z-index: 50;
+  bottom: 1.5%;
+  left: 50%;
+  transform: translate(-50%, calc(405px + 16.65vw - 70px));
+  display: block;
+  width: 90%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Ajuste exclusivo de las etiquetas MINUTOS y SEGUNDOS */
+#nh-minutos + small,
+#nh-segundos + small {
+  font-size: clamp(7px, calc(2.7vw - 2px), 10px) !important;
+}
+
+
+/* FOTO PRINCIPAL DEBAJO DEL CONTADOR */
+.nh-marco-principal {
+  top: 42% !important;
+}
+/* FIN FOTO PRINCIPAL DEBAJO DEL CONTADOR */

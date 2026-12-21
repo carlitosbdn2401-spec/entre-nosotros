@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ajustes guardados del Diario</title>
+<body style="background:#10090d;color:#f7d9a5;font:18px monospace;padding:20px">
+<h3>Ajustes guardados del Diario</h3>
+<pre id="resultado">Consultando...</pre>
+<script>
+const datos=localStorage.getItem('diario-ajustes-visuales');
+document.getElementById('resultado').textContent =
+ datos ? JSON.stringify(JSON.parse(datos),null,2) : 'No hay ajustes guardados en este navegador.';
+</script>
+</body>
+</html>

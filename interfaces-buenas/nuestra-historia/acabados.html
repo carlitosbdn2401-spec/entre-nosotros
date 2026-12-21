@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muestra de acabados · Nuestra Historia</title>
+<style>
+@font-face {
+  font-family: GreatVibes;
+  src: url('../assets/fuentes/GreatVibes-Regular.ttf') format('truetype');
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#10090d;color:#f3e5d8}
+body{font-family:Georgia,serif;padding-bottom:82px}
+.muestra{width:100%;max-width:440px;margin:auto;position:relative}
+.cabecera{text-align:center;padding:14px 10px 12px}
+.ornamento{font-size:13px;font-weight:bold;letter-spacing:2px;line-height:1.8;background:url('recursos/Doradotitulosysu.jpg') center/auto 28px repeat-x;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 3px #e8ad55)}
+h1{
+  margin:4px 0 2px;font-family:GreatVibes,cursive;
+  font-size:58px;font-weight:normal;color:#efb765;
+  background:linear-gradient(180deg,#fff0c5 5%,#f3bc6a 42%,#bd792f 75%,#f6d58d);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 2px #000);
+}
+.subtitulo{margin-top:4px;font-size:10px;font-weight:bold;letter-spacing:3px;background:url('recursos/Doradotitulosysu.jpg') center/auto 24px repeat-x;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 2px #e8ad55)}
+.separador{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto 0}
+.separador:before,.separador:after{content:"";width:78px;height:2px;background:url('recursos/Doradotitulosysu.jpg') center/auto 100% repeat-x;filter:drop-shadow(0 0 2px #e8ad55)}
+.separador span{font-size:20px;background:url('recursos/Doradotitulosysu.jpg') center/auto 28px repeat-x;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 3px #e8ad55)}
+.fecha{text-align:center;font-size:12px;font-weight:bold;letter-spacing:1px;margin:8px 0 12px;background:url('recursos/Doradotitulosysu.jpg') center/auto 25px repeat-x;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 2px #e8ad55)}
+.historia{position:relative;width:100%;line-height:0}
+.interfaz{display:block;width:100%;height:auto}
+.zona-fondo-marco{
+  position:absolute;top:18%;left:16%;width:68%;
+  aspect-ratio:826/473;background:url('/muestra-nuestra-historia/recursos/Fondo.jpg') center/cover no-repeat;
+}
+.marco{
+  position:absolute;top:18%;left:16%;width:68%;height:auto;
+  filter:sepia(.18) saturate(1.18) brightness(1.04);
+}
+nav{
+  position:fixed;z-index:20;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:440px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:2px;padding:7px 4px calc(7px + env(safe-area-inset-bottom));
+  background:url('/muestra-nuestra-historia/recursos/Fondo.jpg') center/cover no-repeat;
+  border-top:1px solid #c99b50;box-shadow:0 -4px 15px #0008;
+}
+nav button{min-width:0;padding:5px 0 3px;border:0;background:transparent;color:#e8d5b7;font-size:9px}
+nav img{display:block;width:30px;height:30px;object-fit:contain;margin:0 auto 3px}
+
+/* DORADO CLARO LETRAS PEQUEÑAS */
+.subtitulo, .fecha, .ornamento, .separador,
+.separador span {
+  color: #EABC7E !important;
+  background: none !important;
+  -webkit-text-fill-color: #EABC7E !important;
+  text-shadow: 0 1px 2px #190900;
+  opacity: 1 !important;
+}
+.separador::before,
+.separador::after {
+  background: linear-gradient(90deg, transparent, #EABC7E, #FFD286, #EABC7E, transparent) !important;
+  opacity: 1 !important;
+}
+
+
+
+
+
+/* FONDO CEREZA CONTINUO Y UNIFORME */
+html, body {
+  background-color: #310811 !important;
+  background-image: url('/assets/nuestra-historia/Aterciopeladocereza-final.jpg') !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+.cabecera,
+.zona-fondo-marco {
+  background: transparent !important;
+}
+
+</style>
+
+<style id="ajuste-foto-marco-prueba">
+.foto-principal-prueba {
+  position:absolute;
+  top:18%;
+  left:16%;
+  width:68%;
+  height:auto;
+  object-fit:cover;
+  object-position:center;
+  z-index:2;
+}
+.marco {
+  z-index:3;
+}
+</style>
+
+
+<style id="estilo-contador-muestra">
+.nh-contador-overlay {
+  position:absolute;
+  left:9.146%;
+  top:12.975%;
+  width:81.92%;
+  height:4.608%;
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  align-items:center;
+  z-index:15;
+  pointer-events:none;
+}
+.nh-contador-item {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:#000 !important;
+  font-family:GreatVibes,cursive !important;
+  line-height:1;
+  white-space:nowrap;
+}
+.nh-contador-item span {
+  color:#000 !important;
+  font-family:GreatVibes,cursive !important;
+  font-size:clamp(17px,5vw,23px);
+  line-height:1;
+}
+.nh-contador-item small {
+  color:#000 !important;
+  font-family:GreatVibes,cursive !important;
+  font-size:clamp(9px,2.7vw,12px);
+  line-height:1;
+  margin-top:2px;
+}
+</style>
+
+
+<style id="perfil-negro-palabras">
+.nh-contador-item small {
+  color: #000 !important;
+  -webkit-text-stroke: 0.3px #000;
+  text-shadow: none !important;
+}
+</style>
+
+
+<style id="ajuste-final-contador">
+.nh-contador-item span {
+  position: relative !important;
+  top: 5px !important;
+  font-size: clamp(23px, 6.8vw, 30px) !important;
+  color: #000 !important;
+  -webkit-text-stroke: 0.8px #000 !important;
+  paint-order: stroke fill !important;
+  text-shadow: none !important;
+}
+.nh-contador-item small {
+  color: #000 !important;
+  -webkit-text-stroke: 0.8px #000 !important;
+  paint-order: stroke fill !important;
+  text-shadow: none !important;
+}
+</style>
+
+
+<style id="nh-acabados-marco-corregido">
+html, body {
+  background-attachment: scroll !important;
+}
+
+.historia {
+  position: relative !important;
+  width: 100%;
+  isolation: isolate;
+}
+
+.zona-fondo-marco {
+  position: absolute !important;
+  top: 18% !important;
+  left: 16% !important;
+  width: 68% !important;
+  aspect-ratio: 4 / 3 !important;
+  height: auto !important;
+  z-index: 1;
+}
+
+.marco-foto-contenedor {
+  position: absolute !important;
+  top: 18% !important;
+  left: 16% !important;
+  width: 68% !important;
+  aspect-ratio: 4 / 3 !important;
+  z-index: 12;
+}
+
+.marco-foto-contenedor .foto-principal-prueba {
+  position: absolute !important;
+  left: 22.583333% !important;
+  top: 17.666667% !important;
+  width: 56.5% !important;
+  height: 59.444444% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  z-index: 2 !important;
+}
+
+.marco-foto-contenedor .marco {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: fill !important;
+  z-index: 3 !important;
+}
+</style>
+
+</head>
+<body>
+<main class="muestra">
+  <header class="cabecera">
+    <div class="ornamento">✦ ━━━━━ ♡ ━━━━━ ✦</div>
+    <h1>Entre Nosotros</h1>
+    <div class="subtitulo">NUESTRO PEQUEÑO UNIVERSO</div>
+    <div class="separador"><span>❦</span></div>
+  </header>
+  <div class="fecha">sábado 7 de noviembre</div>
+  <section class="historia">
+    <img class="interfaz" src="/muestra-nuestra-historia/recursos/Interfazhistoria-contador-muestra.png" alt="Interfaz original de Nuestra Historia">
+    <div id="nh-contador-overlay" class="nh-contador-overlay">
+      <div class="nh-contador-item"><span id="nh-anios">00</span><small>años</small></div>
+      <div class="nh-contador-item"><span id="nh-meses">00</span><small>meses</small></div>
+      <div class="nh-contador-item"><span id="nh-dias">00</span><small>días</small></div>
+      <div class="nh-contador-item"><span id="nh-horas">00</span><small>horas</small></div>
+      <div class="nh-contador-item"><span id="nh-minutos">00</span><small>minutos</small></div>
+      <div class="nh-contador-item"><span id="nh-segundos">00</span><small>segundos</small></div>
+    </div>
+
+    <div class="zona-fondo-marco"></div>
+    <div class="marco-foto-contenedor">
+      <img class="foto-principal-prueba" src="/muestra-nuestra-historia/recursos/Historia-4x3.jpg" alt="">
+      <img class="marco" src="/muestra-nuestra-historia/recursos/Marcori-4x3.png" alt="">
+    </div>
+  </section>
+</main>
+<nav aria-label="Navegación inferior de muestra">
+  <button><img src="../assets/iconos-barra/inicio.png" alt="">Inicio</button>
+  <button><img src="../assets/iconos-barra/mensajes.png" alt="">Mensajes</button>
+  <button><img src="../assets/iconos-barra/retos.png" alt="">Retos</button>
+  <button><img src="../assets/iconos-barra/diario.png" alt="">Diario</button>
+  <button><img src="../assets/iconos-barra/nosotros.png" alt="">Nosotros</button>
+  <button><img src="../assets/iconos-barra/tienda.png" alt="">Tienda</button>
+  <button><img src="../assets/iconos-barra/ruleta.png" alt="">Ruleta</button>
+</nav>
+
+
+
+
+
+
+
+<!-- INICIO AJUSTE ANCHO MARCO -->
+
+<!-- FIN AJUSTE ANCHO MARCO -->
+\n
+
+
+
+<!-- MARCOS DORADOS TARJETAS -->
+<style>
+.historia {
+  position: relative !important;
+}
+.historia > .marcos-tarjetas-dorados {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: fill !important;
+  z-index: 10 !important;
+  pointer-events: none !important;
+}
+</style>
+<script>
+(function(){
+  function colocarMarcos(){
+    const zona = document.querySelector('.historia');
+    if (!zona || zona.querySelector('.marcos-tarjetas-dorados')) return;
+
+    const img = document.createElement('img');
+    img.className = 'marcos-tarjetas-dorados';
+    img.src = '/muestra-nuestra-historia/recursos/marcos-dorados.png';
+    img.alt = '';
+    zona.appendChild(img);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', colocarMarcos);
+  } else {
+    colocarMarcos();
+  }
+})();
+</script>
+
+<script src="../js/nuestra-historia.js"></script>
+</body>
+</html>

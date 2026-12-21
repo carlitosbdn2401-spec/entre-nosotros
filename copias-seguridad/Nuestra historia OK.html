@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prueba Android - Marco Nuestra Historia</title>
+<style>
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background: #10090d;
+}
+body {
+  overflow-x: hidden;
+}
+.nuestra-historia {
+  width: 100%;
+  min-height: 100vh;
+  background: #10090d;
+}
+.nh-historia {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+  isolation: isolate;
+}
+.nh-interfaz {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+}
+.nh-contador-overlay {
+  position: absolute;
+  left: 9.146%;
+  top: 12.975%;
+  width: 81.92%;
+  height: 4.608%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
+  z-index: 15;
+  pointer-events: none;
+}
+.nh-contador-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  font-family: 'Great Vibes', cursive;
+  line-height: 1;
+  white-space: nowrap;
+}
+.nh-contador-item span {
+  position: relative;
+  top: 5px;
+  color: #000;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(23px, 6.8vw, 30px);
+  line-height: 1;
+  -webkit-text-stroke: .8px #000;
+  paint-order: stroke fill;
+}
+.nh-contador-item small {
+  margin-top: 2px;
+  color: #000;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(9px, 2.7vw, 12px);
+  line-height: 1;
+  -webkit-text-stroke: .8px #000;
+  paint-order: stroke fill;
+}
+.nh-zona-fondo-marco {
+  position: absolute;
+  top: 18%;
+  left: 16%;
+  width: 68%;
+  aspect-ratio: 826 / 473;
+  background: transparent;
+  z-index: 2;
+}
+.nh-foto-principal {
+  position: absolute;
+  top: calc(18% + 33px);
+  left: calc(50% + 2px);
+  transform: translateX(-50%);
+  width: calc(45% - 2px);
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  z-index: 3;
+}
+.nh-marco-principal {
+  position: absolute;
+  top: 18%;
+  left: calc(16% - 20px);
+  width: calc(68% + 40px);
+  height: calc(57vw - 30px);
+  z-index: 4;
+  filter: sepia(.18) saturate(1.18) brightness(1.04);
+  pointer-events: none;
+}
+.nh-marcos-dorados {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+  z-index: 10;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+<section class="nuestra-historia">
+  <div class="nh-historia">
+    <img class="nh-interfaz"
+         src="/assets/nuestra-historia/Interfazhistoria-contador.png"
+         alt="Interfaz de Nuestra Historia">
+    <div class="nh-contador-overlay">
+      <div class="nh-contador-item"><span>00</span><small>años</small></div>
+      <div class="nh-contador-item"><span>00</span><small>meses</small></div>
+      <div class="nh-contador-item"><span>00</span><small>días</small></div>
+      <div class="nh-contador-item"><span>00</span><small>horas</small></div>
+      <div class="nh-contador-item"><span>00</span><small>minutos</small></div>
+      <div class="nh-contador-item"><span>00</span><small>segundos</small></div>
+    </div>
+    <div class="nh-zona-fondo-marco"></div>
+    <img class="nh-foto-principal"
+         src="/assets/nuestra-historia/Historia-4x3.jpg" alt="">
+    <img class="nh-marco-principal"
+         src="/assets/nuestra-historia/Marcori-4x3.png" alt="">
+    <img class="nh-marcos-dorados"
+         src="/assets/nuestra-historia/marcos-dorados.png" alt="">
+  </div>
+</section>
+</body>
+</html>

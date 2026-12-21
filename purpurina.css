@@ -1,0 +1,5 @@
+.ruleta-resultado{position:relative;isolation:isolate;overflow:hidden}
+.ruleta-resultado::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background-image:radial-gradient(circle at 12% 22%,#fff4bd 0 2px,transparent 4px),radial-gradient(circle at 83% 18%,#ffd45c 0 2px,transparent 4px),radial-gradient(circle at 72% 76%,#ff8fb8 0 2px,transparent 4px),radial-gradient(circle at 24% 82%,#fff0bd 0 2px,transparent 4px),radial-gradient(circle at 50% 12%,#fff 0 1px,transparent 3px);animation:purpurinaPremio 1.8s ease-out both}
+@keyframes purpurinaPremio{0%{opacity:0;transform:scale(.96)}25%{opacity:1}75%{opacity:.85}100%{opacity:0;transform:scale(1.04)}}
+.ruleta-resultado>*{position:relative;z-index:1}
+.ruleta-resultado.premio-legendario::after{background-image:radial-gradient(circle at 12% 22%,#fff 0 2px,transparent 4px),radial-gradient(circle at 83% 18%,#ffd45c 0 3px,transparent 5px),radial-gradient(circle at 72% 76%,#ffdf85 0 2px,transparent 4px),radial-gradient(circle at 24% 82%,#fff0bd 0 3px,transparent 5px);animation-duration:2.5s}

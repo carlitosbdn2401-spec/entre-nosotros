@@ -1,0 +1,3 @@
+OK: Aplicación directa instalada.
+OK: Degradado y contorno originales.
+OK: Sin cambios de tamaño ni tipografía.

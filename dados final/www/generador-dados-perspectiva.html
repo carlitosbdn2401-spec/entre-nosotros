@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prueba de perspectiva de dados</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;padding:16px;background:#10090d;color:#f7d9a5;
+  font-family:Arial,sans-serif
+}
+h2{text-align:center;margin:4px 0 8px}
+.info{text-align:center;color:#d5b9c2;font-size:13px;margin-bottom:16px}
+.panel{
+  max-width:720px;margin:auto;background:#211018;
+  border:1px solid #681b32;border-radius:12px;padding:14px
+}
+.controles{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;margin-bottom:14px
+}
+label{font-size:13px;color:#f7d9a5}
+select{
+  display:block;width:100%;margin-top:5px;padding:10px;
+  background:#10090d;color:white;border:1px solid #8b4057;
+  border-radius:7px;font-size:16px
+}
+button{
+  width:100%;padding:11px;margin:0 0 12px;
+  background:#681b32;color:white;border:1px solid #c52c4b;
+  border-radius:8px;font-size:14px
+}
+canvas{
+  display:block;width:100%;height:auto;
+  background:#10090d;border-radius:8px
+}
+#estado{text-align:center;font-size:13px;color:#d5b9c2;margin:12px 0 2px}
+</style>
+</head>
+<body>
+<div class="panel">
+  <h2>Perspectiva de los cuatro dados</h2>
+  <div class="info">Prueba visual de colocación de puntos</div>
+
+  <div class="controles" id="controles"></div>
+  <button id="actualizar">Actualizar vista</button>
+  <canvas id="lienzo"></canvas>
+  <div id="estado">Cargando referencias...</div>
+</div>
+
+<script>
+const BASE="/assets/dados-eroticos/";
+const canvas=document.getElementById("lienzo");
+const ctx=canvas.getContext("2d");
+const estado=document.getElementById("estado");
+const valores=[3,1,1,6];
+let foto=null,datos=null;
+
+const distribuciones={
+  1:[[.5,.5]],
+  2:[[.25,.75],[.75,.25]],
+  3:[[.25,.75],[.5,.5],[.75,.25]],
+  4:[[.25,.25],[.75,.25],[.25,.75],[.75,.75]],
+  5:[[.25,.25],[.75,.25],[.5,.5],[.25,.75],[.75,.75]],
+  6:[[.25,.2],[.75,.2],[.25,.5],[.75,.5],[.25,.8],[.75,.8]]
+};
+
+function resolver(A,b){
+  const n=b.length;
+  A=A.map((r,i)=>[...r,b[i]]);
+  for(let i=0;i<n;i++){
+    let p=i;
+    for(let j=i+1;j<n;j++)
+      if(Math.abs(A[j][i])>Math.abs(A[p][i]))p=j;
+    [A[i],A[p]]=[A[p],A[i]];
+    if(Math.abs(A[i][i])<1e-10)throw Error("Geometría inválida");
+    const d=A[i][i];
+    for(let k=i;k<=n;k++)A[i][k]/=d;
+    for(let j=0;j<n;j++){
+      if(j===i)continue;
+      const f=A[j][i];
+      for(let k=i;k<=n;k++)A[j][k]-=f*A[i][k];
+    }
+  }
+  return A.map(r=>r[n]);
+}
+
+function crearHomografia(c){
+  const origen=[[0,0],[1,0],[1,1],[0,1]];
+  const A=[],b=[];
+  for(let i=0;i<4;i++){
+    const [u,v]=origen[i],{x,y}=c[i];
+    A.push([u,v,1,0,0,0,-u*x,-v*x]);b.push(x);
+    A.push([0,0,0,u,v,1,-u*y,-v*y]);b.push(y);
+  }
+  return resolver(A,b);
+}
+
+function proyectar(h,u,v){
+  const d=h[6]*u+h[7]*v+1;
+  return {
+    x:(h[0]*u+h[1]*v+h[2])/d,
+    y:(h[3]*u+h[4]*v+h[5])/d
+  };
+}
+
+function crearControles(){
+  const zona=document.getElementById("controles");
+  for(let i=1;i<=4;i++){
+    const label=document.createElement("label");
+    label.textContent="Dado "+i;
+    const select=document.createElement("select");
+    select.id="dado"+i;
+    for(let n=1;n<=6;n++){
+      const op=document.createElement("option");
+      op.value=n;op.textContent="Número "+n;
+      if(n===valores[i-1])op.selected=true;
+      select.appendChild(op);
+    }
+    select.addEventListener("change",()=>{
+      valores[i-1]=Number(select.value);dibujar();
+    });
+    label.appendChild(select);zona.appendChild(label);
+  }
+}
+
+
+function dibujar(){
+  if(!foto||!datos)return;
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(foto,0,0);
+
+  for(let dado=1;dado<=4;dado++){
+    const esquinas=datos.marks.filter(m=>
+      m.die===dado&&m.mode==="corner"
+    );
+    if(esquinas.length!==4)continue;
+
+    const h=crearHomografia(esquinas);
+    const puntos=dado===4
+      ? [[.25,.2],[.5,.2],[.75,.2],[.25,.8],[.5,.8],[.75,.8]]
+      : distribuciones[valores[dado-1]];
+
+    const lados=esquinas.map((p,i)=>{
+      const q=esquinas[(i+1)%4];
+      return Math.hypot(q.x-p.x,q.y-p.y);
+    });
+
+    const radio=Math.max(3.5,Math.min(...lados)*0.065);
+
+    // CENTROS REALES: DORADO
+    const reales=datos.marks.filter(m=>
+      m.die===dado&&m.mode==="point"
+    );
+
+    for(const p of reales){
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,radio,0,Math.PI*2);
+      ctx.fillStyle="#F7D9A5";
+      ctx.fill();
+      ctx.lineWidth=1.5;
+      ctx.strokeStyle="#10090d";
+      ctx.stroke();
+    }
+
+    // CENTROS CALCULADOS: ROJO
+    for(const [u,v] of puntos){
+      const p=proyectar(h,u,v);
+
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,radio,0,Math.PI*2);
+      ctx.strokeStyle="#ff315b";
+      ctx.lineWidth=2.5;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,1.5,0,Math.PI*2);
+      ctx.fillStyle="#ff315b";
+      ctx.fill();
+    }
+  }
+
+  estado.textContent=
+    "Superposición completa: centros reales dorados y calculados rojos.";
+}
+
+async function iniciar(){
+  try{
+    const respuesta=await fetch(BASE+"coordenadas-dados.json");
+    if(!respuesta.ok)throw Error("No se encuentra el JSON de coordenadas");
+    datos=await respuesta.json();
+
+    const puntos=datos.marks.filter(m=>m.mode==="point").length;
+    const esquinas=datos.marks.filter(m=>m.mode==="corner").length;
+    if(puntos!==11||esquinas!==16)
+      throw Error("El archivo no contiene las 27 referencias esperadas");
+
+    foto=new Image();
+    foto.src=BASE+"resultado-puntos-final.jpg";
+    await foto.decode();
+
+    canvas.width=datos.image.width;
+    canvas.height=datos.image.height;
+    crearControles();
+    dibujar();
+    estado.textContent="Referencias cargadas: 11 puntos y 16 esquinas.";
+  }catch(e){
+    estado.textContent="Error: "+e.message;
+  }
+}
+
+document.getElementById("actualizar").addEventListener("click",dibujar);
+iniciar();
+</script>
+</body>
+</html>

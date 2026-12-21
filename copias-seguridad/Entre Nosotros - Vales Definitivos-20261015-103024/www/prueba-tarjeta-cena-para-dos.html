@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vale por muchos besos</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+*{box-sizing:border-box}
+html,body{
+  margin:0;width:100%;height:100%;
+  overflow:hidden;background:#000;color:white;
+}
+body{
+  display:flex;align-items:center;justify-content:center;
+  font-family:serif;
+}
+#escena{
+  position:relative;
+  width:min(100vw,100svh);
+  height:min(100vw,100svh);
+  overflow:hidden;background:#000;isolation:isolate;
+}
+/* Vídeo ORIGINAL del sobre */
+#sobre{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:contain;background:#000;z-index:1;
+}
+/* Tarjeta de Cena para dos: permanece parcialmente dentro del sobre */
+#tarjeta{
+  position:absolute;z-index:2;
+  width:76%;left:12%;top:9%;
+  aspect-ratio:16/9;
+  opacity:0;
+  clip-path:inset(0 0 100% 0 round 7px);
+  overflow:hidden;border:2px solid #e7c36d;
+  border-radius:7px;background:#000;
+  box-shadow:0 0 18px #e7c36d66;
+  transform:translateY(65%) scale(.78);
+}
+#besos{
+  display:block;width:100%;height:100%;
+  object-fit:cover;background:#000;
+}
+#decoracion-besos{
+  position:absolute;
+  left:52%;top:0;
+  transform:translateX(-50%);
+  width:90%;height:57%;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:0;
+  padding:3% 0 0;
+  box-sizing:border-box;
+  pointer-events:none;
+  text-align:center;
+}
+#corazones-besos{
+  display:block;
+  width:48%;height:auto;
+  margin:1% auto 0;
+  overflow:visible;flex-shrink:0;
+}
+#texto-besos{
+  color:#e7c36d;
+  display:block;
+  width:100%;
+  text-align:center;
+  white-space:nowrap;
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(23px,6vw,40px);
+  font-weight:700;
+  line-height:1.15;
+  -webkit-text-stroke:0.45px #e7c36d;
+  text-shadow:0 0 0.6px #e7c36d;
+  flex-shrink:0;
+}
+/* Borde delantero del sobre: tapa la tarjeta mientras sale */
+#bolsillo{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:contain;background:#000;z-index:3;
+  clip-path:polygon(0 43%,50% 72%,100% 43%,100% 100%,0 100%);
+  pointer-events:none;
+}
+/* Purpurina dorada aprobada */
+#purpurina{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;z-index:4;pointer-events:none;
+  opacity:0;mix-blend-mode:screen;
+  transition:opacity .5s;
+}
+#escena.abierto #purpurina{opacity:.88}
+#escena.abierto #tarjeta{
+  animation:salir 1.8s 3.2s cubic-bezier(.18,.78,.25,1) forwards;
+}
+@keyframes salir{
+0%{opacity:0;clip-path:inset(0 0 100% 0 round 7px);transform:translateY(310%) scale(.52)}
+12%{opacity:.2;clip-path:inset(0 0 99% 0 round 7px);transform:translateY(265%) scale(.56)}
+28%{opacity:1;clip-path:inset(0 0 96% 0 round 7px);transform:translateY(190%) scale(.64)}
+55%{opacity:1;clip-path:inset(0 0 58% 0 round 7px);transform:translateY(95%) scale(.82)}
+100%{opacity:1;clip-path:inset(0 0 0 0 round 7px);transform:translateY(38%) scale(1)}
+}
+#boton{
+  position:fixed;z-index:10;bottom:18px;left:50%;
+  transform:translateX(-50%);
+  padding:12px 24px;border:1px solid #e7c36d;
+  border-radius:30px;background:#50152c;
+  color:#ffe4a0;font-size:16px;white-space:nowrap;
+}
+</style>
+</head>
+<body>
+<main id="escena">
+  <video id="sobre" src="/assets/sobre-vale.mp4"
+    muted playsinline preload="auto"></video>
+
+  <div id="tarjeta">
+    <video id="besos" src="/assets/cena-para-dos-original.mp4"
+      muted playsinline preload="auto"></video>
+    <div id="decoracion-besos">
+      <div id="texto-besos">Cena para dos</div>
+      <svg id="corazones-besos" viewBox="0 0 300 125" aria-hidden="true">
+        <g fill="none" stroke="#e7c36d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M150 86 C130 68 106 50 120 31 C132 15 148 28 150 39 C157 20 180 17 188 35 C198 55 174 72 150 86Z"/>
+          <path d="M72 72 C59 60 45 48 54 37 C62 27 72 36 73 43 C81 30 96 34 98 45 C100 55 86 65 72 72Z"/>
+          <path d="M228 72 C215 60 201 48 210 37 C218 27 228 36 229 43 C237 30 252 34 254 45 C256 55 242 65 228 72Z"/>
+          <path d="M104 92 Q127 105 145 96 M155 96 Q177 105 196 92"/>
+        </g>
+        <g fill="#e7c36d">
+          <path d="M105 20 l2 7 7 2 -7 2 -2 7 -2 -7 -7 -2 7 -2Z"/>
+          <path d="M198 12 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z"/>
+          <path d="M43 80 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z"/>
+          <circle cx="265" cy="27" r="2.5"/>
+          <circle cx="113" cy="57" r="2"/>
+          <circle cx="188" cy="67" r="2"/>
+        </g>
+      </svg>
+    </div>
+    </div>
+  </div>
+
+  <video id="bolsillo" src="/assets/sobre-vale.mp4"
+    muted playsinline preload="auto" aria-hidden="true"></video>
+
+  <video id="purpurina" src="/assets/gold-glitter-fall.mp4"
+    muted loop playsinline preload="auto"></video>
+</main>
+
+<button id="boton">Abrir sobre</button>
+
+<script>
+const escena=document.getElementById('escena');
+const sobre=document.getElementById('sobre');
+const bolsillo=document.getElementById('bolsillo');
+const besos=document.getElementById('besos');
+const purpurina=document.getElementById('purpurina');
+const tarjeta=document.getElementById('tarjeta');
+tarjeta.addEventListener('animationend', e => {
+  if (e.animationName === 'salir' && abierto) {
+    bolsillo.style.zIndex = '3';
+  }
+});
+const boton=document.getElementById('boton');
+let abierto=false,temporizador;
+
+boton.addEventListener('click',()=>{
+  clearTimeout(temporizador);
+
+  if(!abierto){
+    abierto=true;
+    bolsillo.style.zIndex='3';
+    escena.classList.remove('abierto');
+    tarjeta.style.animation='none';
+    tarjeta.style.opacity='0';
+    tarjeta.style.transform='translateY(65%) scale(.78)';
+    void tarjeta.offsetWidth;
+    tarjeta.style.removeProperty('animation');
+    tarjeta.style.removeProperty('opacity');
+    tarjeta.style.removeProperty('transform');
+    tarjeta.style.removeProperty('animation');
+    tarjeta.style.removeProperty('opacity');
+    tarjeta.style.removeProperty('transform');
+    escena.classList.add('abierto');
+    boton.textContent='Cerrar sobre';
+
+    sobre.currentTime=0;
+    sobre.play().catch(()=>{});
+    bolsillo.currentTime=0;
+    bolsillo.play().catch(()=>{});
+
+    purpurina.currentTime=0;
+    purpurina.play().catch(()=>{});
+
+    besos.pause();
+    besos.currentTime=0;
+    temporizador=setTimeout(()=>{
+      besos.play().catch(()=>{});
+    },1900);
+  }else{
+    abierto=false;
+    bolsillo.style.zIndex='3';
+    escena.classList.remove('abierto');
+    boton.textContent='Abrir sobre';
+    sobre.pause();
+    sobre.currentTime=0;
+    bolsillo.pause();
+    bolsillo.currentTime=0;
+    besos.pause();
+    besos.currentTime=0;
+    purpurina.pause();
+    purpurina.currentTime=0;
+    tarjeta.style.animation='none';
+    tarjeta.style.opacity='0';
+    tarjeta.style.transform='translateY(65%) scale(.78)';
+  }
+});
+sobre.addEventListener('timeupdate',()=>{if(sobre.duration && sobre.currentTime>=sobre.duration-0.15){sobre.pause();bolsillo.pause();sobre.currentTime=Math.max(0,sobre.duration-0.15);bolsillo.currentTime=sobre.currentTime;}});
+sobre.addEventListener('timeupdate',()=>{
+  if (Math.abs(bolsillo.currentTime-sobre.currentTime)>0.12) {
+    bolsillo.currentTime=sobre.currentTime;
+  }
+});
+</script>
+</body>
+</html>

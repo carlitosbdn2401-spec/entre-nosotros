@@ -1472,7 +1472,7 @@ function prepararPortadaDiario() {
 
   formularioActivo = false;
   animacion.hidden = false;
-  indice.hidden = false;
+  indice.hidden = true;
   video.hidden = false;
 
   video.pause();
@@ -1493,6 +1493,7 @@ function prepararPortadaDiario() {
     if (!abierto) return;
     video.pause();
     video.hidden = true;
+    indice.hidden = false;
     entrarAlLibro({ tipo: "indice", numero: 0 });
   };
 }
@@ -1515,7 +1516,7 @@ function cerrarDiario(ocultarContenedor = false) {
     video.hidden = false;
   }
   if (animacion) animacion.hidden = false;
-  if (indice) indice.hidden = false;
+  if (indice) indice.hidden = true;
   if (contenido) contenido.hidden = true;
   if (formulario) { formulario.hidden = true; formulario.replaceChildren(); }
   formularioActivo = false;

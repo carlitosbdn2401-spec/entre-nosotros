@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Generador de combinaciones · Dados</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10090d;color:#f7d9a5;font-family:Arial,sans-serif;padding:14px}
+h1{text-align:center;font-size:25px;margin:8px 0 5px}
+.sub{text-align:center;color:#c9a9ad;font-size:13px;margin-bottom:14px}
+#marco{width:100%;max-width:540px;margin:auto}
+canvas{display:block;width:100%;height:auto;border:1px solid #681b32;border-radius:9px;background:#211018}
+.panel{max-width:540px;margin:12px auto;background:#211018;border:1px solid #681b32;border-radius:12px;padding:13px}
+.controles{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+label{font-size:12px;text-align:center;color:#e9c7b1}
+select,button{width:100%;border:1px solid #87334b;border-radius:8px;background:#321622;color:#f7d9a5;padding:11px 5px;font-size:14px}
+select{margin-top:6px}
+button{font-weight:bold}
+button:active{background:#681b32}
+.navegacion{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.acciones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.contador{text-align:center;font-size:15px;margin:13px 0 5px}
+#estado{text-align:center;color:#c9a9ad;font-size:12px;min-height:18px;margin-top:10px}
+</style>
+</head>
+<body>
+<h1>Generador de dados</h1>
+<div class="sub">Prueba independiente · 1.296 combinaciones</div>
+
+<div id="marco">
+<canvas id="lienzo"></canvas>
+</div>
+
+<div class="panel">
+<div class="controles" id="controles"></div>
+<div class="contador" id="contador">Combinación 1 de 1296</div>
+<div class="navegacion">
+<button id="anterior">◀ Anterior</button>
+<button id="aleatoria">Aleatoria</button>
+<button id="siguiente">Siguiente ▶</button>
+</div>
+<div class="acciones">
+<button id="primera">Primera combinación</button>
+<button id="ultima">Última combinación</button>
+</div>
+<div id="estado">Cargando referencias...</div>
+</div>
+
+<script>
+"use strict";
+
+const BASE="/assets/dados-eroticos/";
+const canvas=document.getElementById("lienzo");
+const ctx=canvas.getContext("2d");
+const estado=document.getElementById("estado");
+const contador=document.getElementById("contador");
+
+const distribuciones={
+  1:[[.5,.5]],
+  2:[[.25,.75],[.75,.25]],
+  3:[[.25,.75],[.5,.5],[.75,.25]],
+  4:[[.25,.25],[.75,.25],[.25,.75],[.75,.75]],
+  5:[[.25,.25],[.75,.25],[.5,.5],[.25,.75],[.75,.75]],
+  6:[[.25,.2],[.75,.2],[.25,.5],[.75,.5],[.25,.8],[.75,.8]]
+};
+
+// Distribución especial del dado 4: se conserva tal como está.
+const distribucionDado4=[
+  [.25,.2],[.5,.2],[.75,.2],
+  [.25,.8],[.5,.8],[.75,.8]
+];
+
+let foto=null,mascara=null,datos=null;
+let valores=[3,1,1,6];
+let indice=0;
+let imagenOriginal=null;
+let mascaraOriginal=null;
+
+function resolver(A,b){
+  const n=b.length;
+  A=A.map((r,i)=>[...r,b[i]]);
+  for(let i=0;i<n;i++){
+    let p=i;
+    for(let j=i+1;j<n;j++)
+      if(Math.abs(A[j][i])>Math.abs(A[p][i]))p=j;
+    [A[i],A[p]]=[A[p],A[i]];
+    if(Math.abs(A[i][i])<1e-10)throw Error("Geometría inválida");
+    const d=A[i][i];
+    for(let k=i;k<=n;k++)A[i][k]/=d;
+    for(let j=0;j<n;j++){
+      if(j===i)continue;
+      const f=A[j][i];
+      for(let k=i;k<=n;k++)A[j][k]-=f*A[i][k];
+    }
+  }
+  return A.map(r=>r[n]);
+}
+
+function crearHomografia(c){
+  const origen=[[0,0],[1,0],[1,1],[0,1]];
+  const A=[],b=[];
+  for(let i=0;i<4;i++){
+    const [u,v]=origen[i],{x,y}=c[i];
+    A.push([u,v,1,0,0,0,-u*x,-v*x]);b.push(x);
+    A.push([0,0,0,u,v,1,-u*y,-v*y]);b.push(y);
+  }
+  return resolver(A,b);
+}
+
+function proyectar(h,u,v){
+  const d=h[6]*u+h[7]*v+1;
+  return {
+    x:(h[0]*u+h[1]*v+h[2])/d,
+    y:(h[3]*u+h[4]*v+h[5])/d
+  };
+}
+
+function obtenerDados(){
+  return [1,2,3,4].map(dado=>{
+    const esquinas=datos.marks.filter(m=>
+      m.die===dado&&m.mode==="corner"
+    );
+    if(esquinas.length!==4)
+      throw Error("Faltan esquinas del dado "+dado);
+    return {
+      esquinas,
+      homografia:crearHomografia(esquinas)
+    };
+  });
+}
+
+function restaurarPuntosOriginales(){
+  const w=canvas.width,h=canvas.height;
+  const original=ctx.getImageData(0,0,w,h);
+  const pix=original.data;
+  const mask=mascaraOriginal.data;
+  const marcas=datos.marks.filter(m=>m.mode==="point");
+
+  // Se reconstruye únicamente el pequeño hueco de cada punto
+  // utilizando textura cercana de la misma cara superior.
+  for(const marca of marcas){
+    const cx=Math.round(marca.x);
+    const cy=Math.round(marca.y);
+    const radio=6;
+
+    for(let y=-radio;y<=radio;y++){
+      for(let x=-radio;x<=radio;x++){
+        if(x*x+y*y>radio*radio)continue;
+        const px=cx+x,py=cy+y;
+        if(px<0||py<0||px>=w||py>=h)continue;
+
+        const destino=(py*w+px)*4;
+        let encontrado=false;
+
+        const desplazamientos=[
+          [9,0],[-9,0],[0,9],[0,-9],
+          [8,5],[-8,5],[8,-5],[-8,-5],
+          [12,0],[-12,0],[0,12],[0,-12]
+        ];
+
+        for(const [dx,dy] of desplazamientos){
+          const sx=px+dx,sy=py+dy;
+          if(sx<0||sy<0||sx>=w||sy>=h)continue;
+          const mi=(sy*w+sx)*4;
+          if(mask[mi]>200&&mask[mi+1]>200&&mask[mi+2]>200){
+            pix[destino]=imagenOriginal.data[mi];
+            pix[destino+1]=imagenOriginal.data[mi+1];
+            pix[destino+2]=imagenOriginal.data[mi+2];
+            pix[destino+3]=255;
+            encontrado=true;
+            break;
+          }
+        }
+      }
+    }
+  }
+  ctx.putImageData(original,0,0);
+}
+
+function radioDado(esquinas){
+  const lados=esquinas.map((p,i)=>{
+    const q=esquinas[(i+1)%4];
+    return Math.hypot(q.x-p.x,q.y-p.y);
+  });
+  return Math.max(3.5,Math.min(...lados)*0.065);
+}
+
+
+// CENTRADO AUTOMÁTICO usando los centros reales calibrados.
+function calibrarCentros(numeroDado,puntosBase,homografia){
+  const reales=datos.marks.filter(m=>
+    m.die===numeroDado && m.mode==="point"
+  );
+  if(!reales.length || reales.length!==puntosBase.length)return null;
+
+  const previstos=puntosBase.map(([u,v])=>proyectar(homografia,u,v));
+  const dx=reales.reduce((s,p,i)=>s+p.x-previstos[i].x,0)/reales.length;
+  const dy=reales.reduce((s,p,i)=>s+p.y-previstos[i].y,0)/reales.length;
+
+  return p=>({x:p.x+dx,y:p.y+dy});
+}
+
+function dibujarPunto(x,y,r){
+  ctx.save();
+
+  // Sombra y volumen del punto.
+  ctx.beginPath();
+  ctx.arc(x,y+.5,r,0,Math.PI*2);
+  ctx.fillStyle="rgba(0,0,0,.48)";
+  ctx.fill();
+
+  const grad=ctx.createRadialGradient(
+    x-r*.3,y-r*.35,.3,
+    x,y,r
+  );
+  grad.addColorStop(0,"#382d29");
+  grad.addColorStop(.55,"#17100e");
+  grad.addColorStop(1,"#080606");
+
+  ctx.beginPath();
+  ctx.arc(x,y,r*.88,0,Math.PI*2);
+  ctx.fillStyle=grad;
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(x,y,r*.88,0,Math.PI*2);
+  ctx.lineWidth=.7;
+  ctx.strokeStyle="rgba(247,217,165,.28)";
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+function dibujar(){
+  if(!foto||!datos)return;
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(foto,0,0);
+
+  restaurarPuntosOriginales();
+
+  const dados=obtenerDados();
+
+  for(let i=0;i<4;i++){
+    const numero=valores[i];
+    const dado=dados[i];
+
+    const puntos=i===3
+      ? distribucionDado4
+      : distribuciones[numero];
+
+    const radio=radioDado(dado.esquinas)*(i===2?1.21:1.10);
+    const valoresBase=[3,1,1,6];
+    const puntosBase=i===3
+      ? distribucionDado4
+      : distribuciones[valoresBase[i]];
+    const ajuste=calibrarCentros(i+1,puntosBase,dado.homografia);
+
+    for(const [u,v] of puntos){
+      let p=proyectar(dado.homografia,u,v);
+      if(ajuste)p=ajuste(p);
+      dibujarPunto(p.x,p.y,radio);
+    }
+  }
+
+  contador.textContent=
+    "Combinación "+(indice+1)+" de 1296 · "+
+    valores.join(" - ");
+
+  for(let i=0;i<4;i++){
+    document.getElementById("dado"+(i+1)).value=valores[i];
+  }
+
+  estado.textContent="Imagen de referencia y perspectiva cargadas.";
+}
+
+function actualizarIndice(){
+  indice=
+    (valores[0]-1)*216+
+    (valores[1]-1)*36+
+    (valores[2]-1)*6+
+    (valores[3]-1);
+}
+
+function cargarIndice(n){
+  indice=Math.max(0,Math.min(1295,n));
+  let resto=indice;
+
+  valores[0]=Math.floor(resto/216)+1;
+  resto%=216;
+  valores[1]=Math.floor(resto/36)+1;
+  resto%=36;
+  valores[2]=Math.floor(resto/6)+1;
+  valores[3]=resto%6+1;
+
+  dibujar();
+}
+
+function crearControles(){
+  const zona=document.getElementById("controles");
+  for(let i=1;i<=4;i++){
+    const label=document.createElement("label");
+    label.textContent="Dado "+i;
+
+    const select=document.createElement("select");
+    select.id="dado"+i;
+
+    for(let n=1;n<=6;n++){
+      const op=document.createElement("option");
+      op.value=n;
+      op.textContent="Número "+n;
+      if(n===valores[i-1])op.selected=true;
+      select.appendChild(op);
+    }
+
+    select.addEventListener("change",()=>{
+      valores[i-1]=Number(select.value);
+      actualizarIndice();
+      dibujar();
+    });
+
+    label.appendChild(select);
+    zona.appendChild(label);
+  }
+}
+
+async function iniciar(){
+  try{
+    const [rDatos,rFoto,rMascara]=await Promise.all([
+      fetch(BASE+"coordenadas-dados.json"),
+      fetch(BASE+"resultado-puntos-final.jpg"),
+      fetch(BASE+"mascara-verde.png")
+    ]);
+
+    if(!rDatos.ok||!rFoto.ok||!rMascara.ok)
+      throw Error("No se encuentran todos los archivos necesarios.");
+
+    datos=await rDatos.json();
+
+    const esquinas=datos.marks.filter(m=>m.mode==="corner").length;
+    const puntos=datos.marks.filter(m=>m.mode==="point").length;
+
+    if(esquinas!==16||puntos!==11)
+      throw Error("Las referencias no coinciden con las 27 marcas calibradas.");
+
+    foto=new Image();
+    foto.src=BASE+"resultado-puntos-final.jpg";
+    await foto.decode();
+
+    mascara=new Image();
+    mascara.src=BASE+"mascara-verde.png";
+    await mascara.decode();
+
+    canvas.width=datos.image.width;
+    canvas.height=datos.image.height;
+
+    ctx.drawImage(foto,0,0);
+    imagenOriginal=ctx.getImageData(0,0,canvas.width,canvas.height);
+
+    const mc=document.createElement("canvas");
+    mc.width=canvas.width;
+    mc.height=canvas.height;
+    const mctx=mc.getContext("2d");
+    mctx.drawImage(mascara,0,0);
+    mascaraOriginal=mctx.getImageData(0,0,canvas.width,canvas.height);
+
+    crearControles();
+    actualizarIndice();
+    dibujar();
+
+  }catch(e){
+    estado.textContent="Error: "+e.message;
+  }
+}
+
+document.getElementById("anterior").onclick=()=>cargarIndice(indice-1);
+document.getElementById("siguiente").onclick=()=>cargarIndice(indice+1);
+document.getElementById("aleatoria").onclick=()=>{
+  cargarIndice(Math.floor(Math.random()*1296));
+};
+document.getElementById("primera").onclick=()=>cargarIndice(0);
+document.getElementById("ultima").onclick=()=>cargarIndice(1295);
+
+iniciar();
+</script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vale por muchos besos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{
+  margin:0;width:100%;height:100%;overflow:hidden;
+  background:#10090d;color:#ffe8b0;
+}
+body{display:flex;align-items:center;justify-content:center;font-family:Georgia,serif}
+#escena{
+  position:relative;width:min(100vw,100svh);height:min(100vw,100svh);
+  overflow:hidden;background:#1c1017;isolation:isolate;
+}
+#sobre,#bolsillo{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:contain;background:#1c1017;
+}
+#sobre{z-index:1}
+#tarjeta{
+  position:absolute;z-index:2;
+  width:62%;left:19%;top:51%;height:40%;aspect-ratio:auto;
+  opacity:0;overflow:hidden;
+  border:2px solid #d4af37;border-radius:7px;
+  background:#300d20;
+  box-shadow:0 0 12px #d4af3730;
+  transform:translateY(115%) scale(1);
+}
+#video-tarjeta{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;
+}
+.velo{
+  position:absolute;inset:45% 0 0;
+  background:linear-gradient(180deg,transparent,#250b19b8 35%,#190811ed);
+}
+.contenido{
+  position:absolute;inset:0;z-index:1;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:flex-end;padding:0 12px 3%;text-align:center;
+}
+#texto{
+  position:absolute;bottom:1px;left:0;right:0;width:100%;
+  margin:0;color:#ffe8b0;
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(22px,5.8vw,38px);font-weight:normal;
+  line-height:1.15;text-shadow:0 2px 8px #000,0 0 5px #000;
+  white-space:nowrap;
+}
+#corazones{
+  display:block;width:38%;height:auto;margin-bottom:10px;
+  overflow:visible;flex-shrink:0;
+}
+#bolsillo{z-index:3;pointer-events:none;left:50%;top:0;right:auto;bottom:auto;width:auto;height:100%;aspect-ratio:720/1048;object-fit:fill;transform:translateX(-50%);clip-path:polygon(0 48%,50% 62%,100% 48%,100% 100%,0 100%)}
+#boton{
+  position:fixed;z-index:10;bottom:18px;left:50%;
+  transform:translateX(-50%);padding:12px 24px;
+  border:1px solid #e7c36d;border-radius:30px;
+  background:#50152c;color:#ffe4a0;font-size:16px;white-space:nowrap;
+}
+#escena.abierto #tarjeta{
+  z-index:5;
+  animation:salir 5.033s linear forwards;
+}
+@keyframes salir{
+  0%{
+    opacity:0;
+    clip-path:inset(0 0 100% 0 round 7px);
+    transform:translateY(calc(115% - 100px)) scale(1);
+  }
+  40.5%{
+    opacity:0;
+    clip-path:inset(0 0 100% 0 round 7px);
+    transform:translateY(calc(115% - 100px)) scale(1);
+  }
+  60.5%{
+    opacity:1;
+    clip-path:inset(0 0 85% 0 round 7px);
+    transform:translateY(calc(75% - 100px)) scale(1);
+  }
+  86%{
+    opacity:1;
+    clip-path:inset(0 0 0 0 round 7px);
+    transform:translateY(calc(-30% - 200px)) scale(1);
+  }
+  100%{
+    opacity:1;
+    clip-path:inset(0 0 0 0 round 7px);
+    transform:translateY(calc(-30% - 200px)) scale(1);
+  }
+}
+</style>
+</head>
+<body>
+<main id="escena">
+  <video id="sobre" src="/assets/sobre-burdeos-prueba.mp4"
+    muted playsinline preload="auto"></video>
+
+  <article id="tarjeta">
+    <video id="video-tarjeta"
+      src="https://cdn.pixabay.com/video/2021/07/30/83281-584710664_large.mp4"
+      autoplay muted loop playsinline preload="metadata"></video>
+    <div class="velo"></div>
+    <div class="contenido">
+      <p id="texto">Vale por muchos besos</p>
+      <svg id="corazones" viewBox="0 0 300 125" aria-hidden="true">
+        <g fill="none" stroke="#f5d77b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M150 86 C130 68 106 50 120 31 C132 15 148 28 150 39 C157 20 180 17 188 35 C198 55 174 72 150 86Z"/>
+          <path d="M72 72 C59 60 45 48 54 37 C62 27 72 36 73 43 C81 30 96 34 98 45 C100 55 86 65 72 72Z"/>
+          <path d="M228 72 C215 60 201 48 210 37 C218 27 228 36 229 43 C237 30 252 34 254 45 C256 55 242 65 228 72Z"/>
+          <path d="M104 92 Q127 105 145 96 M155 96 Q177 105 196 92"/>
+        </g>
+        <g fill="#f5d77b">
+          <path d="M105 20 l2 7 7 2 -7 2 -2 7 -2 -7 -7 -2 7 -2Z"/>
+          <path d="M198 12 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z"/>
+          <path d="M43 80 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z"/>
+          <circle cx="265" cy="27" r="2.5"/>
+          <circle cx="113" cy="57" r="2"/>
+          <circle cx="188" cy="67" r="2"/>
+        </g>
+      </svg>
+    </div>
+  </article>
+
+  <video id="bolsillo" src="/assets/sobre-burdeos-prueba.mp4"
+    muted playsinline preload="auto" aria-hidden="true"></video>
+</main>
+
+<button id="boton">Abrir sobre</button>
+<script>
+const escena=document.getElementById('escena');
+const sobre=document.getElementById('sobre');
+const bolsillo=document.getElementById('bolsillo');
+const tarjeta=document.getElementById('tarjeta');
+const videoTarjeta=document.getElementById('video-tarjeta');
+const boton=document.getElementById('boton');
+let abierto=false;
+
+function reiniciarTarjeta(){
+  tarjeta.style.animation='none';
+  tarjeta.style.opacity='0';
+  tarjeta.style.transform='translateY(calc(115% - 100px)) scale(1)';
+  tarjeta.style.clipPath='inset(0 0 100% 0 round 7px)';
+  void tarjeta.offsetWidth;
+  tarjeta.style.removeProperty('animation');
+}
+boton.addEventListener('click',()=>{
+  if(!abierto){
+    abierto=true;
+    reiniciarTarjeta();
+    escena.classList.add('abierto');
+    boton.textContent='Cerrar sobre';
+    sobre.currentTime=0;
+    bolsillo.currentTime=0;
+    sobre.play().catch(()=>{});
+    bolsillo.play().catch(()=>{});
+    videoTarjeta.currentTime=0;
+    setTimeout(()=>{if(abierto)videoTarjeta.play().catch(()=>{});},1800);
+  }else{
+    abierto=false;
+    escena.classList.remove('abierto');
+    boton.textContent='Abrir sobre';
+    sobre.pause();bolsillo.pause();videoTarjeta.pause();
+    sobre.currentTime=0;bolsillo.currentTime=0;videoTarjeta.currentTime=0;
+    reiniciarTarjeta();
+  }
+});
+sobre.addEventListener('timeupdate',()=>{
+  if(!sobre.duration || sobre.paused) return;
+  if(Math.abs(bolsillo.currentTime-sobre.currentTime)>0.12){
+    bolsillo.currentTime=sobre.currentTime;
+  }
+});
+
+sobre.addEventListener('ended',()=>{
+  sobre.pause();
+  bolsillo.pause();
+});
+
+sobre.addEventListener('ended',()=>{
+  sobre.pause();
+  bolsillo.pause();
+});
+</script>
+</body>
+</html>

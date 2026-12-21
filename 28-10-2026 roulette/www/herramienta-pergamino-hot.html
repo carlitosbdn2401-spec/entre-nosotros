@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Editor de pergamino HOT</title>
+<style>
+@font-face{font-family:Edwardian;src:url('assets/fuentes/EdwardianScriptITC.ttf')}
+@font-face{font-family:GreatVibes;src:url('assets/fuentes/GreatVibes-Regular.ttf')}
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:#12090e;color:#fff;font:15px Arial,sans-serif}
+h2{font-size:20px;margin:4px 0 12px}
+label{display:block;margin:10px 0 5px}
+select,input,button{font-size:16px;border-radius:8px;padding:10px;border:1px solid #80604a}
+select,input{width:100%;background:#21151b;color:white}
+button{background:#681b32;color:white;font-weight:bold}
+button:active{opacity:.7}
+.panel{max-width:650px;margin:auto}
+.controles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.campo{min-width:0}
+.ancho{grid-column:1/-1}
+#zona{position:relative;width:100%;margin:14px auto;touch-action:pan-y;overflow:hidden}
+#pergamino{display:block;width:100%;height:auto}
+.texto{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:pre-wrap;text-align:center;line-height:1.15;min-width:20px;max-width:90%;overflow-wrap:anywhere;touch-action:none;user-select:none;-webkit-user-select:none;cursor:move;padding:2px}
+#numeroVista{font-family:Edwardian,cursive}
+#tituloVista{font-family:GreatVibes,cursive}
+#fraseVista{font-family:GreatVibes,cursive}
+.seleccionado{outline:1px dashed #e7c36d;outline-offset:3px}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.acciones button{flex:1;min-width:120px}
+.nota{color:#e5c9b7;font-size:13px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="panel">
+<h2>Editor de pergamino HOT</h2>
+
+<div class="controles">
+<div class="campo ancho">
+<label for="reto">Reto</label>
+<select id="reto"></select>
+</div>
+<div class="campo ancho">
+<label for="elemento">Texto que quieres editar</label>
+<select id="elemento">
+<option value="numeroVista">Número · Edwardian Script ITC</option>
+<option value="tituloVista">Título · Great Vibes</option>
+<option value="fraseVista">Frase · Great Vibes</option>
+</select>
+</div>
+<div class="campo ancho">
+<label for="contenido">Contenido del texto</label>
+<input id="contenido" type="text" placeholder="Escribe aquí">
+</div>
+<div class="campo ancho">
+<label for="tamano">Tamaño de letra: <span id="valorTamano">30</span> px</label>
+<input id="tamano" type="range" min="10" max="80" value="30">
+</div>
+<div class="campo">
+<label for="color">Color de letra</label>
+<select id="color">
+<option value="#000000">Negro</option>
+<option value="#d7a83e">Dorado</option>
+<option value="#ffffff">Blanco</option>
+</select>
+</div>
+<div class="campo">
+<label for="perfil">Perfilado de letra</label>
+<select id="perfil">
+<option value="no">Sin perfilado</option>
+<option value="si">Con perfilado</option>
+</select>
+</div>
+<div class="campo ancho">
+<label for="colorPerfil">Color del perfilado</label>
+<select id="colorPerfil">
+<option value="#000000">Negro</option>
+<option value="#d7a83e">Dorado</option>
+<option value="#ffffff">Blanco</option>
+</select>
+</div>
+</div>
+
+<div id="zona">
+<img id="pergamino" src="assets/ruleta-hot-test/Perga.png" alt="Pergamino">
+<div class="texto" id="numeroVista">1</div>
+<div class="texto" id="tituloVista">Susurrar deseos</div>
+<div class="texto" id="fraseVista">Escribe aquí tu frase</div>
+</div>
+
+<p class="nota">Selecciona un texto y arrástralo con el dedo para colocarlo donde quieras. Cada reto conserva su propia posición, tamaño, color y perfilado.</p>
+
+<div class="acciones">
+<button id="guardar">Guardar reto</button>
+<button id="reiniciar">Restablecer texto</button>
+<button id="exportar">Exportar 24 retos</button>
+</div>
+<p id="estado" class="nota" aria-live="polite">Selecciona un texto para empezar.</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+const titulos=[
+'Susurrar deseos','Masaje de manos/pies','10 besos','Quitar prenda',
+'Cita a ciegas (Labios)','El cumplido prohibido','Baile cercano',
+'Intercambio de masajes','Recorrido con lengua','Inmovilización y besos',
+'Ropa interior a una mano','Masaje lumbar','Exploración con cubitos',
+'Posición de sumisión','El juego de las plumas','Desnudez parcial',
+'Zona íntima (Manos)','Intercambio de posiciones',
+'Pareja decide el ritmo','Intercambio oral previo','Contra la pared',
+'Cuenta regresiva (Lento)','Sin manos','Espejo simultáneo'
+];
+const ids=['numeroVista','tituloVista','fraseVista'];
+const frases=[
+'Acércate y dime al oído lo que deseas.',
+'Regálame un momento de calma y caricias.',
+'Que cada beso sea una forma de decir te quiero.',
+'Deja que la sorpresa marque el siguiente paso.',
+'Con los ojos cerrados, descubre mis labios.',
+'Dime aquello que siempre has querido confesarme.',
+'Baila conmigo como si el mundo desapareciera.',
+'Hoy nos toca cuidarnos el uno al otro.',
+'Recorre mi piel despacio y sin prisas.',
+'Quédate cerca y déjame sorprenderte.',
+'Despierta mi curiosidad con delicadeza.',
+'Relájate y disfruta de cada caricia.',
+'Un pequeño escalofrío puede encender una sonrisa.',
+'Confía en mí y acordemos juntos cada paso.',
+'Deja que una caricia suave hable por nosotros.',
+'Descubramos poco a poco hasta dónde queremos llegar.',
+'Explora únicamente aquello que ambos deseemos.',
+'Cambiemos los papeles y sorprendámonos juntos.',
+'Escucha mis señales y encontremos nuestro ritmo.',
+'Acércate y hagamos de este instante algo especial.',
+'Acórtame la distancia y mírame a los ojos.',
+'Cuenta despacio y disfruta de la espera.',
+'Por un instante, dejemos que hablen las caricias.',
+'Mírame y descubre cómo coincidimos en cada gesto.'
+];
+const colores=['#000000','#d7a83e','#ffffff'];
+const $=id=>document.getElementById(id);
+const select=$('reto'),elemento=$('elemento'),contenido=$('contenido');
+const tamano=$('tamano'),color=$('color'),perfil=$('perfil'),colorPerfil=$('colorPerfil');
+const zona=$('zona'),estado=$('estado');
+const clave='editorPergaminoHot24';
+let datos={};
+let actual=1,seleccion='numeroVista',arrastre=null;
+try{datos=JSON.parse(localStorage.getItem(clave)||'{}')||{};}catch(e){datos={};}
+
+titulos.forEach((t,i)=>{
+ const o=document.createElement('option');
+ o.value=String(i+1);o.textContent=(i+1)+'. '+t;select.appendChild(o);
+});
+
+function defecto(n){
+ return {
+  numeroVista:{text:String(n),x:50,y:20,size:30,color:'#d7a83e',outline:false,outlineColor:'#000000'},
+  tituloVista:{text:titulos[n-1],x:50,y:42,size:34,color:'#d7a83e',outline:false,outlineColor:'#000000'},
+  fraseVista:{text:frases[n-1],x:50,y:65,size:22,color:'#ffffff',outline:false,outlineColor:'#000000'}
+ };
+}
+function obtener(n){
+ if(!datos[n])datos[n]=defecto(n);
+ const base=defecto(n);
+ ids.forEach(id=>{datos[n][id]={...base[id],...(datos[n][id]||{})};});
+ if(!datos[n].fraseVista.text || datos[n].fraseVista.text==='Escribe aquí tu frase'){
+  datos[n].fraseVista.text=frases[n-1];
+ }
+ return datos[n];
+}
+function aplicarEstilo(id){
+ const el=$(id),d=obtener(actual)[id];
+ el.textContent=d.text;
+ el.style.left=d.x+'%';el.style.top=d.y+'%';
+ el.style.fontSize=d.size+'px';el.style.color=d.color;
+ el.style.webkitTextStroke=d.outline?'0.8px '+d.outlineColor:'0px transparent';
+ el.style.paintOrder='stroke fill';
+ el.style.textShadow='none';
+ el.classList.toggle('seleccionado',id===seleccion);
+}
+function mostrar(){
+ const d=obtener(actual);
+ ids.forEach(aplicarEstilo);
+ const v=d[seleccion];
+ contenido.value=v.text;
+ tamano.value=v.size;$('valorTamano').textContent=v.size;
+ color.value=v.color;perfil.value=v.outline?'si':'no';
+ colorPerfil.value=v.outlineColor;
+ estado.textContent='Reto '+actual+' de 24. Arrastra el texto seleccionado.';
+}
+function leerControles(){
+ const d=obtener(actual)[seleccion];
+ d.text=contenido.value;
+ d.size=Number(tamano.value);
+ d.color=color.value;
+ d.outline=perfil.value==='si';
+ d.outlineColor=colorPerfil.value;
+ aplicarEstilo(seleccion);
+ $('valorTamano').textContent=d.size;
+}
+function guardar(silencio){
+ try{
+  localStorage.setItem(clave,JSON.stringify(datos));
+  if(!silencio)estado.textContent='Reto '+actual+' guardado en este navegador.';
+ }catch(e){estado.textContent='No se pudo guardar. Comprueba el espacio disponible del navegador.';}
+}
+function cambiarReto(){
+ guardar(true);actual=Number(select.value);mostrar();
+}
+select.addEventListener('change',cambiarReto);
+elemento.addEventListener('change',()=>{
+ leerControles();seleccion=elemento.value;mostrar();
+});
+contenido.addEventListener('input',()=>{leerControles();guardar(true);});
+[tamano,color,perfil,colorPerfil].forEach(c=>c.addEventListener('input',()=>{
+ leerControles();guardar(true);
+}));
+
+ids.forEach(id=>{
+ const el=$(id);
+ el.addEventListener('pointerdown',e=>{
+  leerControles();
+  seleccion=id;elemento.value=id;
+  const d=obtener(actual)[id],r=zona.getBoundingClientRect();
+  arrastre={id,pointer:e.pointerId,dx:e.clientX-(r.left+r.width*d.x/100),dy:e.clientY-(r.top+r.height*d.y/100)};
+  try{el.setPointerCapture(e.pointerId);}catch(_){}
+  mostrar();e.preventDefault();
+ });
+ el.addEventListener('pointermove',e=>{
+  if(!arrastre||arrastre.id!==id||arrastre.pointer!==e.pointerId)return;
+  const r=zona.getBoundingClientRect();
+  const d=obtener(actual)[id];
+  d.x=Math.max(3,Math.min(97,((e.clientX-arrastre.dx-r.left)/r.width)*100));
+  d.y=Math.max(3,Math.min(97,((e.clientY-arrastre.dy-r.top)/r.height)*100));
+  el.style.left=d.x+'%';el.style.top=d.y+'%';
+  guardar(true);
+ });
+ function soltar(e){
+  if(arrastre&&arrastre.id===id&&arrastre.pointer===e.pointerId){
+   arrastre=null;guardar(true);
+   estado.textContent='Posición guardada para el reto '+actual+'.';
+  }
+ }
+ el.addEventListener('pointerup',soltar);
+ el.addEventListener('pointercancel',soltar);
+});
+$('guardar').addEventListener('click',()=>{leerControles();guardar(false);});
+$('reiniciar').addEventListener('click',()=>{
+ datos[actual]=defecto(actual);mostrar();guardar(true);
+ estado.textContent='Textos del reto '+actual+' restablecidos.';
+});
+$('exportar').addEventListener('click',()=>{
+ leerControles();guardar(true);
+ const blob=new Blob([JSON.stringify(datos,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download='ajustes-pergamino-hot-24.json';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+ estado.textContent='Archivo JSON exportado. Guárdalo para conservar los ajustes.';
+});
+$('pergamino').addEventListener('error',()=>{estado.textContent='No se encuentra Perga.png. Comprueba la carpeta assets/ruleta-hot-test/.';});
+obtener(1);mostrar();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Vista previa · Nuestra Historia</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10090d;color:#f5e6c8;font:16px Arial,sans-serif}
+header{padding:14px;background:#211119;position:sticky;top:0;z-index:2}
+h1{font-size:19px;margin:0 0 7px}
+p{font-size:13px;margin:0;color:#e5d3bd}
+main{padding:12px}
+#marco{position:relative;width:100%;margin:auto;touch-action:pan-y}
+#original{display:block;width:100%;height:auto}
+#capa{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.panel{background:#211119;border-radius:12px;padding:13px;margin-top:12px}
+label{display:block;font-size:14px;margin:10px 0 5px}
+input,button{font-size:16px}
+input[type=text],input[type=number]{width:100%;padding:10px;border-radius:7px;border:1px solid #8b6a43;background:#10090d;color:white}
+input[type=range]{width:100%;accent-color:#e2bd69}
+button{padding:11px;border:0;border-radius:8px;background:#e2bd69;color:#24120d;font-weight:bold;margin:4px 3px 4px 0}
+button.sec{background:#533044;color:white}
+small{color:#d8c2a6;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+<h1>Vista previa de tu portada</h1>
+<p>Se utiliza la fotografía original. Los cambios son solo una vista previa.</p>
+</header>
+<main>
+<div id="marco">
+<img id="original" src="Portadadiario.jpg" alt="Portada original">
+<canvas id="capa"></canvas>
+</div>
+<div class="panel">
+<strong>1. Título «Nuestra Historia.»</strong>
+<label>Texto</label>
+<input id="texto" type="text" value="Nuestra Historia.">
+<label>Tamaño del título</label>
+<input id="tam" type="range" min="20" max="150" value="68">
+<label>Posición horizontal</label>
+<input id="x" type="range" min="0" max="100" value="50">
+<label>Posición vertical</label>
+<input id="y" type="range" min="0" max="100" value="38">
+<label>Color dorado</label>
+<input id="oro" type="color" value="#e2bd69">
+<label>Tipografía</label>
+<select id="fuente" style="width:100%;padding:10px">
+<option value="Qwigley">Qwigley Regular</option>
+<option value="cursive">Cursiva del dispositivo</option>
+</select>
+<button id="cargar">Cargar Qwigley</button>
+</div>
+<div class="panel">
+<strong>2. Ajustes</strong><br>
+<small>Arrastra el título directamente sobre la portada para colocarlo justo encima del corazón. La fotografía original no se modifica.</small><br><br>
+<button id="alternar" class="sec">Ocultar título</button>
+<button id="reset" class="sec">Restablecer vista</button>
+<button id="guardar">Guardar vista previa PNG</button>
+<p id="estado" style="margin-top:10px">Cargando imagen original…</p>
+</div>
+</main>
+<script>
+const img=document.getElementById('original');
+const c=document.getElementById('capa');
+const ctx=c.getContext('2d');
+const $=id=>document.getElementById(id);
+let visible=true,arrastrando=false;
+let px=0,py=0;
+function preparar(){
+ if(!img.naturalWidth)return;
+ c.width=img.naturalWidth;c.height=img.naturalHeight;
+ dibujar();
+ $('estado').textContent='Portada original cargada: '+c.width+' × '+c.height+' px.';
+}
+function dibujar(){
+ if(!c.width)return;
+ ctx.clearRect(0,0,c.width,c.height);
+ if(!visible)return;
+ const escala=c.width/1000;
+ const tam=Number($('tam').value)*escala;
+ ctx.save();
+ ctx.fillStyle=$('oro').value;
+ ctx.textAlign='center';
+ ctx.textBaseline='middle';
+ ctx.font=`${tam}px "${$('fuente').value}", cursive`;
+ ctx.shadowColor='rgba(0,0,0,.12)';
+ ctx.shadowBlur=1.5*escala;
+ ctx.fillText($('texto').value,c.width*Number($('x').value)/100,c.height*Number($('y').value)/100);
+ ctx.restore();
+}
+img.onload=preparar;
+if(img.complete)preparar();
+['texto','tam','x','y','oro','fuente'].forEach(id=>$(id).addEventListener('input',dibujar));
+$('cargar').onclick=()=>{
+ if(document.getElementById('fuenteWeb'))document.getElementById('fuenteWeb').remove();
+ const s=document.createElement('style');s.id='fuenteWeb';
+ s.textContent="@import url('https://fonts.googleapis.com/css2?family=Qwigley&display=swap');";
+ document.head.appendChild(s);
+ $('fuente').value='Qwigley';
+ setTimeout(dibujar,1500);
+ $('estado').textContent='Solicitada Qwigley. Necesita conexión a Internet.';
+};
+$('alternar').onclick=()=>{visible=!visible;$('alternar').textContent=visible?'Ocultar título':'Mostrar título';dibujar()};
+$('reset').onclick=()=>{$('texto').value='Nuestra Historia.';$('tam').value=68;$('x').value=50;$('y').value=38;$('oro').value='#e2bd69';visible=true;$('alternar').textContent='Ocultar título';dibujar()};
+function punto(e){
+ const r=c.getBoundingClientRect();
+ return {x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height};
+}
+c.addEventListener('pointerdown',e=>{
+ if(!visible)return;
+ const p=punto(e);px=p.x/c.width*100;py=p.y/c.height*100;
+ if(Math.abs(px-Number($('x').value))<18&&Math.abs(py-Number($('y').value))<12){
+ arrastrando=true;c.setPointerCapture(e.pointerId);e.preventDefault();
+ }
+});
+c.addEventListener('pointermove',e=>{
+ if(!arrastrando)return;
+ const p=punto(e);$('x').value=Math.max(0,Math.min(100,p.x/c.width*100));$('y').value=Math.max(0,Math.min(100,p.y/c.height*100));dibujar();
+});
+c.addEventListener('pointerup',()=>arrastrando=false);
+$('guardar').onclick=()=>{
+ const out=document.createElement('canvas');out.width=img.naturalWidth;out.height=img.naturalHeight;
+ const ox=out.getContext('2d');ox.drawImage(img,0,0);if(visible)ox.drawImage(c,0,0);
+ const a=document.createElement('a');a.download='vista-previa-nuestra-historia.png';a.href=out.toDataURL('image/png');a.click();
+};
+</script>
+</body>
+</html>

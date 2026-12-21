@@ -1,0 +1,28 @@
+{
+  "name": "entre-nosotros",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite www --host 127.0.0.1",
+    "build": "vite build www && mkdir -p www/dist/assets www/dist/css www/dist/js && cp -R www/assets/. www/dist/assets/ && cp www/css/diario-libro.css www/css/lugares-especiales.css www/css/nuestra-historia.css www/css/nueva-historia.css www/css/nuestra-historia-editor.css www/css/nuestra-historia-editor-conjunto.css www/dist/css/ && cp www/js/nuestra-historia.js www/js/nuestra-historia-foto.js www/js/nuestra-historia-posiciones.js www/js/nuestra-historia-editor-botones.js www/js/nuestra-historia-editor-conjunto.js www/js/nuestra-historia-acciones.js www/dist/js/ && cp www/prueba-dados-eroticos.html www/prueba-resultado-hot.html www/dist/ && mkdir -p www/dist/0/Dados && cp www/0/Dados/Reglas.png www/0/Dados/Kama.png www/0/Dados/Karmavolver.png www/0/Dados/Botontirada.png www/dist/0/Dados/"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/android": "^8.5.3",
+    "@capacitor/core": "^8.5.3",
+    "@capacitor/geolocation": "^8.2.4",
+    "@capacitor/local-notifications": "^8.3.1",
+    "@capacitor/push-notifications": "^8.1.3",
+    "firebase": "^13.0.0",
+    "page-flip": "^2.0.7"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.5.3",
+    "vite": "^8.3.4"
+  }
+}

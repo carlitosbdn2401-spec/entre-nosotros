@@ -1,0 +1,7 @@
+.ruleta-resultado.premio-puntos{border-color:#ffd45c;background:radial-gradient(circle at top,#6c4b12,#1b1017 75%);box-shadow:0 0 30px #ffd45c55}
+.ruleta-resultado.premio-romantico{border-color:#ff8fb8;background:radial-gradient(circle at top,#70203f,#1b1017 75%);box-shadow:0 0 30px #ff5caa55}
+.ruleta-resultado.premio-experiencia{border-color:#e9d09a;background:radial-gradient(circle at top,#51402b,#1b1017 75%);box-shadow:0 0 30px #e9d09a44}
+.ruleta-resultado.premio-picante{border-color:#ff654f;background:radial-gradient(circle at top,#721d25,#1b1017 75%);box-shadow:0 0 32px #ff3d3155}
+.ruleta-resultado.premio-secreto{border-color:#c35b91;background:radial-gradient(circle at top,#38112e,#09070d 80%);box-shadow:0 0 35px #b62b8555}
+.ruleta-resultado.premio-legendario{border-color:#ffe7a0;background:radial-gradient(circle at top,#80601c,#261526 75%);box-shadow:0 0 42px #ffd45c88}
+.ruleta-resultado.premio-puntos .icono-revelando{animation:premioMonedas 1.1s ease-out both}@keyframes premioMonedas{0%{opacity:0;transform:translateY(-30px) scale(.4)}70%{opacity:1;transform:translateY(4px) scale(1.2)}100%{opacity:1;transform:translateY(0) scale(1)}}
