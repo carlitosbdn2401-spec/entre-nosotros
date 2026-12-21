@@ -1451,6 +1451,41 @@ async function entrarAlLibro(destino) {
 
 
 
+function iniciarErudaDiario() {
+  if (window.eruda) {
+    window.eruda.show();
+    return;
+  }
+
+  if (window.__erudaDiarioCargando) return;
+  window.__erudaDiarioCargando = true;
+
+  const script = document.createElement("script");
+  script.src = "https://cdn.jsdelivr.net/npm/eruda";
+
+  script.onload = () => {
+    if (window.eruda) {
+      window.eruda.init();
+
+      // Si hemos salido del Diario mientras se descargaba, no mostrarlo.
+      if (!abierto || document.getElementById("diario")?.style.display === "none") {
+        window.eruda.hide();
+        return;
+      }
+
+      window.eruda.show();
+      console.log("Diagnóstico Eruda iniciado desde el Diario.");
+    }
+  };
+
+  script.onerror = () => {
+    window.__erudaDiarioCargando = false;
+    console.error("No se pudo cargar Eruda. Comprueba la conexión o el acceso al CDN.");
+  };
+
+  document.head.appendChild(script);
+}
+
 function prepararPortadaDiario() {
   const caja = document.getElementById("diario");
   const animacion = document.getElementById("diario-animacion");
@@ -1463,6 +1498,7 @@ function prepararPortadaDiario() {
 
   caja.style.display = "block";
   abierto = true;
+  iniciarErudaDiario();
   contenido.hidden = true;
 
   if (formulario) {
@@ -1500,6 +1536,12 @@ function prepararPortadaDiario() {
 
 function cerrarDiario(ocultarContenedor = false) {
   abierto = !ocultarContenedor;
+
+  // Ocultar el diagnóstico al abandonar la sección Diario.
+  if (ocultarContenedor && window.eruda) {
+    window.eruda.hide();
+  }
+
   generacion++;
   const caja = document.getElementById("diario");
   const video = document.querySelector("#diario-animacion video");
