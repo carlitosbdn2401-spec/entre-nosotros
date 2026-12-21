@@ -1,4 +1,3 @@
-import { PageFlip } from "page-flip";
 import { combinarEntradas, eliminarEntradaCompartida, compartirEntradaLocal, guardarReaccionDiario } from "./diario-sync.js";
 import { ponerTextoConIconos } from "./iconos-texto.js";
 import { auth } from "./firebase.js";
@@ -8,6 +7,7 @@ import {
 } from "./diario-editor-presentacion.js";
 
 import { crearEditorTextoNuevo } from "./diario-editor-texto-nuevo.js";
+import { PageFlip } from "page-flip";
 import {
   aplicarPosicionContenidoPlantilla,
   crearBotonesPlantilla,
@@ -36,9 +36,7 @@ const MIEMBROS = [
   "j1mbdehEbCansXpAl3Awwc5azcB3"
 ];
 
-let paginaActualDiario = 0;
-let pageFlipDiario = null;
-let preparacionIndiceDiario = null;
+let pageFlip = null;
 let timer = null;
 let abierto = false;
 let generacion = 0;
@@ -245,10 +243,7 @@ async function guardarFormularioDesdeBoton() {
   }
 }
 
-export async function volverIndice() {
-  indicePagina = 0;
-  navegacion = { tipo: "indice", numero: 0 };
-
+async function volverIndice() {
   if (formularioActivo) {
     if (guardandoFormulario) return;
     guardandoFormulario = true;
@@ -279,16 +274,23 @@ export async function volverIndice() {
 
   const animacion = document.getElementById("diario-animacion");
   const contenido = document.getElementById("diario-libro-contenido");
+  const formulario = document.getElementById("diario-formulario-contenido");
+  const video = document.querySelector("#diario-animacion video");
 
+  if (video) video.pause();
   if (animacion) animacion.hidden = true;
+  if (formulario) formulario.hidden = true;
+
   if (contenido) contenido.hidden = false;
 
-  if (pageFlipDiario && paginas.length) {
-    await reconstruirLibro({ tipo: "indice", numero: 0 });
+  navegacion = { tipo: "indice", numero: 0 };
+
+  if (pageFlip) {
+    pageFlip.flip(indicePagina);
+  } else {
+    console.error("No se puede volver al índice: el libro todavía no está creado.");
   }
 }
-
-
 
 function crearPortada() {
   const p = crearPagina("diario-portada");
@@ -301,119 +303,179 @@ function crearPortada() {
 
 function crearIndice() {
   const p = crearPagina("diario-pagina diario-indice");
+
+
+  p.style.cssText = `
+    position:relative;
+    box-sizing:border-box;
+    width:100%;
+    height:100%;
+    max-width:none;
+    min-height:0;
+    margin:0;
+    padding:0;
+    overflow:hidden;
+  `;
+p.style.backgroundImage = 'url("/assets/diario/fondo-aterciopelado-cereza.webp")';
+p.style.backgroundColor = "transparent";
+
   const img = document.createElement("img");
-  img.src = "/assets/diario/indice.png?v=20261124-6";
+  img.src = "/assets/diario-nuevo/In.png";
   img.alt = "Índice de nuestro diario";
-  img.style.cssText = "position:absolute;left:0;top:3px;width:100%;height:calc(100% - 3px);object-fit:fill;";
+  img.style.cssText = `
+    position:absolute;
+    left:0;
+    top:-120px;
+    display:block;
+    width:calc(100% + 5px);
+    height:calc(100% + 240px);
+    object-fit:fill;
+    pointer-events:none;
+  `;
   p.append(img);
 
-  const zonas = [
-    { tipo: "recuerdo", left: 15, top: 43, width: 40, height: 14 },
-    { tipo: "foto", left: 57, top: 43, width: 26, height: 14 },
-    { tipo: "mensaje", left: 15, top: 59, width: 40, height: 14 },
-    { tipo: "dedicatoria", left: 57, top: 59, width: 26, height: 14 }
-  ];
-
-  zonas.forEach(z => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "diario-zona";
-    b.setAttribute("aria-label", TITULOS[z.tipo]);
-    b.style.cssText = `
-      position:absolute;left:${z.left}%;top:${z.top}%;
-      width:${z.width}%;height:${z.height}%;
-      opacity:0;background:transparent;border:0;padding:0;
-      cursor:pointer;z-index:5;
+  function crearZona(nombre, izquierda, arriba, ancho, alto, accion) {
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.setAttribute("aria-label", nombre);
+    boton.title = nombre;
+    boton.className = "diario-zona";
+    boton.textContent = nombre;
+    boton.style.cssText = `
+      position:absolute;
+      left:calc(50% + ${(izquierda / 848) * 100}%);
+      top:calc(50% + ${(arriba / 1264) * 100}%);
+      width:${(ancho / 848) * 100}%;
+      height:${(alto / 1264) * 100}%;
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      border:0 !important;
+      border-radius:6px;
+      background:transparent !important;
+      box-shadow:none;
+      color:transparent !important;
+      font-size:0 !important;
+      font-weight:bold;
+      text-align:center;
+      opacity:1;
+      z-index:20;
+      cursor:pointer;
+      touch-action:manipulation;
+      -webkit-tap-highlight-color:transparent;
     `;
-    b.addEventListener("click", () => abrirApartado(z.tipo));
-    p.append(b);
-  });
+    boton.onclick = accion;
+    p.append(boton);
+  }
+
+  crearZona("Añadir recuerdos", -233, -189, 200, 190,
+    () => abrirApartado("recuerdo"));
+
+  crearZona("Añadir fotografía", -5, -188, 200, 190,
+    () => abrirApartado("foto"));
+
+  crearZona("Añadir mensajes", -233, 15, 200, 190,
+    () => abrirApartado("mensaje"));
+
+  crearZona("Añadir dedicatoria", -5, 15, 200, 190,
+    () => abrirApartado("dedicatoria"));
+
+  crearZona("Cerrar Diario", -62, 415, 147, 147,
+    () => cerrarDiario(false));
+
+  const botonCerrar = p.querySelector('button[aria-label="Cerrar Diario"]');
+  if (botonCerrar) {
+    botonCerrar.style.setProperty("width", (147 / 848 * 100) + "%", "important");
+  }
 
   return p;
 }
+async function seleccionarFotoDiariaAleatoria(todas) {
+  const candidatas = todas.filter(entrada =>
+    entrada.tipo === "foto" && (entrada.fotoData || entrada.foto)
+  );
 
-async function obtenerFotoDiaria(todas) {
-  const candidatas = [];
+  const verticales = [];
 
-  for (const entrada of todas) {
-    const fuente = entrada.fotoData || entrada.foto;
-    if (!fuente) continue;
-
-    let src = fuente;
-    if (fuente instanceof Blob) {
-      src = URL.createObjectURL(fuente);
-      urlsFotos.push(src);
-    }
-
-    const vertical = await new Promise(resolve => {
-      const imagen = new Image();
-      imagen.onload = () => resolve(imagen.naturalHeight > imagen.naturalWidth);
-      imagen.onerror = () => resolve(false);
-      imagen.src = src;
-    });
-
-    if (vertical) {
-      candidatas.push({
-        id: String(entrada.cloudId || entrada.id || entrada.creadoMs || fechaEntrada(entrada)),
-        src
-      });
+  for (const entrada of candidatas) {
+    if (await detectarOrientacionEntrada(entrada)) {
+      verticales.push(entrada);
     }
   }
 
-  if (!candidatas.length) return "/assets/diario/foto-diaria.jpg";
+  if (!verticales.length) return null;
 
-  candidatas.sort((a, b) => a.id.localeCompare(b.id));
-
-  const hoy = new Date();
-  const claveDia = [
-    hoy.getFullYear(),
-    String(hoy.getMonth() + 1).padStart(2, "0"),
-    String(hoy.getDate()).padStart(2, "0")
-  ].join("-");
-
-  const clave = "diario-foto-diaria-" + claveDia;
-  const guardada = localStorage.getItem(clave);
-  let elegida = candidatas.find(foto => foto.id === guardada);
-
-  if (!elegida) {
-    let semilla = 0;
-    for (const caracter of claveDia) {
-      semilla = (semilla * 31 + caracter.charCodeAt(0)) >>> 0;
-    }
-    elegida = candidatas[semilla % candidatas.length];
-    localStorage.setItem(clave, elegida.id);
-  }
-
-  return elegida.src;
+  return verticales[Math.floor(Math.random() * verticales.length)];
 }
 
 function crearPresentacion(fotoDiaria) {
   const p = crearPagina("diario-pagina diario-presentacion");
 
-  const composicion = document.createElement("div");
-  composicion.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;";
-
   const fondo = document.createElement("img");
-  fondo.src = "/assets/diario/Fd1.png";
+  fondo.src = "/assets/diario-nuevo/Fodi.png";
   fondo.alt = "";
-  fondo.style.cssText = "position:absolute;left:0;top:-2px;width:100%;height:calc(100% + 12px);object-fit:fill;display:block;";
-  composicion.append(fondo);
+  fondo.style.cssText = `
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:calc(100% + 15px);
+    object-fit:fill;
+    display:block;
+    pointer-events:none;
+  `;
+  p.append(fondo);
 
-  const img = document.createElement("img");
-  img.src = fotoDiaria || "/assets/diario/foto-diaria.jpg";
-  img.alt = "Página de presentación de nuestro diario";
-  img.style.cssText = 'display:block;position:absolute;left:14%;top:calc(28% + 10px);width:72%;height:calc(62% - 10px);max-width:none;object-fit:contain;margin:0;transform:scale(.96);transform-origin:center bottom;';
-  composicion.append(img);
+  if (fotoDiaria) {
+    const fuente = fotoDiaria.fotoData || fotoDiaria.foto;
+    let src = fuente;
+
+    if (fuente instanceof Blob) {
+      src = URL.createObjectURL(fuente);
+      urlsFotos.push(src);
+    }
+
+    const fotografia = document.createElement("img");
+    fotografia.src = src;
+    fotografia.alt = "Fotografía diaria aleatoria";
+    fotografia.style.cssText = `
+      position:absolute;
+      left:25%;
+      top:29%;
+      width:52%;
+      height:60%;
+      object-fit:cover;
+      object-position:center;
+      clip-path:inset(3px 7px 0 0);
+      display:block;
+      z-index:1;
+      pointer-events:none;
+    `;
+    p.append(fotografia);
+  }
 
   const marco = document.createElement("img");
-  marco.src = "/assets/diario/Pp.png";
-  marco.alt = "";
-  marco.style.cssText = 'display:block;position:absolute;left:14%;top:calc(24% + 25px);width:72%;height:calc(70% - 30px);max-width:none;object-fit:fill;pointer-events:none;z-index:2;margin:0';
-  composicion.append(marco);
+  marco.src = "/assets/diario-nuevo/Pp.png";
+  marco.alt = "Marco de la fotografía diaria";
+  marco.style.cssText = `
+    position:absolute;
+    top:130px;
+    left:50%;
+    transform:translateX(-50%);
+    width:auto;
+    height:auto;
+    max-width:100%;
+    max-height:calc(100% - 170px);
+    object-fit:contain;
+    display:block;
+    z-index:2;
+    pointer-events:none;
+  `;
+  p.append(marco);
 
-  p.append(composicion);
   return p;
 }
+
 function fotoEntrada(entrada, contenedor, plantilla) {
   const fuente = entrada.fotoData || entrada.foto;
   if (!fuente) return;
@@ -437,9 +499,9 @@ function fotoEntrada(entrada, contenedor, plantilla) {
   marco.className = "diario-foto-marco";
   marco.style.cssText =
     "position:absolute;left:calc(" + (posicion.x / 848 * 100) + "% + " + desplazamientoX + "px" + (esVertical ? "" : " - 6px") + ");" +
-    "top:calc(" + (posicion.y / 1264 * 100) + "% + " + (desplazamientoY + (esVertical ? (plantilla === "recuerdoVertical" ? 8 : 12) : 5)) + "px);" +
+    "top:calc(" + (posicion.y / 1264 * 100) + "% + " + (desplazamientoY + (esVertical ? 12 : 5)) + "px);" +
     "width:" + (esVertical ? (posicion.ancho / 848 * 100) + "%" : plantilla === "recuerdo" ? "calc(" + (posicion.ancho / 848 * 100) + "% + 1px)" : "calc(" + (posicion.ancho / 848 * 100) + "% + 8px)") + ";" +
-    "height:" + (esVertical ? "calc(" + (posicion.alto / 1264 * 100) + "% - " + (plantilla === "recuerdoVertical" ? 6 : 10) + "px)" : plantilla === "recuerdo" ? "calc(" + (posicion.alto / 1264 * 100) + "% - 2px)" : "calc(" + (posicion.alto / 1264 * 100) + "% + 3px)") + ";" +
+    "height:" + (esVertical ? "calc(" + (posicion.alto / 1264 * 100) + "% - 10px)" : plantilla === "recuerdo" ? "calc(" + (posicion.alto / 1264 * 100) + "% - 2px)" : "calc(" + (posicion.alto / 1264 * 100) + "% + 3px)") + ";" +
     "overflow:visible;z-index:2147483646;pointer-events:none;margin:0;padding:0;";
 
   const img = document.createElement("img");
@@ -653,7 +715,7 @@ function colocarReaccionesEnCapa(p) {
     (paginaRect.height * 0.0554) + "px",
     "important"
   );
-  zona.style.setProperty("z-index", "5", "important");
+  zona.style.setProperty("z-index", "2147483647", "important");
   zona.style.setProperty("transform", "none", "important");
   zona.style.setProperty("visibility", "visible", "important");
 
@@ -670,11 +732,14 @@ function colocarReaccionesEnCapa(p) {
 function colocarReaccionesPaginasVisibles(indice) {
   requestAnimationFrame(() => {
     colocarReaccionesEnCapa(paginas[indice]);
+    colocarReaccionesEnCapa(paginas[indice + 1]);
   });
 }
 
 window.addEventListener("resize", () => {
-  colocarReaccionesPaginasVisibles(paginaActualDiario);
+  colocarReaccionesPaginasVisibles(
+    pageFlip?.getCurrentPageIndex?.() ?? 0
+  );
 });
 
 function crearContenidoEntrada(p, entrada, tipo, plantilla) {
@@ -824,9 +889,6 @@ function crearContenidoEntrada(p, entrada, tipo, plantilla) {
         try {
           await borrarEntrada(entrada);
           await reconstruirLibro({ tipo: navegacion.tipo, numero: 0 });
-          if (pageFlipDiario) {
-            pageFlipDiario.turnToPage(0);
-          }
         } catch (error) {
           console.error("Error al eliminar la entrada:", error);
           alert("No se ha podido eliminar la entrada.");
@@ -846,9 +908,6 @@ function crearContenidoEntrada(p, entrada, tipo, plantilla) {
     try {
       await borrarEntrada(entrada);
       await reconstruirLibro({ tipo: navegacion.tipo, numero: 0 });
-          if (pageFlipDiario) {
-            pageFlipDiario.turnToPage(0);
-          }
     } catch (error) {
       console.error("Error al eliminar la entrada:", error);
       alert("No se ha podido eliminar la entrada.");
@@ -899,7 +958,6 @@ async function crearPaginaEntrada(entrada, tipo) {
 
   aplicarAjustePlantilla(p, tipo);
   crearContenidoEntrada(p, entrada, tipo, clavePlantilla);
-
   return p;
 }
 
@@ -1138,7 +1196,7 @@ function crearFormulario(tipo) {
           );
           vista.style.setProperty(
             "top",
-            `calc(${posicionDiario.y / 1264 * 100}% + ${desplazamientoY + (plantillaActiva === "recuerdoVertical" ? 8 : esVerticalPlantilla ? 12 : 5)}px)`,
+            `calc(${posicionDiario.y / 1264 * 100}% + ${desplazamientoY + (esVerticalPlantilla ? 12 : 5)}px)`,
             "important"
           );
           vista.style.setProperty(
@@ -1151,7 +1209,7 @@ function crearFormulario(tipo) {
           vista.style.setProperty(
             "height",
             esVerticalPlantilla
-              ? `calc(${posicionDiario.alto / 1264 * 100}% - ${plantillaActiva === "recuerdoVertical" ? 6 : 10}px)`
+              ? `calc(${posicionDiario.alto / 1264 * 100}% - 10px)`
               : `calc(${posicionDiario.alto / 1264 * 100}% + ${plantillaActiva === "recuerdo" ? -2 : 3}px)`,
             "important"
           );
@@ -1235,7 +1293,7 @@ async function construirPaginas() {
   const todas = await entradas();
 
   crearIndice();
-  const fotoDiaria = await obtenerFotoDiaria(todas);
+  const fotoDiaria = await seleccionarFotoDiariaAleatoria(todas);
   crearPresentacion(fotoDiaria);
 
   const inicioHistoria = paginas.length;
@@ -1251,170 +1309,113 @@ async function construirPaginas() {
   paginasApartados.historia = inicioHistoria;
 }
 
-
-async function precargarImagenesDiario(paginasPreparadas) {
-  const imagenes = new Set();
-  const fondos = new Set();
-
-  for (const pagina of paginasPreparadas) {
-    const elementos = [pagina, ...pagina.querySelectorAll("*")];
-
-    for (const elemento of elementos) {
-      if (elemento instanceof HTMLImageElement) {
-        const fuente = elemento.currentSrc || elemento.src;
-        if (fuente) imagenes.add(fuente);
-      }
-
-      const fondo = window.getComputedStyle(elemento).backgroundImage;
-      if (!fondo || fondo === "none") continue;
-
-      const expresion = /url\((?:"|')?([^"')]+)(?:"|')?\)/g;
-      let coincidencia;
-
-      while ((coincidencia = expresion.exec(fondo)) !== null) {
-        if (coincidencia[1]) fondos.add(coincidencia[1]);
-      }
-    }
-  }
-
-  await Promise.all([
-    ...Array.from(imagenes, async fuente => {
-      const imagen = new Image();
-      imagen.src = fuente;
-
-      if (typeof imagen.decode === "function") {
-        await imagen.decode().catch(() => {});
-      }
-    }),
-
-    ...Array.from(fondos, async fuente => {
-      const imagen = new Image();
-      imagen.src = fuente;
-
-      if (typeof imagen.decode === "function") {
-        await imagen.decode().catch(() => {});
-      }
-    })
-  ]);
-
-  console.info(
-    "Diario: imágenes preparadas para el visor:",
-    { fotografias: imagenes.size, fondos: fondos.size }
-  );
-}
-
-function sincronizarPaginaPageFlip(indice) {
-  if (!paginas.length) return;
-
-  paginaActualDiario = Math.max(0, Math.min(indice, paginas.length - 1));
-
-  seleccionarPaginaEditorPlantillas(paginaActualDiario);
-  colocarReaccionesPaginasVisibles(paginaActualDiario);
-
-  if (paginaActualDiario === indicePagina) {
-    navegacion = { tipo: "indice", numero: 0 };
-  } else if (paginaActualDiario === indicePagina + 1) {
-    navegacion = { tipo: "presentacion", numero: 0 };
-  } else if (paginaActualDiario >= paginasApartados.historia) {
-    navegacion = {
-      tipo: "historia",
-      numero: paginaActualDiario - paginasApartados.historia
-    };
-  }
-
-}
-
-function mostrarPaginaDiario(indice) {
-  if (!pageFlipDiario || !paginas.length) return;
-
-  const destino = Math.max(0, Math.min(indice, paginas.length - 1));
-  pageFlipDiario.turnToPage(destino);
-}
-
 async function reconstruirLibro(destino = navegacion) {
-  const elemento = document.getElementById("diario-paginas-estaticas");
-  const contenedor = document.getElementById("diario-pagina-actual");
-  if (!elemento || !contenedor) return;
+  const elemento = document.getElementById("diario-pageflip");
+  if (!elemento) return;
 
   iniciarEditorPlantillas(elemento.parentElement);
 
+  const numeroAnterior = pageFlip?.getCurrentPageIndex?.() ?? 0;
   const urlsAnteriores = urlsFotos;
   urlsFotos = [];
 
   await construirPaginas();
-  await precargarImagenesDiario(paginas);
 
-  const padreContenedor = contenedor.parentElement;
-  const siguienteContenedor = contenedor.nextSibling;
-
-  if (pageFlipDiario) {
-    const instanciaAnterior = pageFlipDiario;
-    pageFlipDiario = null;
-    instanciaAnterior.destroy();
-
-    if (!contenedor.isConnected && padreContenedor) {
-      padreContenedor.insertBefore(
-        contenedor,
-        siguienteContenedor && siguienteContenedor.parentNode === padreContenedor
-          ? siguienteContenedor
-          : null
-      );
+  if (pageFlip) {
+    if (typeof pageFlip.updateFromHtml !== "function") {
+      urlsFotos.forEach(url => URL.revokeObjectURL(url));
+      urlsFotos = urlsAnteriores;
+      throw new Error("Esta versión de PageFlip no permite actualizar las páginas.");
     }
+    pageFlip.updateFromHtml(paginas);
+    seleccionarPaginaEditorPlantillas(
+      pageFlip.getCurrentPageIndex?.() ?? 0
+    );
+    colocarReaccionesPaginasVisibles(
+      pageFlip.getCurrentPageIndex?.() ?? 0
+    );
+    urlsAnteriores.forEach(url => URL.revokeObjectURL(url));
+  } else {
+    elemento.replaceChildren();
+    paginas.forEach(pagina => elemento.append(pagina));
+
+    pageFlip = new PageFlip(elemento, {
+      width: 848, height: 1264, size: "stretch",
+      minWidth: 240, maxWidth: 848,
+      minHeight: 358, maxHeight: 1264,
+      showCover: false, usePortrait: true,
+      drawShadow: true, maxShadowOpacity: 0.5,
+      flippingTime: 3000, mobileScrollSupport: false,
+      useMouseEvents: true, showPageCorners: false,
+      disableFlipByClick: false, swipeDistance: 20, startPage: 0
+    });
+
+    pageFlip.loadFromHTML(elemento.querySelectorAll(".page"));
+
+    // PAGEFLIP: completar el giro al soltar, en ambas direcciones.
+    {
+      const controlador = pageFlip.flipController;
+
+      if (
+        !controlador ||
+        typeof controlador.getCalculation !== "function" ||
+        typeof controlador.animateFlippingTo !== "function" ||
+        !controlador.render
+      ) {
+        throw new Error("No se ha podido acceder al controlador interno de PageFlip del diario.");
+      }
+
+      controlador.stopMove = function () {
+        const calculo = this.getCalculation();
+        if (!calculo) return;
+
+        const posicion = calculo.getPosition();
+        const rect = this.render.getRect();
+        const y = calculo.getCorner() === "bottom" ? rect.height : 0;
+
+        if (posicion.x <= 0) {
+          this.animateFlippingTo(posicion, { x: -rect.pageWidth, y }, true);
+        } else {
+          this.animateFlippingTo(posicion, { x: rect.pageWidth, y }, false);
+        }
+      };
+    }
+    colocarReaccionesPaginasVisibles(0);
+
+    pageFlip.on("flip", evento => {
+      const actual = evento.data;
+      seleccionarPaginaEditorPlantillas(actual);
+      colocarReaccionesPaginasVisibles(actual);
+      if (actual === indicePagina) {
+        navegacion = { tipo: "indice", numero: 0 };
+      } else if (actual === indicePagina + 1) {
+        navegacion = { tipo: "presentacion", numero: 0 };
+      } else if (actual >= paginasApartados.historia) {
+        navegacion = { tipo: "historia", numero: actual - paginasApartados.historia };
+      }
+    });
   }
 
-  const destinoPagina =
-    destino?.tipo === "indice" ? indicePagina :
+  const destinoPagina = destino?.tipo === "indice" ? indicePagina :
     destino?.tipo === "presentacion" ? indicePagina + 1 :
-    destino?.tipo === "historia"
-      ? paginasApartados.historia + (destino.numero || 0)
-      : indicePagina;
+    destino?.tipo === "historia" ? paginasApartados.historia + (destino.numero || 0) :
+    paginasApartados.historia;
 
-  const paginaObjetivo = Math.min(
-    Math.max(0, destinoPagina),
-    Math.max(0, paginas.length - 1)
-  );
-
-  contenedor.replaceChildren(...paginas);
-
-  await new Promise(resolve =>
-    requestAnimationFrame(() => requestAnimationFrame(resolve))
-  );
-
-  const anchoVista = Math.max(1, Math.round(contenedor.clientWidth));
-  const altoVista = Math.max(1, Math.round(contenedor.clientHeight));
-
-  pageFlipDiario = new PageFlip(contenedor, {
-    width: anchoVista,
-    height: altoVista,
-    size: "stretch",
-    minWidth: Math.floor(anchoVista / 2) + 1,
-    maxWidth: anchoVista,
-    minHeight: 1,
-    maxHeight: altoVista,
-    startPage: paginaObjetivo,
-    flippingTime: 2000,
-    usePortrait: true,
-    showCover: false,
-    showPageCorners: false,
-    disableFlipByClick: true,
-    mobileScrollSupport: false,
-    useMouseEvents: true,
-    swipeDistance: 20,
-    maxShadowOpacity: 0.5
+  requestAnimationFrame(() => {
+    const instancia = pageFlip;
+    if (!instancia) return;
+    const maximo = Math.max(0, paginas.length - 1);
+    instancia.turnToPage(Math.min(destinoPagina ?? numeroAnterior, maximo));
+    seleccionarPaginaEditorPlantillas(
+      instancia.getCurrentPageIndex?.() ?? 0
+    );
+    if (destino?.pasarPagina) {
+      setTimeout(() => {
+        if (pageFlip === instancia) instancia.flipNext();
+      }, 80);
+    }
   });
-
-  pageFlipDiario.loadFromHTML(contenedor.querySelectorAll(".page"));
-
-  pageFlipDiario.on("flip", evento => {
-    sincronizarPaginaPageFlip(evento.data);
-  });
-
-  paginaActualDiario = paginaObjetivo;
-  sincronizarPaginaPageFlip(paginaObjetivo);
-
-  urlsAnteriores.forEach(url => URL.revokeObjectURL(url));
 }
-
 function abrirApartado(tipo) {
   if (!TIPOS.includes(tipo) || !abierto) return;
   const formulario = document.getElementById("diario-formulario-contenido");
@@ -1448,78 +1449,73 @@ async function entrarAlLibro(destino) {
   await reconstruirLibro(destino);
 }
 
+
+
 function prepararPortadaDiario() {
   const caja = document.getElementById("diario");
   const animacion = document.getElementById("diario-animacion");
   const contenido = document.getElementById("diario-libro-contenido");
   const formulario = document.getElementById("diario-formulario-contenido");
   const video = animacion?.querySelector("video");
-  const boton = document.getElementById("diario-abrir-candado");
-  if (!caja || !animacion || !contenido || !video || !boton) return;
+  const indice = document.getElementById("diario-indice-entrada");
+
+  if (!caja || !animacion || !contenido || !video || !indice) return;
 
   caja.style.display = "block";
   abierto = true;
-  contenido.hidden = false;
-  if (formulario) { formulario.hidden = true; formulario.replaceChildren(); }
+  contenido.hidden = true;
+
+  if (formulario) {
+    formulario.hidden = true;
+    formulario.replaceChildren();
+  }
+
   formularioActivo = false;
   animacion.hidden = false;
+  indice.hidden = false;
+  video.hidden = false;
 
   video.pause();
   video.currentTime = 0;
   video.onended = null;
-  boton.hidden = false;
 
-  if (!boton.dataset.conectado) {
-    boton.dataset.conectado = "1";
-    boton.addEventListener("click", () => {
-      if (!abierto) return;
-      boton.hidden = true;
-      video.currentTime = 0;
+  if (!video.dataset.reproduccionConectada) {
+    video.dataset.reproduccionConectada = "1";
+    video.addEventListener("click", () => {
+      if (!abierto || video.ended) return;
       video.play().catch(error => {
         console.error("No se pudo reproducir la apertura del Diario:", error);
-        boton.hidden = false;
       });
     });
   }
 
-  video.onended = async () => {
+  video.onended = () => {
     if (!abierto) return;
     video.pause();
-
-    try {
-      if (!abierto) return;
-
-      animacion.hidden = true;
-      contenido.hidden = false;
-
-      await reconstruirLibro({ tipo: "indice", numero: 0 });
-      if (!abierto) return;
-
-      indicePagina = 0;
-      navegacion = { tipo: "indice", numero: 0 };
-      animacion.hidden = true;
-      contenido.hidden = false;
-
-      if (pageFlipDiario && paginas.length) {
-        mostrarPaginaDiario(0);
-      }
-    } catch (error) {
-      console.error("No se pudo mostrar el índice del Diario:", error);
-    }
+    video.hidden = true;
+    entrarAlLibro({ tipo: "indice", numero: 0 });
   };
 }
 
-function cerrarDiario() {
-  abierto = false;
+function cerrarDiario(ocultarContenedor = false) {
+  abierto = !ocultarContenedor;
   generacion++;
   const caja = document.getElementById("diario");
   const video = document.querySelector("#diario-animacion video");
-  const boton = document.getElementById("diario-abrir-candado");
+  const indice = document.getElementById("diario-indice-entrada");
   const contenido = document.getElementById("diario-libro-contenido");
   const formulario = document.getElementById("diario-formulario-contenido");
 
-  if (video) { video.pause(); video.currentTime = 0; video.onended = null; }
-  if (boton) boton.hidden = false;
+  const animacion = document.getElementById("diario-animacion");
+
+  if (video) {
+    video.pause();
+    video.onended = null;
+    video.currentTime = 0;
+    video.hidden = false;
+  }
+  if (animacion) animacion.hidden = false;
+  if (indice) indice.hidden = false;
   if (contenido) contenido.hidden = true;
   if (formulario) { formulario.hidden = true; formulario.replaceChildren(); }
   formularioActivo = false;
@@ -1529,12 +1525,13 @@ function cerrarDiario() {
   datosFormulario = null;
   guardandoFormulario = false;
 
-  if (caja) caja.style.display = "none";
+  // Se conserva PageFlip y sus fotografías para reutilizarlos al volver.
+  // Al cerrar el libro, el vídeo queda visible y preparado para reproducirse.
+  if (caja) caja.style.display = ocultarContenedor ? "none" : "block";
 }
-window.addEventListener("diario-sincronizado", evento => {
+window.addEventListener("diario-sincronizado", () => {
   const contenido = document.getElementById("diario-libro-contenido");
-  if (!abierto || formularioActivo || contenido?.hidden) return;
-  if (evento.detail?.soloReacciones) return;
+  if (!abierto || formularioActivo || contenido?.hidden || !pageFlip) return;
 
   reconstruirLibro(navegacion).catch(error => {
     console.error("No se pudo actualizar el Diario tras sincronizar:", error);
@@ -1543,7 +1540,7 @@ window.addEventListener("diario-sincronizado", evento => {
 
 document.addEventListener("vista-cambiada", evento => {
   if (evento.detail?.nombre === "diario") prepararPortadaDiario();
-  else cerrarDiario();
+  else cerrarDiario(true);
 });
 
 window.diario = function(forzarAbrir = false) {

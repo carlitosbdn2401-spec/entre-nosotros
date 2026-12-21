@@ -17,10 +17,11 @@ export function distribuirGaleriaNueva(
   altoDisponible,
   anchoDisponible,
   inicioX = MARGEN_IZQUIERDO,
-  inicioY = 151
+  inicioY = 151,
+  desplazamientoY = 0
 ) {
   const paginas = [[]];
-  const limiteDerecho = ANCHO_PAGINA - MARGEN_DERECHO;
+  const limiteDerecho = Math.min(ANCHO_PAGINA, Number(anchoDisponible) || ANCHO_PAGINA) - MARGEN_DERECHO;
   const limiteInferior = inicioY + altoDisponible;
   const anchoUtil = limiteDerecho - inicioX;
 
@@ -74,51 +75,26 @@ export function distribuirGaleriaNueva(
     return permitido && anchoTotal <= anchoUtil;
   }
 
-  // Localiza la fotografía inmediatamente superior en la misma
-  // zona horizontal. No utiliza el borde global de la fila.
-  function buscarFotoSuperior(x, w, posiciones) {
-    const centro = x + w / 2;
-    const derecha = x + w;
-    const candidatas = [];
+  // Calcula la posición inferior de TODAS las fotografías
+  // que coinciden horizontalmente con la nueva tarjeta.
+  // Así ninguna puede quedar solapada por una colocación parcial.
+  function calcularY(x, w, posiciones) {
+    let bordeInferior = inicioY;
 
     for (const anterior of posiciones) {
       const solapamiento =
-        Math.min(derecha, anterior.x + anterior.w) -
+        Math.min(x + w, anterior.x + anterior.w) -
         Math.max(x, anterior.x);
 
-      if (solapamiento <= 0) continue;
-
-      candidatas.push({
-        foto: anterior,
-        contieneCentro:
-          centro >= anterior.x &&
-          centro <= anterior.x + anterior.w,
-        solapamiento
-      });
+      if (solapamiento > 0) {
+        bordeInferior = Math.max(
+          bordeInferior,
+          anterior.y + anterior.h + SEPARACION
+        );
+      }
     }
 
-    if (!candidatas.length) return null;
-
-    const centrales = candidatas.filter(c => c.contieneCentro);
-    const grupo = centrales.length ? centrales : candidatas;
-
-    grupo.sort((a, b) => {
-      if (!centrales.length && b.solapamiento !== a.solapamiento) {
-        return b.solapamiento - a.solapamiento;
-      }
-
-      return (b.foto.y + b.foto.h) - (a.foto.y + a.foto.h);
-    });
-
-    return grupo[0].foto;
-  }
-
-  function calcularY(x, w, posiciones) {
-    const superior = buscarFotoSuperior(x, w, posiciones);
-
-    return superior
-      ? superior.y + superior.h + SEPARACION
-      : inicioY;
+    return bordeInferior;
   }
 
   // Zona protegida del Índice.
@@ -132,10 +108,12 @@ export function distribuirGaleriaNueva(
   let fotosDerechaIndice = [];
 
   function invadeIndice(x, y, w, h) {
+    const arriba = y + desplazamientoY;
+
     return x < zonaIndice.x + zonaIndice.w &&
       x + w > zonaIndice.x &&
-      y < zonaIndice.y + zonaIndice.h &&
-      y + h > zonaIndice.y;
+      arriba < zonaIndice.y + zonaIndice.h &&
+      arriba + h > zonaIndice.y;
   }
 
   function colisionConFoto(x, y, w, h, posiciones) {
@@ -150,7 +128,7 @@ export function distribuirGaleriaNueva(
   function cabeDerechaIndice(x, y, tamano) {
     return x >= zonaIndice.x + zonaIndice.w + SEPARACION &&
       x + tamano.w <= limiteDerecho &&
-      y + tamano.h <= limiteInferior &&
+      y + desplazamientoY + tamano.h <= limiteInferior &&
       !colisionConFoto(x, y, tamano.w, tamano.h, paginas[pagina]);
   }
 
@@ -211,7 +189,7 @@ export function distribuirGaleriaNueva(
           x = inicioX;
           y = inicioY;
         }
-      } else if (y + tamano.h > limiteInferior) {
+      } else if (y + desplazamientoY + tamano.h > limiteInferior) {
         nuevaPagina();
         fotosDerechaIndice = [];
         x = inicioX;

@@ -2911,7 +2911,6 @@ img[src*="/nuestra-historia/Titulo.png"] {
 #accesoFirebase,
 section.sobre[data-vista='retos'],
 section.sobre[data-vista='diario'],
-#diario-libro-contenido,
 #pantalla-ruleta,
 #pantalla-ruleta .ruleta-premios-marco,
 #pantalla-ruleta .ruleta-aviso,
@@ -3706,6 +3705,103 @@ section.sobre[data-vista="pregunta-diaria"] > button.boton-fondo-pregunta .texto
 }
 </style>
 
+
+<style id="ruleta-efectos-dinamicos">
+
+/* Aro exterior neón durante el giro */
+.ruleta-contenedor .ruleta-aro-neon {
+  position: absolute !important;
+  z-index: 7 !important;
+  left: calc(9.0741% + 5px) !important;
+  top: 50px !important;
+  width: calc(79.0741% - 10px) !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  transition: opacity .15s ease !important;
+}
+
+.ruleta-contenedor.girando .ruleta-aro-neon {
+  opacity: 1 !important;
+}
+
+.ruleta-contenedor.luz-rosa .ruleta-aro-neon {
+  border: 3px solid #ff38a8 !important;
+  box-shadow:
+    0 0 5px #ff38a8,
+    0 0 12px #ff38a8,
+    0 0 23px rgba(255, 35, 155, .85),
+    inset 0 0 5px rgba(255, 35, 155, .35) !important;
+}
+
+.ruleta-contenedor.luz-negra .ruleta-aro-neon {
+  border: 3px solid #100811 !important;
+  box-shadow:
+    0 0 4px #ffb4df,
+    0 0 9px rgba(255, 75, 175, .8),
+    0 0 19px rgba(0, 0, 0, .95),
+    inset 0 0 5px #000 !important;
+}
+
+/* Solo el contorno del gajo que ha ganado */
+.ruleta-disco .ruleta-gajo-ganador {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+  z-index: 3 !important;
+}
+
+.ruleta-gajo-ganador-borde {
+  fill: none !important;
+  stroke: #ff45b4 !important;
+  stroke-width: 1.15 !important;
+  stroke-linejoin: round !important;
+  filter:
+    drop-shadow(0 0 1.5px #fff)
+    drop-shadow(0 0 4px #ff36a8)
+    drop-shadow(0 0 8px #ff36a8) !important;
+  vector-effect: non-scaling-stroke !important;
+}
+
+/* Destello del aro exterior: plateado para legendario */
+.ruleta-contenedor.premio-legendario::after {
+  animation: ruletaAroPlateado .32s ease-in-out infinite alternate !important;
+}
+
+@keyframes ruletaAroPlateado {
+  from {
+    opacity: .72;
+    filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 11px #cbd8e8);
+  }
+  to {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px #fff) drop-shadow(0 0 25px #dceaff) drop-shadow(0 0 34px #fff);
+  }
+}
+
+/* Destello del aro exterior: dorado para secreto */
+.ruleta-contenedor.premio-secreto::after {
+  animation: ruletaAroDorado .32s ease-in-out infinite alternate !important;
+}
+
+@keyframes ruletaAroDorado {
+  from {
+    opacity: .72;
+    filter: drop-shadow(0 0 5px #ffd45c) drop-shadow(0 0 11px #b87912);
+  }
+  to {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px #fff0a0) drop-shadow(0 0 25px #ffc52e) drop-shadow(0 0 34px #ffdf75);
+  }
+}
+
+</style>
+
 </head>
 <body>
   <main class="app">
@@ -4290,13 +4386,13 @@ section.sobre[data-vista="pregunta-diaria"] > button.boton-fondo-pregunta .texto
 
 <div id="diario" class="diario-libro" style="display:none">
 <div id="diario-animacion">
-  <video src="/assets/diario/Vc1.webm" muted playsinline preload="auto" aria-label="Apertura de nuestro diario"></video>
-<button type="button" id="diario-abrir-candado" aria-label="Entrar al Diario">ENTRAR AL DIARIO</button>
+  <video src="/assets/diario-nuevo/Di1.webm" muted playsinline preload="metadata"
+    aria-label="Apertura de nuestro diario"></video>
+  <img id="diario-indice-entrada" src="/assets/diario-nuevo/In.png"
+    alt="Índice de nuestro diario">
 </div>
 <div id="diario-libro-contenido" hidden>
-<div id="diario-paginas-estaticas">
-  <div id="diario-pagina-actual"></div>
-</div>
+<div id="diario-pageflip"></div>
 </div>
 <div id="diario-formulario-contenido" hidden></div></div>
 
@@ -5378,7 +5474,6 @@ section.perfil[data-vista] {
 #accesoFirebase,
 section.sobre[data-vista='retos'],
 section.sobre[data-vista='diario'],
-#diario-libro-contenido,
 #pantalla-ruleta,
 #pantalla-ruleta .ruleta-aviso,
 #pantalla-ruleta .ruleta-leyenda > div,

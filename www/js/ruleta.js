@@ -20,6 +20,7 @@ let disponibles = 0;
 let rotacionActual = 0;
 let solicitudPendiente = null;
 const CLAVE_SOLICITUD_PENDIENTE = "entre-nosotros-ruleta-pendiente";
+const CLAVE_RACHA_ESPECIAL = "entre-nosotros-ruleta-sin-especial-v1";
 
 const premios = [
   {
@@ -296,6 +297,124 @@ function restaurarPremioActual() {
 
 restaurarPremioActual();
 
+
+let temporizadorLuzRuleta = null;
+let temporizadorAroPremio = null;
+
+function iniciarEfectosGiro(duracion) {
+  const contenedor = disco?.closest(".ruleta-contenedor");
+  if (!contenedor || !disco) return;
+
+  contenedor.querySelector(".ruleta-indicador-luz")?.remove();
+
+  let aro = contenedor.querySelector(".ruleta-aro-neon");
+  if (!aro) {
+    aro = document.createElement("div");
+    aro.className = "ruleta-aro-neon";
+    disco.insertAdjacentElement("afterend", aro);
+  }
+
+  contenedor.querySelector(".ruleta-gajo-ganador")?.remove();
+  contenedor.classList.remove(
+    "luz-rosa", "luz-negra", "gajo-ganador-visible"
+  );
+  contenedor.classList.add("girando");
+
+  window.clearTimeout(temporizadorLuzRuleta);
+  const inicio = performance.now();
+  let rosa = false;
+
+  function alternar() {
+    const transcurrido = performance.now() - inicio;
+    if (transcurrido >= duracion) return;
+
+    rosa = !rosa;
+    contenedor.classList.toggle("luz-rosa", rosa);
+    contenedor.classList.toggle("luz-negra", !rosa);
+
+    const progreso = Math.min(1, transcurrido / duracion);
+    const intervalo = Math.round(85 + 430 * progreso * progreso);
+    temporizadorLuzRuleta = window.setTimeout(alternar, intervalo);
+  }
+
+  alternar();
+}
+
+function mostrarBordeGajo(marca) {
+  const contenedor = disco?.closest(".ruleta-contenedor");
+  if (!contenedor || !disco || !marca) return;
+
+  disco.querySelector(".ruleta-gajo-ganador")?.remove();
+
+  const x = Number(marca.dataset.x);
+  const y = Number(marca.dataset.y);
+  const centro = (Math.atan2(x - 50, 50 - y) * 180 / Math.PI + 360) % 360;
+
+  function punto(grados, radio) {
+    const rad = grados * Math.PI / 180;
+    return [
+      50 + radio * Math.sin(rad),
+      50 - radio * Math.cos(rad)
+    ];
+  }
+
+  const a = punto(centro - 7.5, 49.2);
+  const b = punto(centro + 7.5, 49.2);
+  const interiorA = punto(centro - 7.5, 18.5);
+  const interiorB = punto(centro + 7.5, 18.5);
+
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("viewBox", "0 0 100 100");
+  svg.setAttribute("class", "ruleta-gajo-ganador");
+  svg.setAttribute("aria-hidden", "true");
+
+  const path = document.createElementNS(svgNS, "path");
+  path.setAttribute(
+    "d",
+    `M ${interiorA[0]} ${interiorA[1]} L ${a[0]} ${a[1]} A 49.2 49.2 0 0 1 ${b[0]} ${b[1]} L ${interiorB[0]} ${interiorB[1]} Z`
+  );
+  path.setAttribute("class", "ruleta-gajo-ganador-borde");
+  svg.appendChild(path);
+  disco.appendChild(svg);
+
+  contenedor.classList.add("gajo-ganador-visible");
+}
+
+function finalizarEfectosGiro() {
+  window.clearTimeout(temporizadorLuzRuleta);
+  const contenedor = disco?.closest(".ruleta-contenedor");
+  contenedor?.classList.remove("girando", "luz-rosa", "luz-negra");
+}
+
+function activarEfectoPremio(indice) {
+  const contenedor = disco?.closest(".ruleta-contenedor");
+  if (!contenedor || (indice !== 4 && indice !== 5)) return;
+
+  window.clearTimeout(temporizadorAroPremio);
+  contenedor.classList.remove("premio-secreto", "premio-legendario");
+
+  const secretoGanado = indice === 4;
+  const clase = secretoGanado ? "premio-secreto" : "premio-legendario";
+  const archivo = secretoGanado ? "./assets/Secre.mp3" : "./assets/Lege.mp3";
+
+  contenedor.classList.add(clase);
+
+  try {
+    const sonido = new Audio(archivo);
+    sonido.volume = 1;
+    sonido.play().catch(error => {
+      console.warn("No se pudo reproducir el sonido del premio:", error);
+    });
+  } catch (error) {
+    console.warn("No se pudo cargar el sonido del premio:", error);
+  }
+
+  temporizadorAroPremio = window.setTimeout(() => {
+    contenedor.classList.remove(clase);
+  }, 3800);
+}
+
 async function girarRuleta() {
   if (girando || !estadoValido || (!MODO_PRUEBAS_RULETA && disponibles <= 0)) return;
 
@@ -325,12 +444,23 @@ async function girarRuleta() {
     let datos;
 
     if (MODO_PRUEBAS_RULETA) {
-      let sorteo = Math.random() * 100;
-      let indicePremio = pesos.findIndex(peso => {
-        sorteo -= peso;
-        return sorteo < 0;
-      });
-      if (indicePremio < 0) indicePremio = pesos.length - 1;
+      let contador = Number(localStorage.getItem(CLAVE_RACHA_ESPECIAL)) || 0;
+      let indicePremio;
+
+      if (contador >= 6) {
+        indicePremio = Math.random() < 0.5 ? 4 : 5;
+      } else {
+        let sorteo = Math.random() * 100;
+        indicePremio = pesos.findIndex(peso => {
+          sorteo -= peso;
+          return sorteo < 0;
+        });
+        if (indicePremio < 0) indicePremio = pesos.length - 1;
+      }
+
+      const especial = indicePremio === 4 || indicePremio === 5;
+      localStorage.setItem(CLAVE_RACHA_ESPECIAL, especial ? "0" : String(contador + 1));
+
       datos = { premio: premios[indicePremio].nombre, disponibles: Infinity };
     } else {
       const usuario = auth.currentUser;
@@ -342,10 +472,14 @@ async function girarRuleta() {
       const valores = Object.fromEntries(partes.map(parte => [parte.type, parte.value]));
       const mes = `${valores.year}-${valores.month}`;
       const referencia = doc(db, "parejas", "nuestro-espacio", "ruletaSegura", `${usuario.uid}_${mes}`);
+      const referenciaRacha = doc(db, "parejas", "nuestro-espacio", "ruletaSegura", `${usuario.uid}_racha-especial`);
 
       datos = await runTransaction(db, async transaccion => {
       const snapshot = await transaccion.get(referencia);
+      const snapshotRacha = await transaccion.get(referenciaRacha);
       const guardado = snapshot.exists() ? snapshot.data() : {};
+      const guardadoRacha = snapshotRacha.exists() ? snapshotRacha.data() : {};
+      const contadorRacha = Math.max(0, Number(guardadoRacha.contadorSinEspecial) || 0);
       const giros = Array.isArray(guardado.giros) ? guardado.giros : [];
       const repetida = giros.find(giro => giro.requestId === solicitudPendiente);
 
@@ -358,14 +492,22 @@ async function girarRuleta() {
         throw error;
       }
 
-      let sorteo = Math.random() * 100;
-      let indicePremio = pesos.findIndex(peso => {
-        sorteo -= peso;
-        return sorteo < 0;
-      });
-      if (indicePremio < 0) indicePremio = pesos.length - 1;
+      let indicePremio;
+
+      if (contadorRacha >= 6) {
+        indicePremio = Math.random() < 0.5 ? 4 : 5;
+      } else {
+        let sorteo = Math.random() * 100;
+        indicePremio = pesos.findIndex(peso => {
+          sorteo -= peso;
+          return sorteo < 0;
+        });
+        if (indicePremio < 0) indicePremio = pesos.length - 1;
+      }
 
       const premio = premios[indicePremio].nombre;
+      const especial = indicePremio === 4 || indicePremio === 5;
+      const nuevaRacha = especial ? 0 : contadorRacha + 1;
       const nuevosGiros = [...giros, {
         requestId: solicitudPendiente,
         premio,
@@ -376,6 +518,12 @@ async function girarRuleta() {
         uid: usuario.uid,
         mes,
         giros: nuevosGiros,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+
+      transaccion.set(referenciaRacha, {
+        uid: usuario.uid,
+        contadorSinEspecial: nuevaRacha,
         updatedAt: serverTimestamp()
       }, { merge: true });
 
@@ -406,9 +554,11 @@ async function girarRuleta() {
       .filter(marca => Number(marca.dataset.premioIndice) === indice);
 
     let anguloFinal;
+    let marcaGanadora = null;
 
     if (marcas.length) {
       const marcaElegida = marcas[Math.floor(Math.random() * marcas.length)];
+      marcaGanadora = marcaElegida;
       const gajoIndice = Number(marcaElegida.dataset.gajoIndice);
       const x = Number(marcaElegida.dataset.x);
       const y = Number(marcaElegida.dataset.y);
@@ -423,17 +573,34 @@ async function girarRuleta() {
 
     const posicionActual = ((rotacionActual % 360) + 360) % 360;
     const ajuste = (anguloFinal - posicionActual + 360) % 360;
-    const vueltas = rotacionActual + 360 * 6 + ajuste;
+    const numeroVueltas = 4 + Math.floor(Math.random() * 6);
+    const duracionGiro = 6400 + Math.floor(Math.random() * 3001);
+
+    const curvasGiro = [
+      "cubic-bezier(.16,.78,.12,1)",
+      "cubic-bezier(.10,.72,.10,1)",
+      "cubic-bezier(.20,.82,.08,1)",
+      "cubic-bezier(.12,.68,.16,1)"
+    ];
+
+    const curvaGiro = curvasGiro[
+      Math.floor(Math.random() * curvasGiro.length)
+    ];
+
+    const vueltas = rotacionActual + 360 * numeroVueltas + ajuste;
 
     if (disco) {
       rotacionActual = vueltas;
+      disco.style.transition = `transform ${duracionGiro}ms ${curvaGiro}`;
+      iniciarEfectosGiro(duracionGiro);
       disco.style.transform = `rotate(${rotacionActual}deg)`;
-      disco.closest(".ruleta-contenedor")?.classList.add("girando");
     }
 
     window.setTimeout(() => {
       try {
         mostrarPremio(datos.premio);
+        mostrarBordeGajo(marcaGanadora);
+        activarEfectoPremio(indice);
 
         if (estado) {
 
@@ -442,11 +609,11 @@ async function girarRuleta() {
         console.error("Error mostrando el premio:", error);
         if (estado) estado.textContent = error.message;
       } finally {
-        disco?.closest(".ruleta-contenedor")?.classList.remove("girando");
+        finalizarEfectosGiro();
         girando = false;
         actualizarContador();
       }
-    }, 7600);
+    }, duracionGiro + 120);
 
   } catch (error) {
     console.error("Error al girar la ruleta:", error);

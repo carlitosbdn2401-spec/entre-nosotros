@@ -553,7 +553,7 @@ async function mostrarGaleria(plantilla, recuperarEntradas) {
 
     const paginas = esTexto
       ? distribuirTextosGaleria(entradasTexto)
-      : distribuirGaleriaNueva(fotos, altoDisponible, window.innerWidth, 27, 151);
+      : distribuirGaleriaNueva(fotos, altoDisponible, window.innerWidth, 27, 151, esGaleriaFotos ? 15 : 0);
 
     // Guardar las posiciones en segundo plano, sin retrasar la apertura.
     if (!esTexto) {
